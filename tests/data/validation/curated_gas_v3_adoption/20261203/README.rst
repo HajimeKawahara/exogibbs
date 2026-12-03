@@ -13,3 +13,7 @@ records coupled responses and diagnostics. The report is
 when current default bindings or tests change. These snapshots resolve them via
 ``curated_adoption_history.historical_source``; they are not the executed v3
 implementation. Original candidate, adoption and release receipts are unchanged.
+
+The original adoption report is also retained under ``source/documents/``
+before replacing its package-catalog command with repository inspection.
+The release and contract continue to verify those original report bytes.

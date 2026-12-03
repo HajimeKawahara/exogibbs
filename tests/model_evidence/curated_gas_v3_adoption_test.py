@@ -31,12 +31,18 @@ def test_curation_release_delta_and_contract_bind_the_same_evidence():
     for path, digest in data["implementation_file_sha256"].items():
         assert file_hash(ROOT / path) == digest
     for artifact in release["evidence"].values():
-        assert file_hash(ROOT / artifact["path"]) == artifact["sha256"]
+        name, digest = artifact["path"], artifact["sha256"]
+        path = (historical_source(ROOT, name, digest)
+                if name == "documents/mceg/curated_gas_v3_adoption.rst" else ROOT / name)
+        assert file_hash(path) == digest, name
     contract = (ROOT / release["contract"]).read_text()
     artifacts = re.findall(r"  - source: ([^\n]+)\n    sha256: ([0-9a-f]{64})", contract)
     assert len(artifacts) == 26
-    for path, digest in artifacts:
-        assert file_hash(ROOT / path) == digest, path
+    for name, digest in artifacts:
+        # Preserve the documented workflow used by the archived execution.
+        path = (historical_source(ROOT, name, digest)
+                if name == "documents/mceg/curated_gas_v3_adoption.rst" else ROOT / name)
+        assert file_hash(path) == digest, name
     assessments = contract.split("\nassessments:\n", 1)[1].split("\nfollow_ups:\n", 1)[0]
     assert re.findall(r"  status: (\w+)", assessments) == ["supported", "supported", "unknown"]
 

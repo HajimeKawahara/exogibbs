@@ -151,4 +151,8 @@ Rebuild data or rerun the production check (the latter requires PyFastChem)::
    PYTHONPATH=src JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 \
        python mceg/reviews/curated_gas_v3_adoption.py \
        --output-dir results/curated_gas_v3_new_run
-   python mceg/build_catalog.py
+
+Inspect the repository records with optional MCEG::
+
+   mceg explain mceg/contracts/curated_gas_v3_adoption.yaml
+   mceg explain mceg/decisions/gas_v3.yaml
