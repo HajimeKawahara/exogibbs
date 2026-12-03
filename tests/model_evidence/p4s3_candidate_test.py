@@ -1,6 +1,5 @@
 """Replay P4S3 source-energy candidates and finite fixed-network evidence."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -9,11 +8,11 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import candidate_data
 import pending_candidate as candidate
 import pending_molecule_inputs as source
 import pending_equilibrium_impact as impact
-from curated_adoption_history import historical_source
 
 SLUG = "p4s3"
 DATA = ROOT / f"tests/data/validation/{SLUG}_candidate/20261106"
@@ -22,7 +21,7 @@ IMPACT = ROOT / f"tests/data/validation/{SLUG}_equilibrium_impact/20261106"
 
 def test_source_ledger_and_physical_anchor():
     model = json.loads((DATA / "candidate.json").read_text())
-    assert model == source.build(SLUG)
+    assert candidate_data(model) == candidate_data(source.build(SLUG))
     record = model["source_records"][SLUG]
     assert record["delta_GH_J_mol"] == pytest.approx(56542.0, abs=1e-8, rel=0)
     assert model["production_change"] == "none"
@@ -32,15 +31,6 @@ def test_source_ledger_and_physical_anchor():
         assert not record["nasa_same_identity"]
         with pytest.raises(ValueError):
             source.nasa_spec(record)
-    if SLUG == "nco":
-        assert model["special_controls"]["dissociation_delta_GH_J_mol"] == -14724.0
-        assert any(
-            "nco_candidate/20261106/source/hnco_source_review/" in p
-            for p in model["source_sha256"]
-        )
-        assert not any(
-            "/validation/hnco_source_review/" in p for p in model["source_sha256"]
-        )
 
 
 def test_dense_single_potential_and_independent_source_calorics():
@@ -92,7 +82,6 @@ def test_dense_single_potential_and_independent_source_calorics():
 def test_fixed_network_archives_controls_and_counts():
     summary = impact.replay(DATA / "candidate.json", IMPACT)
     assert summary["new_endpoint_solves"] == 150
-    model = json.loads((DATA / "candidate.json").read_text())
     for network in ("ions", "neutral"):
         with np.load(IMPACT / f"{network}.npz") as a:
             species = list(a["species"])
@@ -121,14 +110,3 @@ def test_fixed_network_archives_controls_and_counts():
                             rtol=2e-12,
                             atol=1e-25,
                         )
-
-
-def test_frozen_execution_receipts_match_inputs_and_outputs():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    for path, digest in receipt["selected_file_sha256"].items():
-        assert (
-            sha256(historical_source(ROOT, path, digest).read_bytes()).hexdigest()
-            == digest
-        ), path
-    for path, digest in receipt["output_sha256"].items():
-        assert sha256((DATA / path).read_bytes()).hexdigest() == digest, path

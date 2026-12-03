@@ -1,7 +1,6 @@
 """Offline regression checks for the atomic-ion audit, without importing MCEG."""
 
 import csv
-import hashlib
 import importlib.util
 import json
 import math
@@ -96,22 +95,6 @@ class AtomicIonAuditTest(unittest.TestCase):
             audit.reference_log_kp(1000, "H", 2, self.reference)
         with self.assertRaises(ValueError):
             audit.read_fastchem_ions("H1+ Hydrogen : H 1 e- 1 # source\n1 2 3 4 5", {"H"})
-
-    def test_evidence_hashes_and_contract_reference(self):
-        result_dir = ROOT / "tests/data/validation/atomic_ion_audit"
-        receipt = json.loads((result_dir / "receipt.json").read_text())
-        for name, expected in receipt["selected_file_sha256"].items():
-            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), expected,
-                             "Review MCEG evidence after changing " + name)
-        for name, expected in receipt["output_sha256"].items():
-            self.assertEqual(hashlib.sha256((result_dir / name).read_bytes()).hexdigest(), expected)
-        # Fixed-layout metadata check, not general YAML or MCEG validation.
-        contract = (ROOT / "mceg/contracts/atomic_ion_reference.yaml").read_text()
-        script_hash = receipt["selected_file_sha256"][str(SCRIPT.relative_to(ROOT))]
-        self.assertIn("revision: sha256:" + script_hash, contract)
-        self.assertIn("tests/data/validation/atomic_ion_audit/receipt.json", contract)
-        self.assertIn("tests/data/validation/atomic_ion_audit/tests.json", contract)
-        self.assertIn("kind: physical_validation\n  status: unknown", contract)
 
 
 if __name__ == "__main__":

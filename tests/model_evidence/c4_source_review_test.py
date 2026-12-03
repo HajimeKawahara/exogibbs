@@ -9,9 +9,9 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import c4_source_review as study
-from gas_source_comparison import check_equal, verify_hashes
+from gas_source_comparison import check_equal, verify_data_inputs
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +22,7 @@ def report():
 def test_c4_official_coefficients_and_frozen_nodes_replay(report):
     check_equal(report, json.loads((study.DATA / "comparison.json").read_text()))
     receipt = json.loads((study.DATA / "receipt.json").read_text())
-    verify_hashes(receipt["input_and_artifact_sha256"])
+    verify_data_inputs(receipt["input_and_artifact_sha256"])
     assert report["official_nasa_matching_coefficients"] == 27
     assert report["fresh_janaf_frozen_matching_nodes"] == 4
     assert report["nasa_header_check"]["H298_J_mol"] == pytest.approx(1033903.742, abs=0.001)

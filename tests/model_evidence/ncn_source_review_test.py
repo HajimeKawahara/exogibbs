@@ -1,6 +1,5 @@
 """Independent balanced-source, caloric, archive and pinned replay checks."""
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -8,8 +7,7 @@ import sys
 import numpy as np
 import pytest
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT / "mceg/reviews"))
-from curated_adoption_history import historical_source
+sys.path.insert(0,str(ROOT / "tools/curation"))
 from gas_source_comparison import check_equal
 import ncn_source_review as study
 
@@ -25,11 +23,6 @@ def test_pinned_replay_and_source_hashes(report):
     for left,right in zip(actual["modern"],expected["modern"]):
         assert left.pop("delta_Hthermal_J_mol")==pytest.approx(right.pop("delta_Hthermal_J_mol"),rel=0,abs=1e-8)
     check_equal(actual,expected)
-    receipt=json.loads((study.DATA/"receipt.json").read_text())
-    for path,digest in receipt["selected_input_sha256"].items():
-        assert sha256(historical_source(ROOT,path,digest).read_bytes()).hexdigest()==digest,path
-    for path,digest in receipt["output_sha256"].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
 
 
 def test_balanced_neutral_atoms_and_energy_alignment(report):

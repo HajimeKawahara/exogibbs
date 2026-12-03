@@ -26,7 +26,7 @@ measurements, heat capacities, source polynomial or fitting procedure. The
 archive audit and the equilibrium comparison supply separate, reproducible
 evidence about the supplied coefficients and their numerical consequences.
 
-The :download:`source audit <../../mceg/reviews/fastchem_hcn_sources_20261028.json>`
+The :download:`source audit <../../tools/curation/fastchem_hcn_sources_20261028.json>`
 finds HCN Hf(298 K) = 129.799 kJ/mol in a public Burcat entry, versus
 129.293 kJ/mol in curated's ATcT reference. This version difference is a
 candidate explanation for part of the residual; the producer's exact input
@@ -82,8 +82,7 @@ coefficient update does not reconcile the other source choices.
 An implementable MCEG workflow
 ------------------------------
 
-The new :download:`v0.2 follow-up contract
-<../../mceg/contracts/fastchem_hcn_followup.yaml>` separates propositions,
+The new `v0.2 follow-up contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/fastchem_hcn_followup.yaml>`_ separates propositions,
 evaluated models, executions and judgments while preserving the earlier contract. Database investigations can use
 these records without adding thermochemistry to MCEG itself:
 
@@ -126,7 +125,7 @@ archive. Add a claim for the HCN update scope, or revise a proposition whose
 meaning changes. A new execution with an unchanged proposition and tolerance
 can reuse the claim revision, but needs its own evidence and assessment.
 
-The :download:`follow-up contract <../../mceg/contracts/fastchem_hcn_followup.yaml>`
+The `follow-up contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/fastchem_hcn_followup.yaml>`_
 provides this minimal working example. An Issue supplies the discussion and
 responsibility; MCEG supplies the subject, claim, evidence and completion
 criteria. Closing an Issue or passing a check does not establish physical accuracy.

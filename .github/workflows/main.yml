@@ -38,7 +38,7 @@ jobs:
           if [[ "$EVENT_NAME" != "pull_request" ]]; then
             echo "scientific=true" >> "$GITHUB_OUTPUT"
           elif git diff --quiet "$BASE_SHA...$HEAD_SHA" -- \
-            examples benchmarks src/exogibbs \
+            examples benchmarks src/exogibbs tools/curation \
             tests/unittests/examples tests/unittests/benchmarks tests/data \
             .github/workflows/main.yml pyproject.toml; then
             echo "scientific=false" >> "$GITHUB_OUTPUT"
@@ -70,6 +70,7 @@ jobs:
       - name: Run tests and generate XML report
         run: |
           mkdir -p results
+          rm -rf mceg examples/comparisons/mceg
           pytest tests/unittests -m "not scientific" --durations=20 --junit-xml results/pytest.xml
 
       - name: Upload Unit Test Results
@@ -99,9 +100,10 @@ jobs:
         run: |
           python -m pip install -e .
           python -m pip install pytest matplotlib==3.9.1
-      - name: Run review-script and archived-evidence checks
+      - name: Run scientific review checks without model records
         run: |
           mkdir -p results
+          rm -rf mceg examples/comparisons/mceg
           pytest tests/model_evidence --durations=20 --junitxml=results/model-evidence.xml
       - name: Upload model-evidence results
         if: ${{ always() }}
@@ -273,6 +275,23 @@ jobs:
           assert not report.findall('.//skipped')
           PY
 
+  model-records:
+    name: Optional model records and historical source pins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install -e . pytest matplotlib==3.9.1 "mceg[symbolic] @ git+https://github.com/HajimeKawahara/mceg.git@d9ed9d7d2f5641707c2dcbcd51404744536f166f"
+      - name: Check current records and original execution identities
+        run: |
+          pytest tests/model_records tests/model_contracts
+          bash tools/mceg/check_historical_records.sh
+
   docs:
     name: Build documentation
     runs-on: ubuntu-latest
@@ -297,7 +316,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[docs]"
-          python -m pip install "mceg @ git+https://github.com/HajimeKawahara/mceg.git@692759a77449abd006218b7c1a09cd43c43d2ff3"
+          python -m pip install "mceg @ git+https://github.com/HajimeKawahara/mceg.git@d9ed9d7d2f5641707c2dcbcd51404744536f166f"
           dot -V
 
       - name: Checkout the EOS contract selected by the H2 documentation case
@@ -311,7 +330,7 @@ jobs:
         run: ln -s "${GITHUB_WORKSPACE}/providers/exoeos" "${GITHUB_WORKSPACE}/../exoeos"
 
       - name: Build documentation
-        run: ./update_doc.sh
+        run: ./update_doc.sh --with-mceg
 
       - name: Upload documentation
         uses: actions/upload-artifact@v4

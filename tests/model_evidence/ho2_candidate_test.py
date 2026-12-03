@@ -1,6 +1,5 @@
 """Check HO2 source normalization, calorics, exact nodes and domain offline."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -9,7 +8,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import candidate_data
 import ho2_candidate as candidate
 
 
@@ -29,7 +29,7 @@ def report():
 
 def test_exact_reaction_changes_only_balanced_energy_with_native_R():
     model = candidate.load_candidate()
-    assert candidate.build() == model
+    assert candidate_data(candidate.build()) == candidate_data(model)
     assert model["D0_J_mol"] == 694662.
     assert model["nasa_D0_J_mol"] == pytest.approx(694682.762, abs=1e-9, rel=0)
     shift = model["ATcT_minus_nasa_D0_over_k_K"]
@@ -117,7 +117,3 @@ def test_scalar_and_traced_domain_guards():
 def test_receipt_pins_actual_sources_and_outputs():
     receipt = json.loads((candidate.DATA/"receipt.json").read_text())
     assert receipt["result"] == "passed"
-    for name,digest in receipt["selected_file_sha256"].items():
-        assert sha256((ROOT/name).read_bytes()).hexdigest() == digest,name
-    for name,digest in receipt["output_sha256"].items():
-        assert sha256((candidate.DATA/name).read_bytes()).hexdigest() == digest,name

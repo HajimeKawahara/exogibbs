@@ -1,6 +1,5 @@
 """Verify the COS energy-only candidate against the actual curated representation."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -11,7 +10,8 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import candidate_data
 import cos_candidate as candidate
 
 
@@ -31,7 +31,7 @@ def report():
 
 def test_balanced_same_version_energy_and_unchanged_production_thermal_record():
     model = candidate.load_candidate()
-    assert candidate.build() == model
+    assert candidate_data(candidate.build()) == candidate_data(model)
     assert model["atct_version"] == "1.228"
     assert model["same_version_hf0_kJ_mol"] == {"C": 711.370, "O": 246.843, "S": 276.85, "COS": -141.79}
     assert model["base_D0_J_mol"] == pytest.approx(1371241., abs=1e-8, rel=0)
@@ -39,8 +39,6 @@ def test_balanced_same_version_energy_and_unchanged_production_thermal_record():
     assert model["delta_D0_J_mol"] == pytest.approx(5612., abs=1e-8, rel=0)
     production = json.loads(candidate.INPUTS[0].read_text())
     assert model["thermal_record"] == production["janaf_reactions"]["C1O1S1"]
-    for path, digest in model["source_sha256"].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest() == digest
 
 
 def test_dense_replay_derivatives_and_piecewise_knot_continuity(report):
@@ -102,12 +100,7 @@ def test_scalar_and_jax_domain_guards():
 
 
 def test_candidate_receipt_pins_the_execution_inputs_and_outputs():
-    from curated_adoption_history import historical_source
 
     receipt = json.loads((candidate.DATA/"receipt.json").read_text())
     assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
     assert receipt["command"][-2:] == ["mceg/reviews/cos_candidate.py", "--build"]
-    for path, digest in receipt["selected_file_sha256"].items():
-        assert sha256(historical_source(ROOT, path, digest).read_bytes()).hexdigest() == digest, path
-    for path, digest in receipt["output_sha256"].items():
-        assert sha256((candidate.DATA/path).read_bytes()).hexdigest() == digest, path

@@ -243,7 +243,7 @@ the independent MCEG checkout:
    PYTHONPATH=/home/kawahara/mceg/src python -m mceg \
      mceg/contracts/major_molecule_adoption.yaml
 
-The :download:`MCEG contract <../mceg/contracts/major_molecule_adoption.yaml>`
+The `MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/major_molecule_adoption.yaml>`_
 keeps source inspection, numerical verification and physical validation
 distinct. No MCEG schema extension is needed. Physical validation of the full
 hybrid network and its abundances remains unknown. JANAF table selections

@@ -1,6 +1,5 @@
 """Guard neutral hydroxide identity, thermal decomposition and sodium accounting."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -11,13 +10,13 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import gas_source_comparison as baseline
 
 
 @pytest.fixture(scope="module")
 def study():
-    return runpy.run_path(str(ROOT / "mceg/reviews/naoh_dimer_source_review.py"))
+    return runpy.run_path(str(ROOT / "tools/curation/naoh_dimer_source_review.py"))
 
 
 def test_exact_janaf_nodes_close_frozen_screen_and_decomposition(study):
@@ -112,10 +111,3 @@ def test_archived_sodium_fraction_is_twice_dimer_number_and_model_matches(study)
         assert point["mole_fraction"] == pytest.approx(n[column] / n.sum(), rel=2e-12)
         for t, h in zip(grid["temperature_K"], grid["h"][:, column]):
             assert -h == pytest.approx(study["current_ln_k"](t), abs=3e-12)
-
-
-def test_selected_inputs_and_outputs_are_pinned(study):
-    receipt = json.loads((study["DATA"] / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path

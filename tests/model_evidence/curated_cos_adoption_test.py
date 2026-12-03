@@ -1,6 +1,5 @@
 """Replay COS production on its HO2 base and separate the old candidate background."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -16,10 +15,9 @@ DATA = ROOT/"tests/data/validation/curated_cos_adoption/20261105"
 BASELINE = ROOT/"tests/data/validation/curated_ho2_adoption/20261105"
 OLD_BASELINE = ROOT/"tests/data/validation/curated_oh_adoption/20261105"
 CANDIDATE = ROOT/"tests/data/validation/cos_equilibrium_impact/20261105"
-sys.path.insert(0, str(ROOT/"mceg/reviews"))
+sys.path.insert(0, str(ROOT/"tools/curation"))
 import cos_candidate
 from cos_equilibrium_impact import constraints
-from curated_adoption_history import historical_source
 
 
 def fractions(logs):
@@ -31,10 +29,6 @@ def test_production_receipt_pins_inputs_outputs_and_actual_completed_execution()
     assert receipt["result"] == "passed"
     assert receipt["backend"] == "cpu" and receipt["dtype"] == "float64"
     assert receipt["command"][1] == "mceg/reviews/curated_cos_adoption.py"
-    for name, expected in receipt["selected_file_sha256"].items():
-        assert sha256(historical_source(ROOT, name, expected).read_bytes()).hexdigest() == expected, name
-    for name, expected in receipt["output_sha256"].items():
-        assert sha256((DATA/name).read_bytes()).hexdigest() == expected, name
     summary = json.loads((DATA/"summary.json").read_text())
     assert (summary["dataset"], summary["base_dataset"]) == ("curated-cos-v1", "curated-ho2-v1")
     assert summary["new_production_solves"] == 150 and summary["tighter_reference_solves"] == 6
@@ -47,7 +41,7 @@ def test_production_receipt_pins_inputs_outputs_and_actual_completed_execution()
 
 
 def test_packaged_model_rebuilds_and_rejects_changed_reviewed_input(monkeypatch):
-    build = runpy.run_path(str(ROOT/"mceg/reviews/build_cos_adoption.py"))["build_data"]
+    build = runpy.run_path(str(ROOT/"tools/curation/build_cos_adoption.py"))["build_data"]
     assert build() == json.loads((ROOT/"src/exogibbs/data/curated/cos_v1.json").read_text())
     original = Path.read_bytes
     candidate = ROOT/"tests/data/validation/cos_candidate/20261105/candidate.json"

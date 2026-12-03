@@ -18,9 +18,9 @@ claim that physical accuracy has been established at every gas pressure.
 Release identity and records
 ----------------------------
 
-The :download:`release manifest <../../mceg/releases/gas_curation/0.1.0.json>`
+The `release manifest <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/releases/gas_curation/0.1.0.json>`_
 identifies the frozen scientific inputs and their hashes. The
-:download:`aggregate MCEG contract <../../mceg/contracts/gas_curation_release_0_1.yaml>`
+`aggregate MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/gas_curation_release_0_1.yaml>`_
 connects that manifest to the existing scoped evidence. It supplements the
 gas-v2 adoption contract without changing the model identifier or adding a
 runtime API. Ordinary calculations still require no MCEG installation or

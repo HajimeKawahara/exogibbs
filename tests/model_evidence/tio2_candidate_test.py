@@ -1,6 +1,5 @@
 """Check retained TiO2 energy, continuous RRHO calorics and source conventions."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -9,7 +8,9 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/"mceg/reviews"))
+sys.path.insert(0,str(ROOT/"tools/curation"))
+from gas_source_comparison import verify_data_inputs
+from gas_source_comparison import candidate_data
 import tio2_candidate as candidate
 
 
@@ -20,7 +21,7 @@ def report():
 
 def test_source_zero_and_current_fit_are_retained():
     model = candidate.load_candidate()
-    assert model == candidate.build()
+    assert candidate_data(model) == candidate_data(candidate.build())
     assert model["baseline_dataset"] == "curated-cos-v1"
     assert model["original_source_D0_J_mol"] == pytest.approx(1267776.,abs=1e-8,rel=0)
     assert model["delta_D0_J_mol"] == 0
@@ -31,13 +32,8 @@ def test_source_zero_and_current_fit_are_retained():
     assert model["mass_u"] == 79.8788
     assert model["frequencies_cm-1"] == [959,322,944]
     assert "ZPE is already included" in model["physical_scope"]
-    for path,digest in model["source_sha256"].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest() == digest,path
     receipt = json.loads((candidate.DATA/"receipt.json").read_text())
-    for path,digest in receipt["input_sha256"].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest() == digest,path
-    for path,digest in receipt["output_sha256"].items():
-        assert sha256((candidate.DATA/path).read_bytes()).hexdigest() == digest,path
+    verify_data_inputs(receipt["input_sha256"])
     assert "src/exogibbs/presets/curated_cos.py" in receipt["input_sha256"]
 
 

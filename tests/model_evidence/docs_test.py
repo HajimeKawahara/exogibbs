@@ -13,12 +13,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("generation_fails", [False, True])
-def test_update_doc_generates_before_html_and_stops_on_invalid_inputs(tmp_path, generation_fails):
+@pytest.mark.parametrize("with_mceg,generation_fails", [(False, False), (True, False), (True, True)])
+def test_update_doc_generates_only_when_requested(tmp_path, with_mceg, generation_fails):
     script = tmp_path / "update_doc.sh"
     shutil.copyfile(ROOT / "update_doc.sh", script)
-    (tmp_path / "mceg").mkdir()
-    shutil.copyfile(ROOT / "mceg/docs.yaml", tmp_path / "mceg/docs.yaml")
+    if with_mceg:
+        (tmp_path / "mceg").mkdir()
+        (tmp_path / "mceg/docs.yaml").write_text("{}\n")
     binary = tmp_path / "bin"
     binary.mkdir()
     log = tmp_path / "calls.jsonl"
@@ -36,11 +37,14 @@ def test_update_doc_generates_before_html_and_stops_on_invalid_inputs(tmp_path, 
     python.chmod(0o755)
     env = {**os.environ, "PATH": str(binary) + os.pathsep + os.environ.get("PATH", ""),
            "MCEG_TEST_LOG": str(log), "MCEG_TEST_FAIL": str(int(generation_fails))}
-    result = subprocess.run(["bash", str(script), "-W", "--keep-going"],
+    options = ["--with-mceg"] if with_mceg else []
+    result = subprocess.run(["bash", str(script), *options, "-W", "--keep-going"],
                             cwd=tmp_path.parent, env=env, capture_output=True, text=True)
     calls = [json.loads(line) for line in log.read_text().splitlines()]
     generate = ["-m", "mceg", "docs", "--config", "mceg/docs.yaml"]
-    position = calls.index(generate)
+    position = calls.index(generate) if with_mceg else -1
+    if not with_mceg:
+        assert generate not in calls
     if generation_fails:
         assert result.returncode != 0
         assert calls[position:] == [generate]

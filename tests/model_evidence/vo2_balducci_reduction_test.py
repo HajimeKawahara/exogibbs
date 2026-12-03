@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-REVIEWS = ROOT / "mceg/reviews"
+REVIEWS = ROOT / "tools/curation"
 sys.path.insert(0, str(REVIEWS))
 SPEC = importlib.util.spec_from_file_location(
     "vo2_balducci_reduction", REVIEWS / "vo2_balducci_reduction.py")

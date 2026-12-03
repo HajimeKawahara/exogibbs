@@ -484,7 +484,7 @@ below belong to **curated-gas-v1**; the reproduction scripts explicitly select
   and :download:`independent FastChem comparison <../../tests/data/validation/curated_gas_validation/fastchem_parity.csv>`.
 * :download:`Ion-inclusive arrays <../../tests/data/validation/curated_gas_validation/ions.npz>`
   and :download:`neutral arrays <../../tests/data/validation/curated_gas_validation/neutral.npz>`.
-* :download:`MCEG model contract <../../mceg/contracts/curated_gas.yaml>`.
+* `MCEG model contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/curated_gas.yaml>`_.
 * :download:`Wheel/sdist and isolated-import verification <../../tests/data/validation/curated_gas_validation/packaging.json>`.
 * :download:`Initial preset regression record <../../tests/data/validation/curated_gas_validation/tests.json>`
   and :download:`initial full PR test run, including the atmosphere demo <../../tests/data/validation/curated_gas_validation/pr_tests.json>`.

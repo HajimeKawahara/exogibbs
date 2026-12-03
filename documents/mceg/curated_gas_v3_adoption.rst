@@ -127,10 +127,10 @@ uncertainty or atmospheric accuracy; MCEG keeps that assessment ``unknown``.
 Records and reproduction
 ------------------------
 
-The :download:`release manifest <../../mceg/releases/gas_curation/0.2.0.json>`
+The `release manifest <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/releases/gas_curation/0.2.0.json>`_
 inherits the pinned 0.1.0 inventory and records these seven decisions as an
 explicit delta. It does not overwrite the 108-molecule historical review.
-The :download:`MCEG contract <../../mceg/contracts/curated_gas_v3_adoption.yaml>`
+The `MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/curated_gas_v3_adoption.yaml>`_
 binds scoped scientific selection and combined execution to this dataset.
 The :download:`receipt <../../tests/data/validation/curated_gas_v3_adoption/20261203/receipt.json>`
 pins executed inputs and outputs; the

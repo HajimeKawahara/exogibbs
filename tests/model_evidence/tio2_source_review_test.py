@@ -1,6 +1,5 @@
 """Verify TiO2 balanced references and a deliberately restricted RRHO diagnostic."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -10,7 +9,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import verify_data_inputs
 import tio2_source_review as study
 from gas_source_comparison import check_equal
 
@@ -23,8 +23,7 @@ def report():
 def test_pinned_sources_and_replay(report):
     check_equal(report, json.loads((study.DATA / "comparison.json").read_text()))
     receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for path, digest in receipt["input_and_artifact_sha256"].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    verify_data_inputs(receipt["input_and_artifact_sha256"])
     assert report["official_nasa_matching_coefficients"] == 18
     assert report["official_janaf_frozen_matching_nodes"] == 4
     assert report["nasa_header_check"]["H298_J_mol"] == pytest.approx(-305430, abs=0.001)

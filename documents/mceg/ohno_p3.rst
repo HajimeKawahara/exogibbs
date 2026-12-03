@@ -178,8 +178,7 @@ The :download:`compact receipt
 curves, conditions, source selections and numerical diagnostics. It contains
 no third-party thermochemical coefficients or sampled equilibrium-constant
 tables. Full primitive output and exported constants are generated locally
-under ``results/ohno_p3``. The :download:`MCEG contract
-<../../mceg/contracts/ohno_p3.yaml>` records numerical support and unresolved
+under ``results/ohno_p3``. The `MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/ohno_p3.yaml>`_ records numerical support and unresolved
 physical applicability separately. Its numerical and sensitivity assessments
 each return five PASS checks with no FAIL or UNKNOWN. The physical
 assessment returns three PASS and two UNKNOWN: hashes and structure pass,

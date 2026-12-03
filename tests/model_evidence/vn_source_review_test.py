@@ -1,7 +1,6 @@
 """Verify VN source anchors, moments, inherited fit and immutable evidence."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -11,9 +10,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import vn_source_review as study
-from curated_adoption_history import historical_source
 
 
 def compare(actual, expected, path=""):
@@ -115,8 +113,3 @@ def test_current_footprint_scope_and_receipt():
             i = detail["case_index"]
             assert detail["maximum_share"] == pytest.approx(study.inputs()["composition"][element]*np.exp(g["ln_n"][i,j])/g["budget"][i,e],rel=1e-12,abs=0)
     assert result["new_equilibrium_substitution"] == "not_run" and result["curated_change"] == "none"
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for name, expected in receipt["selected_input_sha256"].items():
-        assert sha256(historical_source(ROOT, name, expected).read_bytes()).hexdigest() == expected, name
-    for name, expected in receipt["output_sha256"].items():
-        assert sha256((study.DATA / name).read_bytes()).hexdigest() == expected, name

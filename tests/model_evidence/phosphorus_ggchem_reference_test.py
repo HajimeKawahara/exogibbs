@@ -26,6 +26,6 @@ def test_vendored_ggchem_sources_are_exact_upstream_blobs():
 
 def test_recorded_adapter_matches_the_built_reference():
     manifest = json.loads((FIXTURE / "ggchem_build.json").read_text())
-    driver = ROOT / "mceg/reviews/phosphorus_ggchem_driver.f90"
+    driver = ROOT / "tools/curation/phosphorus_ggchem_driver.f90"
     assert hashlib.sha256(driver.read_bytes()).hexdigest() == manifest["adapter_sha256"]
     assert manifest["revision"] == "65bbb8f9ca3d6c0b4e58cb7dd3862322452d0d4b"

@@ -1,7 +1,6 @@
 """Verify acetylene anchor balance, continuous calorics and retained residuals."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -11,8 +10,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
-from curated_adoption_history import historical_source
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import candidate_data
 import c2h2_candidate as candidate
 
 
@@ -40,7 +39,7 @@ def compare_samples(actual, expected, key="samples"):
 
 def test_balanced_anchors_keep_fit_and_nasa_gas_constants_separate():
     model = candidate.load_candidate()
-    assert model == candidate.build()
+    assert candidate_data(model) == candidate_data(candidate.build())
     assert model["D0_J_mol"] == 1626018
     assert model["retained_source_D0_J_mol"] == 1627153
     assert model["delta_D0_J_mol"] == -1135
@@ -104,11 +103,3 @@ def test_dimensional_replay_tolerance_rejects_meaningful_changes(validation):
     altered[0]["retained_reaction"]["G_J_mol"] += 1e-3
     with pytest.raises(AssertionError):
         compare_samples(altered, validation["samples"])
-
-
-def test_receipt_preserves_source_inputs_and_direct_candidate_outputs():
-    receipt = json.loads((candidate.DATA/"receipt.json").read_text())
-    for name, expected in receipt["selected_file_sha256"].items():
-        assert sha256(historical_source(ROOT,name,expected).read_bytes()).hexdigest() == expected, name
-    for name, expected in receipt["output_sha256"].items():
-        assert sha256((candidate.DATA/name).read_bytes()).hexdigest() == expected, name

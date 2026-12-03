@@ -5,7 +5,7 @@ import runpy
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/phosphorus_cold_source_audit_20261031.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/phosphorus_cold_source_audit_20261031.py"))
 candidate_id = STUDY["candidate_id"]
 classify_record = STUDY["classify_record"]
 

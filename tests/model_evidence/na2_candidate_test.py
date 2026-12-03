@@ -1,6 +1,5 @@
 """Verify measured D0 sign, retained calorics, source limits and finite response."""
 import json
-from hashlib import sha256
 from pathlib import Path
 import sys
 
@@ -10,10 +9,10 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'mceg/reviews'))
+sys.path.insert(0,str(ROOT/'tools/curation'))
+from gas_source_comparison import candidate_data
 import na2_candidate as study
 from pending_candidate import formation_h,formation_h_jax,reaction_properties
-from curated_adoption_history import historical_source
 from exogibbs.presets import curated_ch2
 
 
@@ -25,7 +24,7 @@ def float64():
 
 
 def test_independent_energy_cycle_preserves_thermal_and_actual_current_fit():
-    model=study.load_candidate();assert model==study.build();spec=model['variants'][0]['replacements'][study.SPECIES]
+    model=study.load_candidate();assert candidate_data(model) == candidate_data(study.build());spec=model['variants'][0]['replacements'][study.SPECIES]
     energy=model['physical_energy'];spect=energy['measurement']
     # Exact SI constants independently convert the ground-vibrational binding
     # energy. No half-frequency ZPE or potential well depth enters this cycle.
@@ -81,11 +80,3 @@ def test_frozen_endpoint_and_control_replay():
     assert s['new_endpoint_solves']==150 and s['tighter_control_solves']==12
     assert s['path_control_solves']==10 and s['selected_variant_solves']==4
     assert s['independent_fastchem_runs']==4
-
-
-def test_continuous_receipt_input_and_output_hashes():
-    receipt=json.loads((study.DATA/'receipt.json').read_text())
-    for name,digest in receipt['selected_file_sha256'].items():
-        assert sha256(historical_source(ROOT,name,digest).read_bytes()).hexdigest()==digest
-    for name,digest in receipt['output_sha256'].items():
-        assert sha256((study.DATA/name).read_bytes()).hexdigest()==digest

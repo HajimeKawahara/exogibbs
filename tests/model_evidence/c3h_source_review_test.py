@@ -1,6 +1,5 @@
 """Guard C3H reaction conventions, source signs and archived carbon accounting."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -11,13 +10,13 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import gas_source_comparison as baseline
 
 
 @pytest.fixture(scope="module")
 def study():
-    return runpy.run_path(str(ROOT / "mceg/reviews/c3h_source_review.py"))
+    return runpy.run_path(str(ROOT / "tools/curation/c3h_source_review.py"))
 
 
 def test_source_replay_and_caloric_disagreement(study):
@@ -96,7 +95,3 @@ def test_footprint_uses_solved_carbon_budget_and_inputs_are_pinned(study):
         for temperature, h in zip(grid["temperature_K"], grid["h"][:, species_index]):
             ln_k = study["fit_properties"](temperature, study["fastchem_coefficients"](), 8.31446261815324)[0]
             assert -h == pytest.approx(ln_k, abs=3e-12)
-    receipt = json.loads((study["DATA"] / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path

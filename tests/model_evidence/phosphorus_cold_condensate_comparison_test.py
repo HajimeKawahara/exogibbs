@@ -7,7 +7,7 @@ import jax
 import numpy as np
 
 
-path = Path(__file__).resolve().parents[2] / "mceg/reviews/phosphorus_cold_condensate_comparison_20261031.py"
+path = Path(__file__).resolve().parents[2] / "tools/curation/phosphorus_cold_condensate_comparison_20261031.py"
 spec = importlib.util.spec_from_file_location("cold_condensate_comparison", path)
 review = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(review)

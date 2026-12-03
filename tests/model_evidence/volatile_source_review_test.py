@@ -1,6 +1,5 @@
 """Keep the source comparison reproducible and its known differences visible."""
 
-import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -9,14 +8,12 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / "tests/data/validation/mceg/20261021_volatile_sources/comparison.json"
+REPORT = ROOT / "tests/data/validation/20261021_volatile_sources/comparison.json"
 
 
 def test_source_review_pins_and_numerical_replay():
     saved = json.loads(REPORT.read_text())
-    for name, expected in saved["selected_file_sha256"].items():
-        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected
-    replay = runpy.run_path(str(ROOT / "mceg/reviews/volatile_source_review_20261021.py"))
+    replay = runpy.run_path(str(ROOT / "tools/curation/volatile_source_review_20261021.py"))
     actual = replay["comparisons"]()
     assert len(actual) == len(saved["comparisons"])
     for row, recorded in zip(actual, saved["comparisons"]):

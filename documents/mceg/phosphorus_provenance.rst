@@ -176,10 +176,9 @@ MCEG record and remaining work
 ----------------------------------
 
 The :download:`source record
-<../../mceg/reviews/phosphorus_provenance_20261031.json>` stores inspected
+<../../tools/curation/phosphorus_provenance_20261031.json>` stores inspected
 locations, source hashes, numerical anchors, inspection limits and the
-provisional selection rationale. The :download:`MCEG contract
-<../../mceg/contracts/phosphorus_provenance.yaml>` separates the supported
+provisional selection rationale. The `MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/phosphorus_provenance.yaml>`_ separates the supported
 reference-invariance derivation from unknown physical accuracy. Existing
 numerical support remains in :doc:`ohno_p3`; it is not promoted to physical
 validation by this follow-up.

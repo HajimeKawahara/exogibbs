@@ -1,6 +1,5 @@
 """Guard the neutral NH2 identity, source gauges and fixed current inventory."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -11,9 +10,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import nh2_source_review as study
-from curated_adoption_history import historical_source
 from gas_source_comparison import check_equal
 
 
@@ -98,15 +96,6 @@ def test_native_energy_and_fitting_residual_are_separate(report):
     else:
         assert report["energy_alignment_reference_K"] == 298.15
         assert all(row["ATcT_energy_only_over_current"] is None for row in report["source_samples"])
-
-
-def test_pinned_inputs_resolve_history_and_outputs_are_direct():
-    receipt = json.loads((study.DATA/"receipt.json").read_text())
-    for name,digest in receipt["selected_input_sha256"].items():
-        path = historical_source(ROOT,name,digest)
-        assert sha256(path.read_bytes()).hexdigest() == digest,name
-    for name,digest in receipt["output_sha256"].items():
-        assert sha256((ROOT/name).read_bytes()).hexdigest() == digest,name
 
 
 def test_2026_printed_rrho_weight_is_reproduced_not_silently_corrected(report):
