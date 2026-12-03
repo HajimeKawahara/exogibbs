@@ -19,8 +19,15 @@ and Python 3.10 or newer:
 
 .. code-block:: bash
 
-   python -m pip install -e '.[docs]' -e '../mceg'
+   python -m pip install -c tools/mceg/constraints.txt -e '.[docs]' -e '../mceg'
    ./update_doc.sh --with-mceg
+
+The optional record checks and documentation build use
+``tools/mceg/constraints.txt`` to preserve the Pydantic serializer used by the
+archived Decision fingerprints. With Pydantic 2.7.3, boolean Context settings
+such as ``production_adoption: true`` serialize as ``1.0`` in those fingerprints;
+newer versions preserve ``true`` and therefore produce different hashes for the
+same records. Keep this constraint when running ``tests/model_contracts``.
 
 With ``--with-mceg``, the update script first generates RST, then builds the existing HTML docs.
 To regenerate sources alone, without Sphinx or numerical execution:
