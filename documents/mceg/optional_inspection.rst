@@ -25,22 +25,22 @@ composition. It does not verify a modified callable that retains the old
 metadata. A different dataset hash or network choice gives
 ``no_matching_record``; that means no matching review, not physical reliability.
 
-The default ion-inclusive setup matches ``exogibbs.curated_gas.v2``. Its
-record covers the cumulative gas-v2 adoption and the
-:doc:`Gas curation v0.1 scientific snapshot <gas_curation_release_0_1>`.
-The release version ``0.1.0`` is recorded separately from the unchanged model
-identifier and software version. Explicit earlier named curated factories,
-including ``curated_tio2``, retain their historical adoption records.
+The default ion-inclusive setup matches ``exogibbs.curated_gas.v3``. Its
+record covers the six-species adoption and
+:doc:`Gas curation 0.2.0 <curated_gas_v3_adoption>`.
+The release version is recorded separately from the dataset and software
+versions. Explicit earlier named curated factories, including ``curated_v2``
+and ``curated_tio2``, retain their historical adoption records.
 ``curated_v1.chemsetup()`` matches ``exogibbs.curated_gas.v1`` and its historical
 HCN comparison. These studies are not rebound across dataset identities.
 The catalog is not a complete uncertainty inventory. Both-network production
-verification is recorded in ``mceg/contracts/curated_gas_v2_adoption.yaml``;
+verification is recorded in ``mceg/contracts/curated_gas_v3_adoption.yaml``;
 the packaged lookup remains ion-inclusive.
 
 Inspect the default with optional MCEG::
 
    mceg explain --catalog src/exogibbs/data/mceg/index.json \
-     --model exogibbs.curated_gas.v2 --species O2
+     --model exogibbs.curated_gas.v3 --species CS2
 
 Inspect HCN with optional MCEG
 ------------------------------

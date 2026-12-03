@@ -3,16 +3,17 @@ Curated Gas Preset
 
 ``exogibbs.presets.curated`` provides the approved atomic-ion and major-molecule
 source choices as continuous, JAX-differentiable gas thermochemistry.
-The current dataset, ``curated-gas-v2``, covers **1500--4000 K** and uses a standard
+The current dataset, ``curated-gas-v3``, covers **1500--4000 K** and uses a standard
 pressure of **1 bar**. It returns the same native ``ChemicalSetup`` type as
 the other presets and requires neither MCEG nor a FastChem executable.
 
-:doc:`Gas curation v0.1 <../mceg/gas_curation_release_0_1>` (canonical version
-``0.1.0``) records this scientific snapshot separately from the software
-version. It retains the dataset, ``curated_v2`` factory and numerical model;
-the release manifest pins its sources and evidence.
+:doc:`Gas curation 0.2.0 <../mceg/curated_gas_v3_adoption>` records five ATcT
+energy corrections (CS, CS2, SO3, CH2O and H2O2) and a provisional NASA/ATcT
+N2O3 replacement on gas v2. C2N2 retains its current function after individual
+review. The curation release version is separate from the software version.
+The :doc:`0.1.0 snapshot <../mceg/gas_curation_release_0_1>` remains immutable.
 
-The :doc:`gas-v2 adoption <../mceg/curated_gas_v2_adoption>` combines 27 reviewed
+The preceding :doc:`gas-v2 adoption <../mceg/curated_gas_v2_adoption>` combines 27 reviewed
 recommendations, changing 28 species because cis/trans-HNO2 are updated together.
 It adopts bounded energy corrections while retaining existing thermal fits,
 except for O2, which uses the evaluated 2025 natural-isotope thermal model.
@@ -56,8 +57,8 @@ to reproduce the earlier datasets, or ``curated_oh.chemsetup`` for the preceding
 for those versions. ``curated_cn.chemsetup`` and ``curated_ps.chemsetup`` retain
 the intermediate CN and CN/PS stages. ``curated_tio2.chemsetup``,
 ``curated_hcp.chemsetup`` and ``curated_c2h2.chemsetup`` preserve their successive
-versions. ``curated_ch2.chemsetup`` preserves the preceding default.
-Use ``curated_v2.chemsetup`` to select the current version explicitly. Each supports
+versions. ``curated_ch2.chemsetup`` and ``curated_v2.chemsetup`` preserve those defaults.
+Use ``curated_v3.chemsetup`` to select the current version explicitly. Each supports
 ``ions=False`` and retains its identity and historical evidence. Changing one
 formation function can alter coupled abundances throughout the network.
 See the adoption guides for source choices and cumulative
@@ -471,8 +472,8 @@ and :download:`the inverted column <../../tests/data/validation/curated_atmosphe
 Artifacts and reproduction
 --------------------------
 
-Current default evidence is in :doc:`../mceg/curated_gas_v2_adoption` and the
-:doc:`Gas curation v0.1 record <../mceg/gas_curation_release_0_1>`. The artifacts
+Current default evidence and Gas curation 0.2.0 are in
+:doc:`../mceg/curated_gas_v3_adoption`. The artifacts
 below belong to **curated-gas-v1**; the reproduction scripts explicitly select
 ``curated_v1`` and preserve their original numerical scope.
 

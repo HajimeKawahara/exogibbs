@@ -9,11 +9,19 @@ runtime or test dependency; numerical implementations remain owned by ExoGibbs.
 For installed-package and species lookup, see the
 [optional inspection guide](../documents/mceg/optional_inspection.rst).
 `python mceg/build_catalog.py` copies the historical curated records and current
-`curated-gas-v2` records and study artifacts into a committed wheel catalog. Both this builder and
+`curated-gas-v3` records and study artifacts into a committed wheel catalog. Both this builder and
 `exogibbs.provenance.describe(setup)` work without MCEG. The catalog is a dated
 evidence snapshot; matching declared metadata does not validate a user's run.
 
-[Gas curation v0.1](../documents/mceg/gas_curation_release_0_1.rst), canonically
+[Gas curation 0.2.0](../documents/mceg/curated_gas_v3_adoption.rst) adopts five
+ATcT energy corrections and the provisional NASA/ATcT N2O3 function; C2N2 is
+retained after review. Its [manifest](releases/gas_curation/0.2.0.json) records
+the seven decisions as a delta on the immutable 0.1.0 inventory. The
+[contract](contracts/curated_gas_v3_adoption.yaml) and packaged
+`exogibbs.curated_gas.v3` catalog entry bind the new combined execution.
+Physical accuracy remains unknown; no MCEG runtime dependency is added.
+
+The historical [Gas curation v0.1](../documents/mceg/gas_curation_release_0_1.rst), canonically
 `0.1.0`, records the scientific snapshot at
 `f580e66157edbe6f604e2748d8e1a25d46d08b86`. Its
 [manifest](releases/gas_curation/0.1.0.json) and

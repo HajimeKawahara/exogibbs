@@ -1,0 +1,180 @@
+{
+  "id": "curated-gas-v3",
+  "base_dataset": "curated-gas-v2",
+  "base_data_sha256": "8096a1dc9c0f6e15e222b7c6c9dc6d5693a1a6904913affb463a144034616261",
+  "curation_version": "0.2.0",
+  "temperature_range_K": [
+    1500,
+    4000
+  ],
+  "standard_pressure_Pa": 100000,
+  "gas_constant_J_mol_K": 8.31446261815324,
+  "energy_shifts_J_mol": {
+    "C1S1": -379.0,
+    "C1S2": -739.0,
+    "O3S1": 53,
+    "C1H2O1": 6437.0,
+    "H2O2": 388.0
+  },
+  "nasa9_reactions": {
+    "N2O3": [
+      -184847.92020000005,
+      -2079.161751,
+      1.990771856000002,
+      -0.0013610875862,
+      5.660258128e-07,
+      -1.1384275681e-10,
+      7.229900310899999e-15,
+      -182134.06007988926,
+      -75.118711287
+    ]
+  },
+  "decisions": {
+    "C1S1": {
+      "name": "CS",
+      "status": "prefer_conditionally",
+      "thermal_source": "retained",
+      "energy_source": "ATcT 1.228 balanced D0",
+      "selected_source": "Retained thermal function + ATcT 1.228 energy correction",
+      "reason": "Prefer the balanced ATcT 1.228 energy while retaining the supported NASA thermal function; the 379 J/mol shift is not a significance test.",
+      "review_bounds_K": [
+        1500,
+        4000
+      ],
+      "follow_up": "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+    },
+    "C1S2": {
+      "name": "CS2",
+      "status": "prefer_conditionally",
+      "thermal_source": "retained",
+      "energy_source": "ATcT 1.228 balanced D0",
+      "selected_source": "Retained thermal function + ATcT 1.228 energy correction",
+      "reason": "Prefer the balanced ATcT energy; retain NASA thermals because TIPS crossover and high-temperature caloric discrepancies remain unresolved.",
+      "review_bounds_K": [
+        1500,
+        4000
+      ],
+      "follow_up": "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+    },
+    "O3S1": {
+      "name": "SO3",
+      "status": "prefer_conditionally",
+      "thermal_source": "retained",
+      "energy_source": "ATcT 1.228 balanced D0",
+      "selected_source": "Retained thermal function + ATcT 1.228 energy correction",
+      "reason": "Accept the small consistent 53 J/mol formation-energy refresh in this coordinated adoption; no urgent error correction or thermal replacement is claimed.",
+      "review_bounds_K": [
+        1500,
+        4000
+      ],
+      "follow_up": "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+    },
+    "C1H2O1": {
+      "name": "CH2O",
+      "status": "prefer_conditionally",
+      "thermal_source": "retained",
+      "energy_source": "ATcT 1.228 balanced D0",
+      "selected_source": "Retained thermal function + ATcT 1.228 energy correction",
+      "reason": "Replace the historical JANAF energy anchor with evaluated ATcT energy; retain the fit and its residual rather than adopting an incomplete high-temperature state sum.",
+      "review_bounds_K": [
+        1500,
+        4000
+      ],
+      "follow_up": "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+    },
+    "H2O2": {
+      "name": "H2O2",
+      "status": "prefer_conditionally",
+      "thermal_source": "retained",
+      "energy_source": "ATcT 1.228 balanced D0",
+      "selected_source": "Retained thermal function + ATcT 1.228 energy correction",
+      "reason": "Use balanced ATcT energy and retain the reviewed Dorofeeva thermal evaluation; historical fit-anchor reconstruction and physical uncertainty remain limited.",
+      "review_bounds_K": [
+        1500,
+        4000
+      ],
+      "follow_up": "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+    },
+    "N2O3": {
+      "name": "N2O3",
+      "status": "prefer_conditionally",
+      "thermal_source": "nasa9",
+      "energy_source": "ATcT 1.228 balanced D0",
+      "selected_source": "NASA thermal reaction + ATcT 1.228",
+      "reason": "Prefer the reviewed NASA/ATcT replacement over the 1964 JANAF fit. The aligned 300 K dissociation check supports consistency, not independent hot accuracy; original Gurvich inputs remain a limitation.",
+      "review_bounds_K": [
+        1500,
+        4000
+      ],
+      "follow_up": "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+    }
+  },
+  "retained_decisions": {
+    "C2N2": {
+      "species": "C2N2",
+      "name": "C2N2",
+      "variant": "retained",
+      "decision": "retain",
+      "reason": "Retain the current function: the small ATcT energy difference and unresolved NASA thermal discrepancy do not establish a meaningful improvement. The optional candidate remains available.",
+      "candidate": "tests/data/validation/c2n2_candidate/20261106/candidate.json",
+      "candidate_sha256": "52700f2299de70132cfc28ccfa67fcb1ba4fdb1dc4f9c976bace36cf538712d1",
+      "review": "documents/mceg/c2n2_candidate.rst",
+      "review_sha256": "d43e6e988dbeb52d29a6a97ca0e24b8394f82c81312131c899e749b49402180d"
+    }
+  },
+  "candidate_references": {
+    "C1S1": {
+      "path": "tests/data/validation/cs_candidate/20261105/candidate.json",
+      "sha256": "3549d19958a1a47c27bc03df668036c5d7c6d795ca854a4ac3b707e0e8e0a26f",
+      "variant": "energy_only"
+    },
+    "C1S2": {
+      "path": "tests/data/validation/cs2_candidate/20261105/candidate.json",
+      "sha256": "230e6b9fa208807c639056e6f7eaadc0a84d5d5965848cadb0907480ae6fecb8",
+      "variant": "energy_only"
+    },
+    "O3S1": {
+      "path": "tests/data/validation/so3_candidate/20261105/candidate.json",
+      "sha256": "de7993cd5dfdcedecbc2a9e2c80f7ae53ac1975e202c8087002a96115b03eea9",
+      "variant": "energy_only"
+    },
+    "C1H2O1": {
+      "path": "tests/data/validation/ch2o_candidate/20261105/candidate.json",
+      "sha256": "89f9657071dc4873ba06162647a675a2940354dd776f7b8e4570d01d5a42ff2f",
+      "variant": "energy_only"
+    },
+    "H2O2": {
+      "path": "tests/data/validation/h2o2_candidate/20261105/candidate.json",
+      "sha256": "812cb100f2b56cff881a2fd9328fd0812e0c7e29c2268ab2b3fd09eedb89a435",
+      "variant": "energy_only"
+    },
+    "N2O3": {
+      "path": "tests/data/validation/n2o3_candidate/20261105/candidate.json",
+      "sha256": "851bfb62c07fe86051eba0520ed5dbc088f0baec7160ff4fd8c4ae8d14f5897f",
+      "variant": "nasa_atct"
+    }
+  },
+  "source_sha256": {
+    "src/exogibbs/data/curated/gas_v2.json": "8096a1dc9c0f6e15e222b7c6c9dc6d5693a1a6904913affb463a144034616261",
+    "tests/data/validation/curated_gas_v3_adoption/20261203/selection.json": "c6757dd03dc18937e44ec0f92fd917bb777310aa1932e029c3f555a27dbbfe46",
+    "tests/data/validation/cs_candidate/20261105/candidate.json": "3549d19958a1a47c27bc03df668036c5d7c6d795ca854a4ac3b707e0e8e0a26f",
+    "documents/mceg/cs_candidate.rst": "afd9be8f57ff887944bff696eb37aab2fc00aafe919afa0a784cd4e26f6cef72",
+    "tests/data/validation/cs2_candidate/20261105/candidate.json": "230e6b9fa208807c639056e6f7eaadc0a84d5d5965848cadb0907480ae6fecb8",
+    "documents/mceg/cs2_candidate.rst": "d34855c9ade07dc30c2f28cc3cb4b0bed67f54ff27c29c8bef09a9f5f66c034d",
+    "tests/data/validation/so3_candidate/20261105/candidate.json": "de7993cd5dfdcedecbc2a9e2c80f7ae53ac1975e202c8087002a96115b03eea9",
+    "documents/mceg/so3_candidate.rst": "44067528a00866301bb95fdfbdd95d9cde6dafef227834b7855e1b1e05a3abfe",
+    "tests/data/validation/ch2o_candidate/20261105/candidate.json": "89f9657071dc4873ba06162647a675a2940354dd776f7b8e4570d01d5a42ff2f",
+    "documents/mceg/ch2o_candidate.rst": "3257582b311e8196c4eaab9b941e64109650d14ad76489d762f2197d7a6c0536",
+    "tests/data/validation/h2o2_candidate/20261105/candidate.json": "812cb100f2b56cff881a2fd9328fd0812e0c7e29c2268ab2b3fd09eedb89a435",
+    "documents/mceg/h2o2_candidate.rst": "921bb973d88edfd44ba6743a0bbdc3fa313f4b587a2c07712a0c136feef06fbc",
+    "tests/data/validation/n2o3_candidate/20261105/candidate.json": "851bfb62c07fe86051eba0520ed5dbc088f0baec7160ff4fd8c4ae8d14f5897f",
+    "documents/mceg/n2o3_candidate.rst": "f3336115a2a5d09819c1a91ba752e0a3701277b1ab86547c2852443796a0021d",
+    "tests/data/validation/c2n2_candidate/20261106/candidate.json": "52700f2299de70132cfc28ccfa67fcb1ba4fdb1dc4f9c976bace36cf538712d1",
+    "documents/mceg/c2n2_candidate.rst": "d43e6e988dbeb52d29a6a97ca0e24b8394f82c81312131c899e749b49402180d"
+  },
+  "sources": {
+    "ATcT": "https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php",
+    "adoption": "documents/mceg/curated_gas_v3_adoption.rst"
+  },
+  "interpretation": "Five balanced energy corrections and one provisional NASA/ATcT N2O3 replacement on curated-gas-v2. C2N2 is retained after individual review. Numerical verification and scoped source support do not establish complete physical accuracy."
+}

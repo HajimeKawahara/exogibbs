@@ -1,7 +1,10 @@
 Curated gas thermochemistry datasets
 ====================================
 
-The current default is ``curated-gas-v2``: 27 reviewed recommendations update
+The current default is ``curated-gas-v3`` (curation release 0.2.0): five
+balanced ATcT 1.228 energy corrections for CS, CS2, SO3, CH2O and H2O2, plus
+the provisional NASA/ATcT N2O3 function. C2N2 is retained after review.
+The base ``curated-gas-v2`` has 27 reviewed recommendations updating
 28 species on ``curated-ch2-v1``, including coordinated cis/trans-HNO2 energies.
 The existing thermal functions are retained except for evaluated 2025 O2
 thermals. HNCO/NCO and NO2/N2O4 energies are coordinated, while NaCN, KCN and

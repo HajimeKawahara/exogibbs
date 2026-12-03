@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "provider": "exogibbs",
-  "record_version": "2026-11-06",
+  "record_version": "2026-12-03",
   "models": [
     {
       "id": "exogibbs.curated_gas.v1",
@@ -7557,7 +7557,7 @@
               "sha256": "2ea0b88cc1dea94bdbeb877fe02dacf8eab2eebb29e390b83bbcb1a2637dedcf"
             }
           ],
-          "summary": "Default curated-gas-v2 combines 27 reviewed recommendations on curated-ch2-v1, changing 28 species including coordinated cis/trans-HNO2 energies. HNCO/NCO and NO2/N2O4 are coordinated as well. Existing thermal fits and their residuals are retained except for the evaluated 2025 natural-isotope O2 thermal correction. NaCN, KCN and C2N2 remain unchanged. The actual combined factory receives 150 fresh equilibrium solves in the ion-inclusive and neutral networks, with tighter independent-candidate, path and FastChem controls. Individual candidate responses are not relabeled as combined-model results. Scoped source choice and numerical verification are supported; complete physical accuracy remains unknown. Historical named models remain available. Your conditions have not been evaluated.",
+          "summary": "Former default curated-gas-v2 combines 27 reviewed recommendations on curated-ch2-v1, changing 28 species including coordinated cis/trans-HNO2 energies. HNCO/NCO and NO2/N2O4 are coordinated as well. Existing thermal fits and their residuals are retained except for the evaluated 2025 natural-isotope O2 thermal correction. NaCN, KCN and C2N2 remain unchanged. The actual combined factory receives 150 fresh equilibrium solves in the ion-inclusive and neutral networks, with tighter independent-candidate, path and FastChem controls. Individual candidate responses are not relabeled as combined-model results. Scoped source choice and numerical verification are supported; complete physical accuracy remains unknown. Historical named models remain available. Your conditions have not been evaluated.",
           "links": [
             "https://github.com/HajimeKawahara/exogibbs/blob/develop/documents/mceg/curated_gas_v2_adoption.rst"
           ]
@@ -7584,6 +7584,692 @@
           "summary": "Gas curation v0.1 (0.1.0) freezes the 108-molecule review and adoption decisions for curated-gas-v2 at scientific snapshot f580e66157edbe6f604e2748d8e1a25d46d08b86. It records existing source assessments, retained/provisional choices and unresolved follow-ups, together with production verification and the separate 540-constant FastChem 4.0.4 comparison including updated HCN. This release adds no coefficients or new equilibrium calculations. Complete physical accuracy remains unknown. Curation, dataset, software and MCEG schema versions are distinct; your calculation conditions have not been evaluated.",
           "links": [
             "https://github.com/HajimeKawahara/exogibbs/blob/develop/documents/mceg/gas_curation_release_0_1.rst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exogibbs.curated_gas.v3",
+      "label": "Curated gas v3 ATcT follow-ups (ion-inclusive lookup)",
+      "dataset": "curated-gas-v3",
+      "identity": {
+        "data_sha256": "49feabee23ad0bec7836e6b3c9fcd47dd2d0a4fef0d6b727e5cd98fc48c6cedb",
+        "settings": {
+          "ions": true
+        }
+      },
+      "species": [
+        {
+          "id": "Al1+",
+          "aliases": []
+        },
+        {
+          "id": "Al1-",
+          "aliases": []
+        },
+        {
+          "id": "Al1H1",
+          "aliases": [
+            "AlH"
+          ]
+        },
+        {
+          "id": "Ar1+",
+          "aliases": []
+        },
+        {
+          "id": "C1+",
+          "aliases": []
+        },
+        {
+          "id": "C1-",
+          "aliases": []
+        },
+        {
+          "id": "C1H1N1O1",
+          "aliases": [
+            "HNCO"
+          ]
+        },
+        {
+          "id": "C1H1N1_hcn",
+          "aliases": [
+            "HCN"
+          ]
+        },
+        {
+          "id": "C1H1N1_hnc",
+          "aliases": [
+            "HNC"
+          ]
+        },
+        {
+          "id": "C1H1O1",
+          "aliases": [
+            "HCO"
+          ]
+        },
+        {
+          "id": "C1H1P1",
+          "aliases": [
+            "HCP"
+          ]
+        },
+        {
+          "id": "C1H2",
+          "aliases": [
+            "CH2"
+          ]
+        },
+        {
+          "id": "C1H2O1",
+          "aliases": [
+            "CH2O"
+          ]
+        },
+        {
+          "id": "C1H4",
+          "aliases": [
+            "CH4"
+          ]
+        },
+        {
+          "id": "C1N1",
+          "aliases": [
+            "CN"
+          ]
+        },
+        {
+          "id": "C1N1O1",
+          "aliases": [
+            "NCO"
+          ]
+        },
+        {
+          "id": "C1N2_cnn",
+          "aliases": [
+            "CNN"
+          ]
+        },
+        {
+          "id": "C1N2_ncn",
+          "aliases": [
+            "NCN"
+          ]
+        },
+        {
+          "id": "C1O1",
+          "aliases": [
+            "CO"
+          ]
+        },
+        {
+          "id": "C1O1S1",
+          "aliases": [
+            "COS"
+          ]
+        },
+        {
+          "id": "C1O2",
+          "aliases": [
+            "CO2"
+          ]
+        },
+        {
+          "id": "C1S1",
+          "aliases": [
+            "CS"
+          ]
+        },
+        {
+          "id": "C1S2",
+          "aliases": [
+            "CS2"
+          ]
+        },
+        {
+          "id": "C2",
+          "aliases": [
+            "C2"
+          ]
+        },
+        {
+          "id": "C2H1",
+          "aliases": [
+            "C2H",
+            "CCH"
+          ]
+        },
+        {
+          "id": "C2H2",
+          "aliases": [
+            "C2H2"
+          ]
+        },
+        {
+          "id": "C2N1",
+          "aliases": [
+            "CNC"
+          ]
+        },
+        {
+          "id": "C2N2",
+          "aliases": []
+        },
+        {
+          "id": "C2O1",
+          "aliases": [
+            "C2O"
+          ]
+        },
+        {
+          "id": "C3O2",
+          "aliases": [
+            "C3O2"
+          ]
+        },
+        {
+          "id": "C4N2",
+          "aliases": [
+            "C4N2"
+          ]
+        },
+        {
+          "id": "Ca1+",
+          "aliases": []
+        },
+        {
+          "id": "Ca1-",
+          "aliases": []
+        },
+        {
+          "id": "Ca1H1",
+          "aliases": [
+            "CaH"
+          ]
+        },
+        {
+          "id": "Cl1+",
+          "aliases": []
+        },
+        {
+          "id": "Cl1-",
+          "aliases": []
+        },
+        {
+          "id": "Co1+",
+          "aliases": []
+        },
+        {
+          "id": "Co1-",
+          "aliases": []
+        },
+        {
+          "id": "Co1H1",
+          "aliases": [
+            "CoH"
+          ]
+        },
+        {
+          "id": "Cr1+",
+          "aliases": []
+        },
+        {
+          "id": "Cr1-",
+          "aliases": []
+        },
+        {
+          "id": "Cr1H1",
+          "aliases": [
+            "CrH"
+          ]
+        },
+        {
+          "id": "Cu1+",
+          "aliases": []
+        },
+        {
+          "id": "Cu1-",
+          "aliases": []
+        },
+        {
+          "id": "Cu1H1",
+          "aliases": [
+            "CuH"
+          ]
+        },
+        {
+          "id": "F1+",
+          "aliases": []
+        },
+        {
+          "id": "F1-",
+          "aliases": []
+        },
+        {
+          "id": "Fe1+",
+          "aliases": []
+        },
+        {
+          "id": "Fe1-",
+          "aliases": []
+        },
+        {
+          "id": "Fe1H1",
+          "aliases": [
+            "FeH"
+          ]
+        },
+        {
+          "id": "Ge1+",
+          "aliases": []
+        },
+        {
+          "id": "Ge1-",
+          "aliases": []
+        },
+        {
+          "id": "Ge1H1",
+          "aliases": [
+            "GeH"
+          ]
+        },
+        {
+          "id": "H1+",
+          "aliases": []
+        },
+        {
+          "id": "H1-",
+          "aliases": []
+        },
+        {
+          "id": "H1K1",
+          "aliases": [
+            "KH"
+          ]
+        },
+        {
+          "id": "H1Mg1",
+          "aliases": [
+            "MgH"
+          ]
+        },
+        {
+          "id": "H1Mn1",
+          "aliases": [
+            "MnH"
+          ]
+        },
+        {
+          "id": "H1N1O1",
+          "aliases": [
+            "HNO"
+          ]
+        },
+        {
+          "id": "H1N1O2cis",
+          "aliases": [
+            "cis-HNO2"
+          ]
+        },
+        {
+          "id": "H1N1O2trans",
+          "aliases": [
+            "trans-HNO2"
+          ]
+        },
+        {
+          "id": "H1Na1",
+          "aliases": [
+            "NaH"
+          ]
+        },
+        {
+          "id": "H1Ni1",
+          "aliases": [
+            "NiH"
+          ]
+        },
+        {
+          "id": "H1O1",
+          "aliases": [
+            "OH"
+          ]
+        },
+        {
+          "id": "H1O2",
+          "aliases": [
+            "HO2"
+          ]
+        },
+        {
+          "id": "H1S1",
+          "aliases": [
+            "SH"
+          ]
+        },
+        {
+          "id": "H1Ti1",
+          "aliases": [
+            "TiH"
+          ]
+        },
+        {
+          "id": "H1Zn1",
+          "aliases": [
+            "ZnH"
+          ]
+        },
+        {
+          "id": "H2",
+          "aliases": []
+        },
+        {
+          "id": "H2N1",
+          "aliases": [
+            "NH2"
+          ]
+        },
+        {
+          "id": "H2N2",
+          "aliases": [
+            "cis-H2N2"
+          ]
+        },
+        {
+          "id": "H2O1",
+          "aliases": [
+            "H2O"
+          ]
+        },
+        {
+          "id": "H2O2",
+          "aliases": []
+        },
+        {
+          "id": "H2S1",
+          "aliases": [
+            "H2S"
+          ]
+        },
+        {
+          "id": "H3N1",
+          "aliases": [
+            "NH3"
+          ]
+        },
+        {
+          "id": "H4N2",
+          "aliases": [
+            "N2H4"
+          ]
+        },
+        {
+          "id": "He1+",
+          "aliases": []
+        },
+        {
+          "id": "K1+",
+          "aliases": []
+        },
+        {
+          "id": "K1-",
+          "aliases": []
+        },
+        {
+          "id": "K2",
+          "aliases": [
+            "K2"
+          ]
+        },
+        {
+          "id": "Mg1+",
+          "aliases": []
+        },
+        {
+          "id": "Mn1+",
+          "aliases": []
+        },
+        {
+          "id": "N1+",
+          "aliases": []
+        },
+        {
+          "id": "N1O1",
+          "aliases": [
+            "NO"
+          ]
+        },
+        {
+          "id": "N1O2",
+          "aliases": [
+            "NO2"
+          ]
+        },
+        {
+          "id": "N1O3",
+          "aliases": [
+            "NO3"
+          ]
+        },
+        {
+          "id": "N1V1",
+          "aliases": [
+            "VN"
+          ]
+        },
+        {
+          "id": "N2",
+          "aliases": []
+        },
+        {
+          "id": "N2O1",
+          "aliases": [
+            "N2O"
+          ]
+        },
+        {
+          "id": "N2O3",
+          "aliases": []
+        },
+        {
+          "id": "N2O4",
+          "aliases": [
+            "N2O4"
+          ]
+        },
+        {
+          "id": "N2O5",
+          "aliases": [
+            "N2O5"
+          ]
+        },
+        {
+          "id": "Na1+",
+          "aliases": []
+        },
+        {
+          "id": "Na1-",
+          "aliases": []
+        },
+        {
+          "id": "Na2",
+          "aliases": [
+            "Na2"
+          ]
+        },
+        {
+          "id": "Ne1+",
+          "aliases": []
+        },
+        {
+          "id": "Ni1+",
+          "aliases": []
+        },
+        {
+          "id": "Ni1-",
+          "aliases": []
+        },
+        {
+          "id": "O1+",
+          "aliases": []
+        },
+        {
+          "id": "O1-",
+          "aliases": []
+        },
+        {
+          "id": "O1S1",
+          "aliases": [
+            "SO"
+          ]
+        },
+        {
+          "id": "O1Si1",
+          "aliases": [
+            "SiO"
+          ]
+        },
+        {
+          "id": "O1Ti1",
+          "aliases": [
+            "TiO"
+          ]
+        },
+        {
+          "id": "O1V1",
+          "aliases": [
+            "VO"
+          ]
+        },
+        {
+          "id": "O2",
+          "aliases": [
+            "O2"
+          ]
+        },
+        {
+          "id": "O2S1",
+          "aliases": [
+            "SO2"
+          ]
+        },
+        {
+          "id": "O2Ti1",
+          "aliases": [
+            "TiO2"
+          ]
+        },
+        {
+          "id": "O3",
+          "aliases": [
+            "O3"
+          ]
+        },
+        {
+          "id": "O3S1",
+          "aliases": [
+            "SO3"
+          ]
+        },
+        {
+          "id": "P1+",
+          "aliases": []
+        },
+        {
+          "id": "P1-",
+          "aliases": []
+        },
+        {
+          "id": "P1S1",
+          "aliases": [
+            "PS"
+          ]
+        },
+        {
+          "id": "P4S3",
+          "aliases": [
+            "P4S3"
+          ]
+        },
+        {
+          "id": "S1+",
+          "aliases": []
+        },
+        {
+          "id": "S1-",
+          "aliases": []
+        },
+        {
+          "id": "S2",
+          "aliases": []
+        },
+        {
+          "id": "Si1+",
+          "aliases": []
+        },
+        {
+          "id": "Si1-",
+          "aliases": []
+        },
+        {
+          "id": "Ti1+",
+          "aliases": []
+        },
+        {
+          "id": "Ti1-",
+          "aliases": []
+        },
+        {
+          "id": "V1+",
+          "aliases": []
+        },
+        {
+          "id": "V1-",
+          "aliases": []
+        },
+        {
+          "id": "Zn1+",
+          "aliases": []
+        }
+      ],
+      "records": [
+        {
+          "id": "gas_v3_adoption",
+          "path": "contracts/curated_gas_v3_adoption.yaml",
+          "sha256": "057126b7981edf2bf719af514224b60d04eb39b427fb65eed97dc85c7a016c2b",
+          "species": [
+            "*",
+            "C1H2O1",
+            "C1S1",
+            "C1S2",
+            "C2N2",
+            "H2O2",
+            "N2O3",
+            "O3S1"
+          ],
+          "assessments": [
+            "scientific_selection_review",
+            "production_adoption_review",
+            "physical_accuracy_review"
+          ],
+          "artifacts": [
+            {
+              "path": "artifacts/gas_v3_adoption_receipt.json",
+              "sha256": "8ff0f9f9de77ac5cc78bc3ec1404362df071042959e76aa88f93d0fe5fe8bc59"
+            },
+            {
+              "path": "artifacts/gas_v3_adoption_summary.json",
+              "sha256": "1c91c1cf476b283095b1efafe7b54f6f06b91f57b11fe3d7f8ba6a3149b3de33"
+            },
+            {
+              "path": "artifacts/gas_curation_v0_2_0.json",
+              "sha256": "8acc78a4d4c6ab5882fc9da08f2257cf83177aa7bccb062425e02086effe5498"
+            }
+          ],
+          "summary": "Default curated-gas-v3 adopts five balanced ATcT 1.228 energy corrections (CS, CS2, SO3, CH2O, H2O2) and the provisional NASA/ATcT N2O3 function on gas v2. C2N2 is retained after individual review. Gas curation 0.2.0 records these seven decisions as a delta on immutable 0.1.0. The actual combined factory passes 150 fresh endpoints, six tighter references, ten path controls and two same-data PyFastChem 3.1.3 checks. These are solver comparisons, not native FastChem thermochemistry comparisons. Scoped selection and numerical verification are supported; complete physical accuracy remains unknown. Historical models and candidate receipts retain their identities. Your conditions have not been evaluated.",
+          "links": [
+            "https://github.com/HajimeKawahara/exogibbs/blob/develop/documents/mceg/curated_gas_v3_adoption.rst"
           ]
         }
       ]
