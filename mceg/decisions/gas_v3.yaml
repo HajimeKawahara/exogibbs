@@ -1,0 +1,485 @@
+{
+  "schema_version": "0.4",
+  "model": {
+    "id": "exogibbs.curated_gas.v3.decisions",
+    "name": "Curated gas v3 ATcT follow-up adoption: source decisions",
+    "description": "Historical source choices transcribed from the pinned dataset and review contract. These Decision records preserve the choices and their limitations; they introduce no new scientific review or numerical data.",
+    "implementation": {
+      "repository": "https://github.com/HajimeKawahara/exogibbs",
+      "revision": "sha256:bb2f1b0393c64af28b25d1b1503e216a66e599fe27ced85c753d1b9148059a10",
+      "entry_points": [
+        "exogibbs.presets.curated_v3.chemsetup",
+        "exogibbs.presets.curated.chemsetup"
+      ]
+    }
+  },
+  "assumptions": [],
+  "domains": [
+    {
+      "kind": "scientific_applicability",
+      "status": "unknown",
+      "description": "Recording a historical choice does not establish complete physical accuracy.",
+      "conditions": [],
+      "evidence": [
+        "archived_review"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "scientific_selection",
+      "revision": "1",
+      "kind": "theoretical",
+      "statement": "Adopt balanced ATcT 1.228 energy-only corrections for CS, CS2, SO3, CH2O and H2O2, and provisionally replace N2O3 with its absolute NASA/ATcT candidate. Retain C2N2 after individual review. Thermal gaps and correlated physical uncertainties remain open.",
+      "scope": "Curated gas v3 on pinned gas v2; six changes and retained C2N2, 1500-4000 K, one-bar standard pressure, fixed 537-species ion-inclusive and 421-species neutral gas networks."
+    },
+    {
+      "id": "physical_accuracy",
+      "revision": "1",
+      "kind": "physical_validation",
+      "statement": "Complete physical thermochemical uncertainty and atmospheric abundance accuracy of the combined model are established.",
+      "scope": "Curated gas v3 on pinned gas v2; six changes and retained C2N2, 1500-4000 K, one-bar standard pressure, fixed 537-species ion-inclusive and 421-species neutral gas networks."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "archived_review",
+      "kind": "theory",
+      "summary": "Pinned provider source choices and their original scientific review; numerical data and previous assessments remain historical records.",
+      "sources": [
+        "src/exogibbs/data/curated/gas_v3.json",
+        "mceg/contracts/curated_gas_v3_adoption.yaml"
+      ],
+      "scope": "curated-gas-v3 historical source selection only; not a new literature or numerical validation.",
+      "artifacts": [
+        {
+          "source": "src/exogibbs/data/curated/gas_v3.json",
+          "sha256": "49feabee23ad0bec7836e6b3c9fcd47dd2d0a4fef0d6b727e5cd98fc48c6cedb"
+        },
+        {
+          "source": "mceg/contracts/curated_gas_v3_adoption.yaml",
+          "sha256": "057126b7981edf2bf719af514224b60d04eb39b427fb65eed97dc85c7a016c2b"
+        }
+      ],
+      "provenance": {
+        "role": "secondary",
+        "location": "decisions and retained_decisions in the numerical JSON; Claims and Assessments in the review contract.",
+        "inspection": "inspected",
+        "note": "The provider records were inspected for transcription. Their underlying papers and calculations were not repeated."
+      }
+    }
+  ],
+  "subjects": [
+    {
+      "id": "archived_preset",
+      "implementation": {
+        "repository": "https://github.com/HajimeKawahara/exogibbs",
+        "revision": "sha256:bb2f1b0393c64af28b25d1b1503e216a66e599fe27ced85c753d1b9148059a10",
+        "entry_points": [
+          "exogibbs.presets.curated_v3.chemsetup",
+          "exogibbs.presets.curated.chemsetup"
+        ]
+      },
+      "selected_files": {
+        "src/exogibbs/data/curated/gas_v3.json": "49feabee23ad0bec7836e6b3c9fcd47dd2d0a4fef0d6b727e5cd98fc48c6cedb"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "production_gas_domain",
+      "scope": "Curated gas v3 on pinned gas v2; six changes and retained C2N2, 1500-4000 K, one-bar standard pressure, fixed 537-species ion-inclusive and 421-species neutral gas networks.",
+      "settings": {
+        "dataset": "curated-gas-v3",
+        "base_dataset": "curated-gas-v2",
+        "curation_version": "0.2.0",
+        "networks": "ions and neutral",
+        "selected_reviews": 7,
+        "unique_updated_species": 6,
+        "retained_candidate": "C2N2"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "id": "scientific_selection_review",
+      "kind": "evidence_support",
+      "claim": "scientific_selection",
+      "claim_revision": "1",
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "method": {
+        "id": "archived_review_transcription",
+        "revision": "1",
+        "description": "Preserve the cited claim, prose scope, reasons and outcome from the pinned review contract; no new scientific assessment or solver execution."
+      },
+      "evidence": [
+        "archived_review"
+      ],
+      "reasons": [
+        "CS: Prefer the balanced ATcT 1.228 energy while retaining the supported NASA thermal function; the 379 J/mol shift is not a significance test.",
+        "CS2: Prefer the balanced ATcT energy; retain NASA thermals because TIPS crossover and high-temperature caloric discrepancies remain unresolved.",
+        "SO3: Accept the small consistent 53 J/mol formation-energy refresh in this coordinated adoption; no urgent error correction or thermal replacement is claimed.",
+        "CH2O: Replace the historical JANAF energy anchor with evaluated ATcT energy; retain the fit and its residual rather than adopting an incomplete high-temperature state sum.",
+        "H2O2: Use balanced ATcT energy and retain the reviewed Dorofeeva thermal evaluation; historical fit-anchor reconstruction and physical uncertainty remain limited.",
+        "N2O3: Prefer the reviewed NASA/ATcT replacement over the 1964 JANAF fit. The aligned 300 K dissociation check supports consistency, not independent hot accuracy; original Gurvich inputs remain a limitation.",
+        "C2N2: Retain the current function: the small ATcT energy difference and unresolved NASA thermal discrepancy do not establish a meaningful improvement. The optional candidate remains available."
+      ],
+      "status": "supported",
+      "origin": "reviewed"
+    },
+    {
+      "id": "physical_accuracy_review",
+      "kind": "evidence_support",
+      "claim": "physical_accuracy",
+      "claim_revision": "1",
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "method": {
+        "id": "archived_review_transcription",
+        "revision": "1",
+        "description": "Preserve the cited claim, prose scope, reasons and outcome from the pinned review contract; no new scientific assessment or solver execution."
+      },
+      "evidence": [
+        "archived_review"
+      ],
+      "reasons": [
+        "Scoped source preference and numerical consistency are not a full reaction covariance or high-temperature atmospheric accuracy model."
+      ],
+      "status": "unknown",
+      "origin": "reviewed"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "The original provider JSON and metadata remain frozen compatibility snapshots. Only recorded alternatives are listed; missing alternatives have not been reconstructed.",
+      "evidence": [
+        "archived_review"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "source_choice_C1H2O1",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for C1H2O1?",
+      "scope": "curated-gas-v3, C1H2O1, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for C1H2O1."
+        },
+        {
+          "id": "recorded_source",
+          "description": "name: CH2O; thermal_source: retained; energy_source: ATcT 1.228 balanced D0; selected_source: Retained thermal function + ATcT 1.228 energy correction; review_bounds_K: [1500, 4000]"
+        }
+      ],
+      "selected": "recorded_source",
+      "reasons": [
+        "Replace the historical JANAF energy anchor with evaluated ATcT energy; retain the fit and its residual rather than adopting an incomplete high-temperature state sum."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: prefer_conditionally. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+      ]
+    },
+    {
+      "id": "source_choice_C1S1",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for C1S1?",
+      "scope": "curated-gas-v3, C1S1, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for C1S1."
+        },
+        {
+          "id": "recorded_source",
+          "description": "name: CS; thermal_source: retained; energy_source: ATcT 1.228 balanced D0; selected_source: Retained thermal function + ATcT 1.228 energy correction; review_bounds_K: [1500, 4000]"
+        }
+      ],
+      "selected": "recorded_source",
+      "reasons": [
+        "Prefer the balanced ATcT 1.228 energy while retaining the supported NASA thermal function; the 379 J/mol shift is not a significance test."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: prefer_conditionally. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+      ]
+    },
+    {
+      "id": "source_choice_C1S2",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for C1S2?",
+      "scope": "curated-gas-v3, C1S2, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for C1S2."
+        },
+        {
+          "id": "recorded_source",
+          "description": "name: CS2; thermal_source: retained; energy_source: ATcT 1.228 balanced D0; selected_source: Retained thermal function + ATcT 1.228 energy correction; review_bounds_K: [1500, 4000]"
+        }
+      ],
+      "selected": "recorded_source",
+      "reasons": [
+        "Prefer the balanced ATcT energy; retain NASA thermals because TIPS crossover and high-temperature caloric discrepancies remain unresolved."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: prefer_conditionally. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+      ]
+    },
+    {
+      "id": "source_choice_C2N2",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for C2N2?",
+      "scope": "curated-gas-v3, C2N2, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for C2N2."
+        },
+        {
+          "id": "adopt_candidate",
+          "description": "Adopt the optional reviewed candidate in tests/data/validation/c2n2_candidate/20261106/candidate.json; not selected in this review."
+        }
+      ],
+      "selected": "retain_base",
+      "reasons": [
+        "Retain the current function: the small ATcT energy difference and unresolved NASA thermal discrepancy do not establish a meaningful improvement. The optional candidate remains available."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: retain. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Revisit this choice if new source evidence changes the recorded comparison or resolves the stated limitations."
+      ]
+    },
+    {
+      "id": "source_choice_H2O2",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for H2O2?",
+      "scope": "curated-gas-v3, H2O2, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for H2O2."
+        },
+        {
+          "id": "recorded_source",
+          "description": "name: H2O2; thermal_source: retained; energy_source: ATcT 1.228 balanced D0; selected_source: Retained thermal function + ATcT 1.228 energy correction; review_bounds_K: [1500, 4000]"
+        }
+      ],
+      "selected": "recorded_source",
+      "reasons": [
+        "Use balanced ATcT energy and retain the reviewed Dorofeeva thermal evaluation; historical fit-anchor reconstruction and physical uncertainty remain limited."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: prefer_conditionally. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+      ]
+    },
+    {
+      "id": "source_choice_N2O3",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for N2O3?",
+      "scope": "curated-gas-v3, N2O3, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for N2O3."
+        },
+        {
+          "id": "recorded_source",
+          "description": "name: N2O3; thermal_source: nasa9; energy_source: ATcT 1.228 balanced D0; selected_source: NASA thermal reaction + ATcT 1.228; review_bounds_K: [1500, 4000]"
+        }
+      ],
+      "selected": "recorded_source",
+      "reasons": [
+        "Prefer the reviewed NASA/ATcT replacement over the 1964 JANAF fit. The aligned 300 K dissociation check supports consistency, not independent hot accuracy; original Gurvich inputs remain a limitation."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: prefer_conditionally. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+      ]
+    },
+    {
+      "id": "source_choice_O3S1",
+      "revision": "1",
+      "question": "Which thermochemistry source should curated-gas-v3 use for O3S1?",
+      "scope": "curated-gas-v3, O3S1, 1500-4000 K, 1 bar standard pressure.",
+      "options": [
+        {
+          "id": "retain_base",
+          "description": "Retain curated-gas-v2 thermochemistry for O3S1."
+        },
+        {
+          "id": "recorded_source",
+          "description": "name: SO3; thermal_source: retained; energy_source: ATcT 1.228 balanced D0; selected_source: Retained thermal function + ATcT 1.228 energy correction; review_bounds_K: [1500, 4000]"
+        }
+      ],
+      "selected": "recorded_source",
+      "reasons": [
+        "Accept the small consistent 53 J/mol formation-energy refresh in this coordinated adoption; no urgent error correction or thermal replacement is claimed."
+      ],
+      "basis": [
+        {
+          "kind": "evidence",
+          "id": "archived_review",
+          "sha256": "20b5517063e1d1f5550698d0e83d052d7485ea48d548a7293494daaa37668c3c"
+        },
+        {
+          "kind": "assessment",
+          "id": "scientific_selection_review",
+          "sha256": "2d177f5ae8b8cb0fe2d2c580e7b0f9d3b3f88ee4616a98ec0b0bcfc8da289cd8"
+        },
+        {
+          "kind": "assessment",
+          "id": "physical_accuracy_review",
+          "sha256": "0874c9162553cc10b3502448ad17c304277041141ba0a938b319b1b2a9fcf070"
+        }
+      ],
+      "subject": "archived_preset",
+      "context": "production_gas_domain",
+      "limitations": [
+        "Archived source-choice status: prefer_conditionally. This is a choice, not a scientific-support assessment.",
+        "Complete physical accuracy remains unestablished; the cited unknown assessments retain their original scope."
+      ],
+      "reconsider_when": [
+        "Full reaction covariance and hot thermal/atmospheric accuracy remain unquantified."
+      ]
+    }
+  ]
+}

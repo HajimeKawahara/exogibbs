@@ -22,7 +22,16 @@ they are not the place to author subsequent decision revisions. Existing
 contracts remain unchanged. No numerical data, assessment outcomes or runtime
 dependencies change in this migration.
 
-[Gas curation v0.1](../documents/mceg/gas_curation_release_0_1.rst), canonically
+[Gas curation 0.2.0](../documents/mceg/curated_gas_v3_adoption.rst) adopts five
+ATcT energy corrections and the provisional NASA/ATcT N2O3 function; C2N2 is
+retained after review. Its [manifest](releases/gas_curation/0.2.0.json) records
+the seven decisions as a delta on the immutable 0.1.0 inventory. The
+[contract](contracts/curated_gas_v3_adoption.yaml) binds the new combined
+execution; its source choices are transcribed in
+[Decision records](decisions/gas_v3.yaml). Physical accuracy remains unknown;
+no MCEG runtime dependency is added.
+
+The historical [Gas curation v0.1](../documents/mceg/gas_curation_release_0_1.rst), canonically
 `0.1.0`, records the scientific snapshot at
 `f580e66157edbe6f604e2748d8e1a25d46d08b86`. Its
 [manifest](releases/gas_curation/0.1.0.json) and

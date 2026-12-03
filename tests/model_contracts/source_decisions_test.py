@@ -19,7 +19,7 @@ DECISIONS = ROOT / "mceg/decisions"
 
 def test_all_decision_basis_pins_resolve_to_the_recorded_review():
     paths = sorted(DECISIONS.glob("*.yaml"))
-    assert len(paths) == 16
+    assert len(paths) == 17
     count = 0
     for path in paths:
         contract = load_contract(path)
@@ -28,7 +28,7 @@ def test_all_decision_basis_pins_resolve_to_the_recorded_review():
             for pin in decision.basis:
                 assert decision_basis_digest(contract, pin.kind, pin.id) == pin.sha256
         count += len(contract.decisions)
-    assert count == 124
+    assert count == 131
 
 
 def test_transcribed_assessments_preserve_original_claims_and_subjects():

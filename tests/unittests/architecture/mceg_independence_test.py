@@ -21,14 +21,14 @@ sys.meta_path.insert(0, BlockMCEG())
 from exogibbs.presets import (
     curated, curated_c2h, curated_c2h2, curated_ch2, curated_cn, curated_co2,
     curated_cos, curated_h2o, curated_hcp, curated_ho2, curated_kh, curated_oh,
-    curated_ps, curated_tio, curated_tio2, curated_v1, curated_v2,
+    curated_ps, curated_tio, curated_tio2, curated_v1, curated_v2, curated_v3,
 )
 from exogibbs.api.gas import solve
 import numpy as np
 for preset in (
     curated_v1, curated_c2h, curated_tio, curated_co2, curated_h2o, curated_oh,
     curated_kh, curated_ho2, curated_cos, curated_cn, curated_ps, curated_tio2,
-    curated_hcp, curated_c2h2, curated_ch2, curated_v2,
+    curated_hcp, curated_c2h2, curated_ch2, curated_v2, curated_v3,
 ):
     candidate = preset.chemsetup()
     assert np.isfinite(candidate.hvector_func(2500.)).all()

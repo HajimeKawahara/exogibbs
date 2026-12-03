@@ -9,15 +9,16 @@ to inspect these records; the commands below run from the repository root.
 Inspect the recorded dataset
 ----------------------------
 
-The current curated default uses ``curated-gas-v2``. Its contract covers the
-cumulative gas-v2 adoption in both networks. The separate
+The current curated default uses ``curated-gas-v3``. Its contract covers the
+six-species adoption and retained C2N2 choice in both networks; see
+:doc:`Gas curation 0.2.0 <curated_gas_v3_adoption>`. The separate
 :doc:`Gas curation v0.1 scientific snapshot <gas_curation_release_0_1>` freezes
 the review at release version ``0.1.0``; that version is distinct from the
 model identifier and software version.
 
 .. code-block:: console
 
-   mceg explain mceg/contracts/curated_gas_v2_adoption.yaml
+   mceg explain mceg/contracts/curated_gas_v3_adoption.yaml
    mceg explain mceg/contracts/gas_curation_release_0_1.yaml
 
 Earlier named curated factories retain their historical contracts. These
@@ -68,8 +69,8 @@ and its recorded basis:
      --decision source_choice_C2H1 --investigation
    mceg check mceg/decisions/c2h_v1.yaml --decision source_choice_C2H1
 
-Run ``mceg explain mceg/decisions/gas_v2.yaml`` to list the source-choice IDs
-for the current gas-v2 adoption.
+Run ``mceg explain mceg/decisions/gas_v3.yaml`` to list the source-choice IDs
+for the current gas-v3 adoption and retained C2N2 choice.
 
 The records transcribe the archived choices without a new scientific review.
 A selected option does not establish physical accuracy: unknown Assessment

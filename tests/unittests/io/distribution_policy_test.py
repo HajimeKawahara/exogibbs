@@ -23,11 +23,14 @@ def test_documentation_submodule_is_excluded_from_distributions():
 
 
 def test_stale_mceg_copies_are_excluded_from_source_and_wheel_data():
+    assert not (REPOSITORY_ROOT / "src/exogibbs/data/mceg").exists()
     file_list = pytest.importorskip("setuptools._distutils.filelist").FileList()
     stale = [
         "src/exogibbs/data/mceg/index.json",
         "src/exogibbs/data/mceg/contracts/curated_gas.yaml",
         "src/exogibbs/data/mceg/decisions/gas_v2.yaml",
+        "src/exogibbs/data/mceg/artifacts/gas_v3_adoption_receipt.json",
+        "src/exogibbs/data/mceg/contracts/curated_gas_v3_adoption.yaml",
     ]
     numerical = "src/exogibbs/data/curated/gas_v2.json"
     file_list.allfiles = [*stale, numerical]

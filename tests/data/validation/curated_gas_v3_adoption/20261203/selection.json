@@ -1,0 +1,83 @@
+{
+  "base_dataset": "curated-gas-v2",
+  "scope": "Seven previously discussed ATcT 1.228 candidates; six adopted and C2N2 retained.",
+  "selection": [
+    {
+      "species": "C1S1",
+      "name": "CS",
+      "variant": "energy_only",
+      "decision": "adopt",
+      "reason": "Prefer the balanced ATcT 1.228 energy while retaining the supported NASA thermal function; the 379 J/mol shift is not a significance test.",
+      "candidate": "tests/data/validation/cs_candidate/20261105/candidate.json",
+      "candidate_sha256": "3549d19958a1a47c27bc03df668036c5d7c6d795ca854a4ac3b707e0e8e0a26f",
+      "review": "documents/mceg/cs_candidate.rst",
+      "review_sha256": "afd9be8f57ff887944bff696eb37aab2fc00aafe919afa0a784cd4e26f6cef72"
+    },
+    {
+      "species": "C1S2",
+      "name": "CS2",
+      "variant": "energy_only",
+      "decision": "adopt",
+      "reason": "Prefer the balanced ATcT energy; retain NASA thermals because TIPS crossover and high-temperature caloric discrepancies remain unresolved.",
+      "candidate": "tests/data/validation/cs2_candidate/20261105/candidate.json",
+      "candidate_sha256": "230e6b9fa208807c639056e6f7eaadc0a84d5d5965848cadb0907480ae6fecb8",
+      "review": "documents/mceg/cs2_candidate.rst",
+      "review_sha256": "d34855c9ade07dc30c2f28cc3cb4b0bed67f54ff27c29c8bef09a9f5f66c034d"
+    },
+    {
+      "species": "O3S1",
+      "name": "SO3",
+      "variant": "energy_only",
+      "decision": "adopt",
+      "reason": "Accept the small consistent 53 J/mol formation-energy refresh in this coordinated adoption; no urgent error correction or thermal replacement is claimed.",
+      "candidate": "tests/data/validation/so3_candidate/20261105/candidate.json",
+      "candidate_sha256": "de7993cd5dfdcedecbc2a9e2c80f7ae53ac1975e202c8087002a96115b03eea9",
+      "review": "documents/mceg/so3_candidate.rst",
+      "review_sha256": "44067528a00866301bb95fdfbdd95d9cde6dafef227834b7855e1b1e05a3abfe"
+    },
+    {
+      "species": "C1H2O1",
+      "name": "CH2O",
+      "variant": "energy_only",
+      "decision": "adopt",
+      "reason": "Replace the historical JANAF energy anchor with evaluated ATcT energy; retain the fit and its residual rather than adopting an incomplete high-temperature state sum.",
+      "candidate": "tests/data/validation/ch2o_candidate/20261105/candidate.json",
+      "candidate_sha256": "89f9657071dc4873ba06162647a675a2940354dd776f7b8e4570d01d5a42ff2f",
+      "review": "documents/mceg/ch2o_candidate.rst",
+      "review_sha256": "3257582b311e8196c4eaab9b941e64109650d14ad76489d762f2197d7a6c0536"
+    },
+    {
+      "species": "H2O2",
+      "name": "H2O2",
+      "variant": "energy_only",
+      "decision": "adopt",
+      "reason": "Use balanced ATcT energy and retain the reviewed Dorofeeva thermal evaluation; historical fit-anchor reconstruction and physical uncertainty remain limited.",
+      "candidate": "tests/data/validation/h2o2_candidate/20261105/candidate.json",
+      "candidate_sha256": "812cb100f2b56cff881a2fd9328fd0812e0c7e29c2268ab2b3fd09eedb89a435",
+      "review": "documents/mceg/h2o2_candidate.rst",
+      "review_sha256": "921bb973d88edfd44ba6743a0bbdc3fa313f4b587a2c07712a0c136feef06fbc"
+    },
+    {
+      "species": "N2O3",
+      "name": "N2O3",
+      "variant": "nasa_atct",
+      "decision": "adopt_provisionally",
+      "reason": "Prefer the reviewed NASA/ATcT replacement over the 1964 JANAF fit. The aligned 300 K dissociation check supports consistency, not independent hot accuracy; original Gurvich inputs remain a limitation.",
+      "candidate": "tests/data/validation/n2o3_candidate/20261105/candidate.json",
+      "candidate_sha256": "851bfb62c07fe86051eba0520ed5dbc088f0baec7160ff4fd8c4ae8d14f5897f",
+      "review": "documents/mceg/n2o3_candidate.rst",
+      "review_sha256": "f3336115a2a5d09819c1a91ba752e0a3701277b1ab86547c2852443796a0021d"
+    },
+    {
+      "species": "C2N2",
+      "name": "C2N2",
+      "variant": "retained",
+      "decision": "retain",
+      "reason": "Retain the current function: the small ATcT energy difference and unresolved NASA thermal discrepancy do not establish a meaningful improvement. The optional candidate remains available.",
+      "candidate": "tests/data/validation/c2n2_candidate/20261106/candidate.json",
+      "candidate_sha256": "52700f2299de70132cfc28ccfa67fcb1ba4fdb1dc4f9c976bace36cf538712d1",
+      "review": "documents/mceg/c2n2_candidate.rst",
+      "review_sha256": "d43e6e988dbeb52d29a6a97ca0e24b8394f82c81312131c899e749b49402180d"
+    }
+  ]
+}
