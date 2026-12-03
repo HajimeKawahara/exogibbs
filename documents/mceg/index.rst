@@ -18,8 +18,6 @@ HCN differences with optional MCEG tooling.
 .. toctree::
    :maxdepth: 1
 
-   _generated/cases
-   _generated/catalog
    optional_inspection
    gas_curation_release_0_1
    vo2_source_review

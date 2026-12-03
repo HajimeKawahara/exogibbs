@@ -93,3 +93,7 @@ prune results
 recursive-include tests/data/validation *
 # Keep source-only GGChem fixtures, but exclude regenerated restricted tables.
 exclude tests/data/validation/phosphorus_cold/thermo.json
+
+# Scientific data regeneration is independent of optional model records.
+recursive-include tools/curation *.py *.json *.f90 *.md
+recursive-include examples/comparisons *.py *.json *.txt *.dat *.csv

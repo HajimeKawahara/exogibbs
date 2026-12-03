@@ -1,0 +1,3 @@
+# Preserve the serializer used for archived Decision basis fingerprints.
+# Newer Pydantic serializes boolean Context settings as true instead of 1.0.
+pydantic==2.7.3

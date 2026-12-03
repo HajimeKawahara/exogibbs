@@ -1,6 +1,10 @@
 Build models and evidence
 =========================
 
+``./update_doc.sh`` builds the ordinary documentation without MCEG or its record
+directories. Add ``--with-mceg`` to include generated record pages. The steps
+below describe that optional build.
+
 MCEG generates reStructuredText and CSS from the configuration in
 ``mceg/docs.yaml``. This repository owns the Sphinx build, theme and HTML output.
 The generated pages need only Sphinx's standard Graphviz extension; they do not
@@ -10,15 +14,22 @@ still import this package.
 Install Graphviz (the ``dot`` executable), this package's documentation extras,
 and a checkout of MCEG containing the ``docs`` command and schema 0.4 Decision
 support (`PR #24 <https://github.com/HajimeKawahara/mceg/pull/24>`_). CI pins
-commit ``692759a77449abd006218b7c1a09cd43c43d2ff3``. With sibling checkouts
+commit ``d9ed9d7d2f5641707c2dcbcd51404744536f166f``. With sibling checkouts
 and Python 3.10 or newer:
 
 .. code-block:: bash
 
-   python -m pip install -e '.[docs]' -e '../mceg'
-   ./update_doc.sh
+   python -m pip install -c tools/mceg/constraints.txt -e '.[docs]' -e '../mceg'
+   ./update_doc.sh --with-mceg
 
-The update script first generates RST, then builds the existing HTML docs.
+The optional record checks and documentation build use
+``tools/mceg/constraints.txt`` to preserve the Pydantic serializer used by the
+archived Decision fingerprints. With Pydantic 2.7.3, boolean Context settings
+such as ``production_adoption: true`` serialize as ``1.0`` in those fingerprints;
+newer versions preserve ``true`` and therefore produce different hashes for the
+same records. Keep this constraint when running ``tests/model_contracts``.
+
+With ``--with-mceg``, the update script first generates RST, then builds the existing HTML docs.
 To regenerate sources alone, without Sphinx or numerical execution:
 
 .. code-block:: bash

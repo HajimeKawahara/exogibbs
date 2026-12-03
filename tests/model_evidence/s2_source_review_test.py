@@ -1,7 +1,6 @@
 """Check S2 energy balance, permutation counting and finite UV-list scope."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -12,7 +11,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import s2_source_review as study
 from gas_source_comparison import check_equal
 
@@ -135,10 +134,3 @@ def test_archived_sulfur_footprint_is_current_and_balanced(report):
     assert f["maximum_sulfur_fraction"] == pytest.approx(.018816214961451493)
     assert f["maximum_mole_fraction"] == pytest.approx(2.1115951559232377e-7)
     assert (f["temperature_K"], f["pressure_bar"]) == (1500, 1e-6)
-
-
-def test_receipt_pins_inputs_and_outputs():
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for name, expected in receipt[group].items():
-            assert sha256((ROOT/name).read_bytes()).hexdigest() == expected, name

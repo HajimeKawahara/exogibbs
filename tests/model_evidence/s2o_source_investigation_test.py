@@ -9,7 +9,7 @@ import runpy
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/s2o_source_investigation.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/s2o_source_investigation.py"))
 SNAPSHOT = STUDY["SNAPSHOT"]
 
 
@@ -17,8 +17,8 @@ def test_s2o_official_records_replay_and_preserve_baseline():
     result = STUDY["investigate"]()
     STUDY["check_equal"](result, json.loads((SNAPSHOT / "comparison.json").read_text()))
     receipt = json.loads((SNAPSHOT / "receipt.json").read_text())
-    STUDY["verify_hashes"](receipt["input_sha256"])
-    STUDY["verify_hashes"](receipt["output_sha256"])
+    STUDY["verify_data_inputs"](receipt["input_sha256"])
+    STUDY["verify_data_inputs"](receipt["output_sha256"])
     assert result["official_janaf_matching_records"] == 3
     assert result["official_nasa_matching_coefficients"] == 18
     row = result["samples"][2]
@@ -63,4 +63,4 @@ def test_s2o_hash_check_rejects_changed_official_record():
     key = str((SNAPSHOT / "O-011.txt").relative_to(ROOT))
     changed[key] = "0" * 64
     with pytest.raises(ValueError, match="SHA256 mismatch"):
-        STUDY["verify_hashes"](changed)
+        STUDY["verify_data_inputs"](changed)

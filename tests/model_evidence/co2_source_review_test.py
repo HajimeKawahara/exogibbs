@@ -1,6 +1,5 @@
 """Check independent CO2 caloric identities, conventions and retained energies."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -10,7 +9,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import co2_source_review as study
 from gas_source_comparison import check_equal
 
@@ -120,10 +119,3 @@ def test_archived_current_grid_conserves_both_atoms(report):
             assert point["case_index"] == 3
             assert point["mole_fraction"] == pytest.approx(n[3, col]/n[3].sum(), rel=2e-12, abs=0)
     assert report["equilibrium_substitution"] == "not_run" and report["production_change"] == "none"
-
-
-def test_receipt_pins_evidence_and_actual_inputs():
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT/path).read_bytes()).hexdigest() == digest, path

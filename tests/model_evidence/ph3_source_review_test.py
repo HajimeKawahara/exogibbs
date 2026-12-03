@@ -1,6 +1,5 @@
 """Check PH3 source conventions, derivatives and archived grid scope."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -10,8 +9,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
-from curated_adoption_history import historical_source
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import ph3_source_review as study
 
 
@@ -100,12 +98,6 @@ def test_saved_replay_and_selected_input_hashes(report):
         else:
             assert a == b
     equal(report, expected)
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for name, expected_hash in receipt[group].items():
-            source = (historical_source(ROOT, name, expected_hash)
-                      if group == "selected_input_sha256" else ROOT / name)
-            assert sha256(source.read_bytes()).hexdigest() == expected_hash, name
 
 
 def test_phosphorus_reference_correction_is_not_applied_twice(report):

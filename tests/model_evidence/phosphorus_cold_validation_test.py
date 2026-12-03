@@ -13,7 +13,7 @@ from ._phosphorus_test_data import synthetic_data
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/phosphorus_cold_validation_20261031.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/phosphorus_cold_validation_20261031.py"))
 RECEIPTS = ROOT / "tests/data/validation/phosphorus_cold_validation"
 
 

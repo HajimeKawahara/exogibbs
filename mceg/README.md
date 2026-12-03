@@ -1,5 +1,11 @@
 # Experimental MCEG contracts
 
+This directory contains records and documentation only. Scientific Python and
+its operational inputs live in [`tools/curation/`](../tools/curation/README.md);
+optional authored record tooling lives in `tools/mceg/`. Historical receipts
+retain their original paths and hashes; the curation guide explains their
+separate verification at the recorded Git revision.
+
 The [Planetlib adoption](planetlib/README.md) provides pinned shared Sun-Yao,
 NASA9 and binary ideal-mixing definitions with local implementation mappings.
 Its generated native contract and optional checks preserve the provider histories
@@ -122,7 +128,7 @@ the C2H dataset; the historical HCN study remains separate.
 The [preliminary FastChem comparison contract](contracts/new_fastchem_logk.yaml)
 adds a v0.2 record for [issue #297](https://github.com/HajimeKawahara/exogibbs/issues/297).
 It records the fixed-network column comparison and
-[five molecular attributions](../tests/data/validation/mceg/new_fastchem_logk_20261024/attribution.json),
+[five molecular attributions](../tests/data/validation/new_fastchem_logk_20261024/attribution.json),
 including the HCN energy difference and the coupled SiS response.
 [The guide](../documents/mceg/new_fastchem_logk.rst) separates supported numerical
 claims from unknown physical accuracy and unknown metallicity-retrieval effects.
@@ -262,7 +268,7 @@ for baseline counts, mutation checks and the limits of implicit-model detection.
 ## Models and evidence HTML
 
 Run `python -m mceg docs --config mceg/docs.yaml` to generate RST only, or
-`./update_doc.sh` from the repository root to regenerate and build HTML.
+`./update_doc.sh --with-mceg` from the repository root to regenerate and build HTML.
 See [the documentation build guide](../documents/mceg/build.rst) for installation,
 input selection and output locations. Generated files are ignored by Git.
 
@@ -274,6 +280,6 @@ That historical stage keeps the reviewed `curated-c2h-v1` data identity and pass
 75 per network. `default_adoption_review` supports that historical numerical claim;
 complete thermal support and whole-mixture physical accuracy remain unknown.
 Original study scripts are archived before their imports were made explicit;
-`reviews/curated_history.py` resolves their recorded paths. Original receipts,
+the pinned historical checkout resolves their recorded paths. Original receipts,
 data hashes and numerical outputs are unchanged, and old HCN results remain
 attached to the original model only.

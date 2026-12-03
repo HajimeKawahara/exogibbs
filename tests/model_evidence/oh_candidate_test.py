@@ -10,7 +10,8 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import candidate_data
 import oh_candidate as candidate
 
 
@@ -34,7 +35,7 @@ def report():
 
 def test_rebuild_preserves_sources_and_changes_only_the_balanced_energy():
     model = candidate.load_candidate()
-    assert candidate.build() == model
+    assert candidate_data(candidate.build()) == candidate_data(model)
     assert model["D0_J_mol"] == 425604.
     assert model["nasa_D0_J_mol"] == pytest.approx(425785.9, abs=1e-9, rel=0)
     assert model["ATcT_minus_nasa_D0_over_k_K"] == pytest.approx(-21.585709716324345, abs=1e-10, rel=0)

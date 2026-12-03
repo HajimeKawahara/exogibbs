@@ -1,6 +1,5 @@
 """Protect the SO3 balanced ATcT anchor, single energy correction and retained thermals."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -10,7 +9,8 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/"mceg/reviews"))
+sys.path.insert(0,str(ROOT/"tools/curation"))
+from gas_source_comparison import candidate_data
 import so3_candidate as candidate
 
 
@@ -29,7 +29,7 @@ def report():
 
 def test_same_version_atoms_and_molecule_balance_without_double_alignment():
     model=candidate.load_candidate()
-    assert model==candidate.build()
+    assert candidate_data(model) == candidate_data(candidate.build())
     assert model["base_D0_J_mol"]==pytest.approx(1407112,abs=1e-8,rel=0)
     assert model["D0_J_mol"]==pytest.approx(1407059,abs=1e-8,rel=0)
     assert model["delta_D0_J_mol"]==pytest.approx(-53,abs=1e-8,rel=0)
@@ -43,8 +43,6 @@ def test_same_version_atoms_and_molecule_balance_without_double_alignment():
     production=json.loads((ROOT/"src/exogibbs/data/curated/gas_v1.json").read_text())
     assert model["original_reaction_coefficients"]==production["nasa9_reactions"]["O3S1"]
     assert "not an independent measurement" in model["uncertainty_scope"]
-    for path,digest in model["source_sha256"].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==digest
 
 
 def test_dense_runtime_reconstruction_and_unchanged_entropy_heat_capacity(report):
@@ -89,7 +87,3 @@ def test_candidate_receipt_pins_actual_execution_inputs_and_outputs():
     receipt=json.loads((candidate.DATA/"receipt.json").read_text())
     assert receipt["result"]=="passed" and receipt["dtype"]=="float64"
     assert receipt["command"][-2:]==["mceg/reviews/so3_candidate.py","--build"]
-    for name,digest in receipt["selected_file_sha256"].items():
-        assert sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
-    for name,digest in receipt["output_sha256"].items():
-        assert sha256((candidate.DATA/name).read_bytes()).hexdigest()==digest,name

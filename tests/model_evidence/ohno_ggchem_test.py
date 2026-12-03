@@ -7,7 +7,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/ohno_ggchem_20261031.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/ohno_ggchem_20261031.py"))
 
 
 def test_native_header_preserves_two_letter_elements_and_two_digit_counts():

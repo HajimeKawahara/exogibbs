@@ -24,7 +24,8 @@ def test_all_decision_basis_pins_resolve_to_the_recorded_review():
     for path in paths:
         contract = load_contract(path)
         for decision in contract.decisions:
-            assert decision_basis_checks(contract, decision)[0]["status"] == "PASS"
+            check = decision_basis_checks(contract, decision)[0]
+            assert check["status"] == "PASS", (path.name, decision.id, check)
             for pin in decision.basis:
                 assert decision_basis_digest(contract, pin.kind, pin.id) == pin.sha256
         count += len(contract.decisions)

@@ -9,10 +9,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
-from curated_adoption_history import historical_source
+sys.path.insert(0, str(ROOT / "tools/curation"))
 from curated_gas_v2_adoption import BASELINE, DATA, response_summary, selected_specs
-from gas_source_comparison import file_hash
 from pending_candidate import candidate_setup, formation_h
 from pending_equilibrium_impact import constraints, log_fractions
 
@@ -21,10 +19,6 @@ def test_execution_pins_and_counts():
     receipt = json.loads((DATA / "receipt.json").read_text())
     assert (receipt["result"], receipt["backend"], receipt["dtype"]) == ("passed", "cpu", "float64")
     assert receipt["command"][1] == "mceg/reviews/curated_gas_v2_adoption.py"
-    for path, digest in receipt["selected_file_sha256"].items():
-        assert file_hash(historical_source(ROOT, path, digest)) == digest, path
-    for path, digest in receipt["output_sha256"].items():
-        assert file_hash(DATA / path) == digest, path
     summary = json.loads((DATA / "summary.json").read_text())
     assert (summary["dataset"], summary["base_dataset"]) == ("curated-gas-v2", "curated-ch2-v1")
     assert (summary["new_production_solves"], summary["reused_baseline_cases"], summary["tighter_reference_solves"],

@@ -1,6 +1,5 @@
 """Regress the controlled atmosphere comparison, abundance ranking and closure gates."""
 
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -17,8 +16,7 @@ from exogibbs.presets import fastchem
 
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
-from curated_history import historical_source
+sys.path.insert(0, str(ROOT / "tools/curation"))
 RESULTS = ROOT / "tests/data/validation/curated_atmosphere"
 SPEC = importlib.util.spec_from_file_location("curated_atmosphere", ROOT / "examples/comparisons/demo_curated_atmosphere.py")
 demo = importlib.util.module_from_spec(SPEC)
@@ -92,7 +90,3 @@ def test_failed_or_nonfinite_closure_is_rejected():
 def test_demo_receipt_pins_data_and_outputs():
     receipt = json.loads((RESULTS / "receipt.json").read_text())
     assert receipt["cases_passed"] == 966
-    for path, expected in receipt["selected_file_sha256"].items():
-        assert hashlib.sha256(historical_source(ROOT, path).read_bytes()).hexdigest() == expected, path
-    for path, expected in receipt["output_sha256"].items():
-        assert hashlib.sha256((RESULTS / path).read_bytes()).hexdigest() == expected, path

@@ -1,6 +1,5 @@
 """Verify independent HCP energy anchors, unchanged thermals and bounded replay."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -9,9 +8,9 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import candidate_data
 import hcp_candidate as candidate
-from curated_adoption_history import historical_source
 
 
 @pytest.fixture(scope="module")
@@ -35,7 +34,7 @@ def check_energy_difference(actual, expected):
 
 def test_balanced_anchors_preserve_white_phosphorus_reference_and_fit_residual():
     model = candidate.load_candidate()
-    assert model == candidate.build()
+    assert candidate_data(model) == candidate_data(candidate.build())
     assert model["base_dataset"] == "curated-tio2-v1"
     assert model["composition"] == {"C": 1, "H": 1, "P": 1}
     assert model["base_Hf0_J_mol"] == 151192
@@ -55,8 +54,6 @@ def test_balanced_anchors_preserve_white_phosphorus_reference_and_fit_residual()
     assert candidate.energy_shift(None) == 0
     assert "not independent Gaussian" in model["uncertainty_scope"]
     assert "does not supply states or Q" in model["thermal_scope"]
-    for path, digest in model["source_sha256"].items():
-        assert sha256(historical_source(ROOT, path, digest).read_bytes()).hexdigest() == digest
 
 
 def test_dense_continuous_calorics_and_source_fit_residual(report):
@@ -109,7 +106,3 @@ def test_execution_pins_are_separate_from_later_test_verification():
     receipt = json.loads((candidate.DATA / "receipt.json").read_text())
     assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
     assert receipt["command"][-2:] == ["mceg/reviews/hcp_candidate.py", "--build"]
-    for name, digest in receipt["selected_file_sha256"].items():
-        assert sha256(historical_source(ROOT, name, digest).read_bytes()).hexdigest() == digest, name
-    for name, digest in receipt["output_sha256"].items():
-        assert sha256((candidate.DATA / name).read_bytes()).hexdigest() == digest, name

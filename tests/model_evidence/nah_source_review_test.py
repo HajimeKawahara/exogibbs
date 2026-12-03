@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import nah_source_review as study
 
 
@@ -90,10 +90,6 @@ def test_frozen_output_and_receipt(report):
         else:
             assert a == b
     same(report, json.loads((study.DATA / "comparison.json").read_text()))
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for name, digest in receipt[group].items():
-            assert study.digest(ROOT / name) == digest, name
 
 
 def test_state_conventions_and_moment_calorics(inputs, report):

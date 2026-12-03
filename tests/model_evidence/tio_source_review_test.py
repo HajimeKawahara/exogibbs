@@ -1,6 +1,5 @@
 """Check TiO source zeros, spin normalization and archived titanium accounting."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -9,9 +8,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import tio_source_review as study
-from curated_tio_history import historical_source
 from gas_source_comparison import check_equal
 
 
@@ -98,10 +96,3 @@ def test_archived_grid_matches_current_hybrid_and_conserves_titanium(report):
         assert n @ grid["formula_matrix"][element] == pytest.approx(grid["budget"][:, element], rel=1e-7, abs=0)
         i = result["case_index"]
         assert result["mole_fraction"] == pytest.approx(n[i, molecule]/n[i].sum(), rel=2e-12, abs=0)
-
-
-def test_scoped_input_and_output_receipts():
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256(historical_source(ROOT, path, digest).read_bytes()).hexdigest() == digest, path

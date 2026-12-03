@@ -1,6 +1,5 @@
 """Check S4 source references, balanced thermochemistry and archive scope offline."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -10,7 +9,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from gas_source_comparison import verify_data_inputs
 import s4_source_review as study
 from gas_source_comparison import check_equal
 
@@ -23,8 +23,7 @@ def report():
 def test_official_records_and_pinned_replay(report):
     check_equal(report, json.loads((study.DATA / "comparison.json").read_text()))
     receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for path, expected in receipt["input_and_artifact_sha256"].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == expected, path
+    verify_data_inputs(receipt["input_and_artifact_sha256"])
     assert report["official_nasa_matching_coefficients"] == 18
     assert report["official_janaf_frozen_matching_nodes"] == 4
     header = report["nasa_header_check"]

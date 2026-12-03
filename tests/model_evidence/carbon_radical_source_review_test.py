@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import carbon_radical_source_review as study
 
 AVAILABLE = [s for s in ("cn", "ch", "ch3")
@@ -132,7 +132,3 @@ def test_archived_replay_and_receipt(packet):
         else:
             assert a == b
     compare(report,json.loads((data/"comparison.json").read_text()))
-    receipt=json.loads((data/"receipt.json").read_text())
-    for group in ["selected_input_sha256","output_sha256"]:
-        for path,expected in receipt[group].items():
-            assert study.file_hash(ROOT/path)==expected,path

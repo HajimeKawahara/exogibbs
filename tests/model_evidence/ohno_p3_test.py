@@ -13,7 +13,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/ohno_exogibbs_20261031.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/ohno_exogibbs_20261031.py"))
 
 
 def test_sampled_model_rejects_interpolation_and_matches_analytic_hydrogen():
@@ -65,7 +65,7 @@ def test_relative_native_input_cli_records_the_executed_file_hash(tmp_path):
     source = tmp_path / "native.json"
     source.write_text(json.dumps(data))
     environment = {**os.environ, "JAX_PLATFORMS": "cpu", "JAX_ENABLE_X64": "1"}
-    subprocess.run([sys.executable, str(ROOT / "mceg/reviews/ohno_exogibbs_20261031.py"),
+    subprocess.run([sys.executable, str(ROOT / "tools/curation/ohno_exogibbs_20261031.py"),
                     "--native-input", "native.json", "--output-dir", "output", "--native-only"],
                    cwd=tmp_path, env=environment, check=True, capture_output=True, text=True)
     report = json.loads((tmp_path / "output/exogibbs_summary.json").read_text())

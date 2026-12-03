@@ -81,7 +81,7 @@ def test_n2o3_matches_frozen_absolute_candidate_without_second_energy_shift():
 
 
 def test_pinned_data_rebuild_and_tampering_rejection(monkeypatch):
-    build = runpy.run_path(str(ROOT / "mceg/reviews/build_gas_v3_adoption.py"))["build"]
+    build = runpy.run_path(str(ROOT / "tools/curation/build_gas_v3_adoption.py"))["build"]
     path = ROOT / "src/exogibbs/data/curated/gas_v3.json"
     assert path.read_text() == json.dumps(build(), indent=2)+"\n"
     monkeypatch.setattr(curated_v3, "_DATA_SHA256", "0"*64)
