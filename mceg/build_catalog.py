@@ -11,8 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "src/exogibbs/data/mceg"
-RECORD_VERSION = "2026-11-06"
+RECORD_VERSION = "2026-12-03"
 GAS_CURATION_RELEASE_SHA256 = "f8ac775a45240d077a932c0ab7c7bed016c9e48652e561a430c3bde5f734bb0a"
+GAS_CURATION_0_2_SHA256 = "8acc78a4d4c6ab5882fc9da08f2257cf83177aa7bccb062425e02086effe5498"
 
 
 def build_catalog(output: Path = OUTPUT) -> None:
@@ -536,7 +537,7 @@ def build_catalog(output: Path = OUTPUT) -> None:
             "assessments": ["scientific_selection_review", "production_adoption_review", "physical_accuracy_review"],
             "artifacts": [receipt_pin, summary_pin],
             "summary": (
-                "Default curated-gas-v2 combines 27 reviewed recommendations on curated-ch2-v1, "
+                "Former default curated-gas-v2 combines 27 reviewed recommendations on curated-ch2-v1, "
                 "changing 28 species including coordinated cis/trans-HNO2 energies. HNCO/NCO and "
                 "NO2/N2O4 are coordinated as well. Existing thermal fits and their residuals are "
                 "retained except for the evaluated 2025 natural-isotope O2 thermal correction. "
@@ -583,6 +584,58 @@ def build_catalog(output: Path = OUTPUT) -> None:
         ),
         "links": ["https://github.com/HajimeKawahara/exogibbs/blob/develop/"
                   "documents/mceg/gas_curation_release_0_1.rst"],
+    })
+    adoption = "tests/data/validation/curated_gas_v3_adoption/20261203"
+    data_path = "src/exogibbs/data/curated/gas_v3.json"
+    data_bytes = (ROOT / data_path).read_bytes()
+    data = json.loads(data_bytes)
+    data_digest = hashlib.sha256(data_bytes).hexdigest()
+    receipt = json.loads((ROOT / adoption / "receipt.json").read_text())
+    release_path = "mceg/releases/gas_curation/0.2.0.json"
+    release_bytes = (ROOT / release_path).read_bytes()
+    release = json.loads(release_bytes)
+    if (data_digest != receipt["selected_file_sha256"][data_path]
+            or data["base_data_sha256"] != release_model["identity"]["data_sha256"]
+            or hashlib.sha256(release_bytes).hexdigest() != GAS_CURATION_0_2_SHA256
+            or release["inherited_release"]["sha256"] != GAS_CURATION_RELEASE_SHA256
+            or release["dataset"]["data_sha256"] != data_digest
+            or release["evidence"]["production_receipt"]["sha256"]
+            != hashlib.sha256((ROOT / adoption / "receipt.json").read_bytes()).hexdigest()
+            or release["curation_version"] != "0.2.0"
+            or release["dataset"]["id"] != "curated-gas-v3"):
+        raise ValueError("Gas v3 adoption changed; review new evidence before rebinding the release")
+    summary_pin = copy(f"{adoption}/summary.json", "artifacts/gas_v3_adoption_summary.json")
+    if summary_pin["sha256"] != receipt["output_sha256"]["summary.json"]:
+        raise ValueError("Gas v3 summary differs from the archived execution")
+    receipt_pin = copy(f"{adoption}/receipt.json", "artifacts/gas_v3_adoption_receipt.json")
+    release_pin = copy(release_path, "artifacts/gas_curation_v0_2_0.json")
+    contract = copy("mceg/contracts/curated_gas_v3_adoption.yaml", "contracts/curated_gas_v3_adoption.yaml")
+    species = {s["id"]: s for s in release_model["species"]}
+    for name, decision in {**data["decisions"], **data["retained_decisions"]}.items():
+        species[name] = {"id": name, "aliases": [decision["name"]] if decision["name"] != name else []}
+    catalog["models"].append({
+        "id": "exogibbs.curated_gas.v3",
+        "label": "Curated gas v3 ATcT follow-ups (ion-inclusive lookup)",
+        "dataset": data["id"], "identity": {"data_sha256": data_digest, "settings": {"ions": True}},
+        "species": [species[k] for k in sorted(species)],
+        "records": [{
+            "id": "gas_v3_adoption", **contract,
+            "species": ["*", *sorted({*data["decisions"], *data["retained_decisions"]})],
+            "assessments": ["scientific_selection_review", "production_adoption_review", "physical_accuracy_review"],
+            "artifacts": [receipt_pin, summary_pin, release_pin],
+            "summary": (
+                "Default curated-gas-v3 adopts five balanced ATcT 1.228 energy corrections "
+                "(CS, CS2, SO3, CH2O, H2O2) and the provisional NASA/ATcT N2O3 function on gas v2. "
+                "C2N2 is retained after individual review. Gas curation 0.2.0 records these seven "
+                "decisions as a delta on immutable 0.1.0. The actual combined factory passes 150 "
+                "fresh endpoints, six tighter references, ten path controls and two same-data "
+                "PyFastChem 3.1.3 checks. These are solver comparisons, not native FastChem "
+                "thermochemistry comparisons. Scoped selection and numerical verification are "
+                "supported; complete physical accuracy remains unknown. Historical models and "
+                "candidate receipts retain their identities. Your conditions have not been evaluated."),
+            "links": ["https://github.com/HajimeKawahara/exogibbs/blob/develop/"
+                      "documents/mceg/curated_gas_v3_adoption.rst"],
+        }],
     })
     (output / "index.json").write_text(json.dumps(catalog, indent=2) + "\n")
 
