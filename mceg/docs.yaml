@@ -1,4 +1,5 @@
 # Paths are relative to this configuration file.
+digest_profile: pydantic-2.7.3
 source_root: ../documents
 output: ../documents/mceg/_generated
 contracts:

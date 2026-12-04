@@ -19,6 +19,7 @@ HCN differences with optional MCEG tooling.
    :maxdepth: 1
 
    optional_inspection
+   record_validation_design
    gas_curation_release_0_1
    vo2_source_review
    nh3_source_review
