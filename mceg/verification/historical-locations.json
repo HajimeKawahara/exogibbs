@@ -1,0 +1,20 @@
+{
+  "format": "mceg-artifact-locations-v1",
+  "locations": [
+    {
+      "source": "mceg/reviews/curated_adoption_history.py",
+      "sha256": "098671c5edcef7f0f8e072f52b1dacaf1f3489cd098b87c9c80cad00f37c37ff",
+      "stored_path": "tests/data/validation/condensate_audit_history/20261120/source/tools/curation/curated_adoption_history.py"
+    },
+    {
+      "source": "tests/model_evidence/hnco_source_review_test.py",
+      "sha256": "199ae7c156388699bca3b69dea43ef10dbde149a3c9c0880aaa701a78a28da6f",
+      "stored_path": "tests/data/validation/hnco_source_review/ci-revalidation-20261106/source/hnco_source_review_test.py"
+    },
+    {
+      "source": "tests/model_evidence/nco_source_review_test.py",
+      "sha256": "bb99cd3d09c5c1e262ba18f646244c8a19f0fe447adc53277785eb69498a7468",
+      "stored_path": "tests/data/validation/nco_source_review/ci-revalidation-20261106/source/nco_source_review_test.py"
+    }
+  ]
+}

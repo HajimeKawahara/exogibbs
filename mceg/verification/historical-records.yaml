@@ -1,0 +1,2828 @@
+{
+  "schema_version": "0.2",
+  "model": {
+    "id": "exogibbs.historical_record_integrity",
+    "name": "Retired historical execution checks",
+    "description": "Native coverage for 44 historical receipt verification selectors.",
+    "implementation": {
+      "repository": "https://github.com/HajimeKawahara/exogibbs",
+      "revision": "cc6b8e654a0246b1b41e125e60d29e1cae8c74ae",
+      "entry_points": [
+        "mceg/reviews/pending_candidate.py"
+      ]
+    }
+  },
+  "assumptions": [],
+  "domains": [
+    {
+      "kind": "scientific_applicability",
+      "status": "unknown",
+      "conditions": [],
+      "description": "This selection verifies archived bytes only.",
+      "evidence": [
+        "execution_ledgers"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "archive_identity",
+      "revision": "1",
+      "kind": "theoretical",
+      "statement": "The selected archived files retain their recorded identities.",
+      "scope": "File identity only; scientific validity is outside this selection."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "execution_ledgers",
+      "kind": "implementation",
+      "summary": "Execution ledgers.",
+      "scope": "Archived byte identity only; no numerical execution or scientific support is inferred.",
+      "sources": [
+        "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b",
+        "inspection": "inspected",
+        "note": "Pins preserve the original receipt fields and explicit path bases. Historical source resolution was transcribed once into the separate location map; verification never searches history."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/c2_candidate/20261106/receipt.json",
+          "sha256": "38c0a7e628f04cabb3b868e02b322f76123644d7df31ede3b1184e31696d8c42"
+        },
+        {
+          "source": "tests/data/validation/c2n2_candidate/20261106/receipt.json",
+          "sha256": "9b701db2bcd968ede9bc63ce00346444740d1581dd8161571fb90e80086b60de"
+        },
+        {
+          "source": "tests/data/validation/c2o_candidate/20261106/receipt.json",
+          "sha256": "f518d93ec5df8cbf22f019d27ab566d1ab2d2604888379215aa46a7d13cf906f"
+        },
+        {
+          "source": "tests/data/validation/c3o2_candidate/20261106/receipt.json",
+          "sha256": "9d2aae8d3aaa0fdf4a7a0af8189f9381358444f391d4167e22a3f67ebed52376"
+        },
+        {
+          "source": "tests/data/validation/c4n2_candidate/20261106/receipt.json",
+          "sha256": "02c2f1fdc8a8d3edd3bec3340171e801230558d3cee86237cf90cbb898cc4ca1"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_candidate/20261106/receipt.json",
+          "sha256": "e1052e00f41efb9e5e6cfccdd4c23176fa6d681188a57d233cfa882692b96180"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/receipt.json",
+          "sha256": "827f536058913da9fe34440daca59854aa2087f8606093470590049072e8bcbe"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/receipt.json",
+          "sha256": "e3ab7af39f985e219ce206dda42eba0f9431eb67559b1bc38d6edcc9e7a24d72"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_equilibrium_impact/20261106/receipt.json",
+          "sha256": "44c3a54f7e95c53205fc366f9cbae538f0cfc3402a6489562d4a616d64a164a1"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/receipt.json",
+          "sha256": "e9f4e6838e4c9fd96c46fe4a59593eae4e76d3f545740cc18ed6c9a774f6c7f8"
+        },
+        {
+          "source": "tests/data/validation/cnc_candidate/20261106/receipt.json",
+          "sha256": "6bfe2cb0d7381ef927f53a547d03dcf5a499a61308cbe326442680eece229713"
+        },
+        {
+          "source": "tests/data/validation/cnn_candidate/20261106/receipt.json",
+          "sha256": "34c13b89e8f290de5c8787441fe4ed820ac9a65c50616029d28bef86b5de45f7"
+        },
+        {
+          "source": "tests/data/validation/hco_candidate/20261106/receipt.json",
+          "sha256": "fa59edfef6cdd2c15266ef28f38e6e2dfe9d279050d934b16cfe9b0084a98352"
+        },
+        {
+          "source": "tests/data/validation/hnco_candidate/20261106/receipt.json",
+          "sha256": "90f3908f2f33a725b671a87569fc5292990c1e737bc554580ec8a4940014e0f6"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/receipt.json",
+          "sha256": "48494e70cc6da979f77e398cbe0e74aa6c8a8dda02329cbabbe90956cafa9e21"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/ci-revalidation-20261106/revalidation.json",
+          "sha256": "063b719ab27ebd2d3409759a6ec0780be1245f6352747d1c0c52b46a4a1de39f"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/receipt.json",
+          "sha256": "7c3cb0aa87ca8fca275cfe9d054ad8703f61505631625946eceacfaa288c8540"
+        },
+        {
+          "source": "tests/data/validation/hno_candidate/20261106/receipt.json",
+          "sha256": "28ec1c24230b7e32d26d6b916ca547493e897d7ddeaeb8a452519573018f0651"
+        },
+        {
+          "source": "tests/data/validation/hno_equilibrium_impact/20261106/receipt.json",
+          "sha256": "fdd4e0ec5e5f6fc58e23e3749c99a98c2b9aeb2506ac7634ffb11b38ddee3396"
+        },
+        {
+          "source": "tests/data/validation/k2_candidate/20261106/receipt.json",
+          "sha256": "fc6ae1a9f2cd0bbfb44f829e62d708352304932acbbf2804e88ca2aa3b9f15f9"
+        },
+        {
+          "source": "tests/data/validation/kcn_candidate/20261106/receipt.json",
+          "sha256": "1b995b98902ab05e1ecd15f1bc456d2a7b4646c5500abfae25486f6e8dc1d6e7"
+        },
+        {
+          "source": "tests/data/validation/n2h4_candidate/20261106/receipt.json",
+          "sha256": "edcdf5f1f74ff3594f2a2820336c1ab0242269f796b6dbd3c7a23b2209ba7d06"
+        },
+        {
+          "source": "tests/data/validation/n2h4_equilibrium_impact/20261106/receipt.json",
+          "sha256": "0136623ce16fb631278deab21dcb76810535c2d05385e7e51488454f8f50ad1b"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/receipt.json",
+          "sha256": "1331476cfa91dfde3a6ff8856a45bcf3e371be2e0314f3d365c76b414f185231"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/receipt.json",
+          "sha256": "7d51cbbd7c6a3407b3fc50f2b689fd104f522b9b8f809349be81cdd4d5090aa1"
+        },
+        {
+          "source": "tests/data/validation/n2o4_equilibrium_impact/20261106/receipt.json",
+          "sha256": "33df4ee1ad69e41490956bb99f60a5f73034663246fcac0217145ccdedc7233c"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/receipt.json",
+          "sha256": "b0975964669a86d0cf5a58ea573445bd220609458cbab2e129dd2de1536cca3c"
+        },
+        {
+          "source": "tests/data/validation/n2o5_candidate/20261106/receipt.json",
+          "sha256": "ff09020afabf0f94e482240cd937a5d95269a971d6e8970ec2cb096d079c3caa"
+        },
+        {
+          "source": "tests/data/validation/n2o5_equilibrium_impact/20261106/receipt.json",
+          "sha256": "adf812530914c870cdc6b16af9e660cd14b2c4a686a3b88f566c4c110e5d655c"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/receipt.json",
+          "sha256": "cb5a0074d057b6f4ad0e9196534dbe09338be4663df5b847b86de516fddf8029"
+        },
+        {
+          "source": "tests/data/validation/n2o_candidate/20261106/receipt.json",
+          "sha256": "d32be17d02c08794614908cc2f76c3c8a562d08e274b95a93f6cd0055117d3a0"
+        },
+        {
+          "source": "tests/data/validation/n2o_equilibrium_impact/20261106/receipt.json",
+          "sha256": "16315132a15115e1f1139af2e3ad69a66a491b26d175109123c896b4572d50c4"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/receipt.json",
+          "sha256": "d2d333877ffbfaa7bfebd768682ba2b38d34bcbe6850d17270631d4bf6b94fab"
+        },
+        {
+          "source": "tests/data/validation/na2_candidate/20261106/receipt.json",
+          "sha256": "c883432d95c543676dc265dbca68fd84ed248102423e1cadf7a5c783cecf738d"
+        },
+        {
+          "source": "tests/data/validation/nacn_candidate/20261106/receipt.json",
+          "sha256": "03d27bab98247703486c893004f61d06a8ba74997701a751ff92b91981df3c3b"
+        },
+        {
+          "source": "tests/data/validation/ncn_candidate/20261106/receipt.json",
+          "sha256": "bcaf6db8e2f226992873cf0b5c635bfba6760a65180023b48ab2bfe135e32ab1"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/receipt.json",
+          "sha256": "d0308d116a9f20711a3ce2882ae95ffe525ce4b2900b7b82b12a8c03eb1b91a0"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/receipt.json",
+          "sha256": "d9dfb7299a7766f47cf39157eb0e4d7e610432120a38280fbedabf8b5de0a2cd"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/ci-revalidation-20261106/revalidation.json",
+          "sha256": "bfab8bbe622c30a3bc79d416b819c274b518d99e4b667a10545bec86545d81e7"
+        },
+        {
+          "source": "tests/data/validation/nh2_candidate/20261106/receipt.json",
+          "sha256": "be27bddd3e8aa4a040e416e232d97f8aa87ff46701d8852840f676985c54a194"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/receipt.json",
+          "sha256": "facc983ba11a878d7549578ba423c6a0719a88d7975608109a27e2f178c2b258"
+        },
+        {
+          "source": "tests/data/validation/no2_candidate/20261106/receipt.json",
+          "sha256": "f58031f50fffc178a12739a949cbe72e0bd54b0138c6c32114cfc7703f8d302b"
+        },
+        {
+          "source": "tests/data/validation/no2_equilibrium_impact/20261106/receipt.json",
+          "sha256": "c806addfb15287dc37c2e91fcca792719feed694be561f637d4ad28ede17d5cf"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/receipt.json",
+          "sha256": "3c0f75f4763a0e9ce3606b5e10a5aa3e8eb75c55a6805ffbe196f7d67745badd"
+        },
+        {
+          "source": "tests/data/validation/no3_candidate/20261106/receipt.json",
+          "sha256": "25dc4575383aee7eb53255e260ea2ec20aae68da3e67783a7ec91a16353ee8a4"
+        },
+        {
+          "source": "tests/data/validation/no3_equilibrium_impact/20261106/receipt.json",
+          "sha256": "8e6c531550a9ffb54119d05334559839e9a291c697265187bd2be4cf4204d49e"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/receipt.json",
+          "sha256": "1c147f2b0e5fbd0caad8e15dbd1a36f8119588994fd9304eedbb853bb2408542"
+        },
+        {
+          "source": "tests/data/validation/no_candidate/20261106/receipt.json",
+          "sha256": "1763793a4cd9bd706894b778a9654cc85245ffbd6d41ad772e980dc44052abec"
+        },
+        {
+          "source": "tests/data/validation/no_equilibrium_impact/20261106/receipt.json",
+          "sha256": "1b63d2fe708b07c76a91a51871931698622155cd0d4ce3fc51d42c42b6aa2bfa"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/receipt.json",
+          "sha256": "0e4b8f8a85e6c578f85d68bf4a929938829cbb1e6ab1ca3d32e6e80775f81714"
+        },
+        {
+          "source": "tests/data/validation/o3_candidate/20261106/receipt.json",
+          "sha256": "559bb5ddfe53cb84b6ec05083457415ef4ebd25bfc37f882732df8cb52cdd7cc"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/receipt.json",
+          "sha256": "252111de19a07c093ce4b5ebb2adaedd26749c52e0351d11a5c4a11ac96955ca"
+        },
+        {
+          "source": "tests/data/validation/p4s3_candidate/20261106/receipt.json",
+          "sha256": "5cd383a67ec4b9a96cdc1cc8276315929027394b1416cd846ba6ed6d4389c34c"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/receipt.json",
+          "sha256": "ec88937e0a707431660f954cbb5805c76bb6ee0a3d51a229553c2282ed7acd41"
+        },
+        {
+          "source": "tests/data/validation/vn_candidate/20261106/receipt.json",
+          "sha256": "eee35a0d28eae934e50747c2050828e5feef13c1865f16ed809573533be01a72"
+        }
+      ]
+    },
+    {
+      "id": "execution_pins",
+      "kind": "implementation",
+      "summary": "Execution pins.",
+      "scope": "Archived byte identity only; no numerical execution or scientific support is inferred.",
+      "sources": [
+        "https://github.com/HajimeKawahara/exogibbs/tree/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "https://github.com/HajimeKawahara/exogibbs/tree/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae",
+        "inspection": "inspected",
+        "note": "Pins preserve the original receipt fields and explicit path bases. Historical source resolution was transcribed once into the separate location map; verification never searches history.",
+        "derived_from": [
+          {
+            "evidence": "execution_ledgers",
+            "comparison": "consistent",
+            "note": "The original input/output hashes and HNCO/NCO revalidation links are transcribed from these immutable ledgers."
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "source": "benchmarks/__init__.py",
+          "sha256": "b1c18fc68440927cbfd4f278276efe1484336ceed8fd6012ff362494e695c0ec"
+        },
+        {
+          "source": "benchmarks/fastchem4/__init__.py",
+          "sha256": "d827f7380f18ceebc689a720eae0ae971d66862896322c8a61312f3c1239d034"
+        },
+        {
+          "source": "benchmarks/fastchem4/comparison.py",
+          "sha256": "063a0c67e5bbf6a31e4b191aba18469ff4774d444a21be62c96e4af7963b3371"
+        },
+        {
+          "source": "benchmarks/fastchem4/fastchem_executable.py",
+          "sha256": "b4b1c8682a48c043c7ce7ba84c30dfc8c37d782096ec0e437da7602b8f670e99"
+        },
+        {
+          "source": "documents/mceg/cis_h2n2_source_review.rst",
+          "sha256": "d0fcb992e6821c31a6a561c5e3f62bcef5a81437e7c435b4b4b721e1a987ef0f"
+        },
+        {
+          "source": "documents/mceg/cis_hno2_source_review.rst",
+          "sha256": "b0729562aff254b51f6739796c246dbdd572585b60cd0fd2e0fe8d4714a86bc3"
+        },
+        {
+          "source": "documents/mceg/hnco_source_review.rst",
+          "sha256": "e6842a77f705d2b45a9a425f1b5c2eb098bdfdd7d885cee782bcc7c0a9337e0f"
+        },
+        {
+          "source": "documents/mceg/hno3_source_review.rst",
+          "sha256": "6ce0b4d0a835a2916e7ca8baf109882c39bc5a3861bc5d5cc682f174c2b5dcb6"
+        },
+        {
+          "source": "documents/mceg/n2h4_source_review.rst",
+          "sha256": "69af259ddcd086e62c4c5d8508638b2d937be6c7185e03e616b37afe2b66f648"
+        },
+        {
+          "source": "documents/mceg/n2o4_source_review.rst",
+          "sha256": "f0ffc5783f515374e84cef19ec3406c4222ebf34a3b670e33cc4dc8154566d9f"
+        },
+        {
+          "source": "documents/mceg/n2o5_source_review.rst",
+          "sha256": "dbfb814f3ce758d8cdb9170a59753abeadbf13795f596779daaa6951852ad112"
+        },
+        {
+          "source": "documents/mceg/n2o_source_review.rst",
+          "sha256": "4b5af48ad777a7b2c373f5b950afbb6222704fe73b29a6edd14b100c85e85adb"
+        },
+        {
+          "source": "documents/mceg/nco_source_review.rst",
+          "sha256": "273b5013d529fe34b6922c5011265e8776c6625e8a245eb9f70dfb47bb7d62a2"
+        },
+        {
+          "source": "documents/mceg/nh2_source_review.rst",
+          "sha256": "cb51ea4fc4804da80ecf3e60a1e29cff2ceba31a3da0f3ea009dd0d6c0509572"
+        },
+        {
+          "source": "documents/mceg/no2_source_review.rst",
+          "sha256": "c0e3430d741628bd21540d3a6bdd3d2701420691b73917f8da72c4e9893e73a8"
+        },
+        {
+          "source": "documents/mceg/no3_source_review.rst",
+          "sha256": "568229f8c4ed5bd5c4483572f4d12c95e55264bb9660e2dccdef7bbd1a8f3f51"
+        },
+        {
+          "source": "documents/mceg/no_source_review.rst",
+          "sha256": "63a8d462436779a12cdbfc2c6eb99511b40607336a5fff82d9ef4e1c7257e3b1"
+        },
+        {
+          "source": "documents/mceg/o3_source_review.rst",
+          "sha256": "4312a602334b930ed694ce7b8a01be417b9b3c6f64532001d9e4631deb451c8a"
+        },
+        {
+          "source": "documents/mceg/trans_hno2_source_review.rst",
+          "sha256": "aaf0847380822b6ab75ff074d3daa4f5430c7c95c110714ea56e6751308b4e68"
+        },
+        {
+          "source": "examples/comparisons/audit_atomic_ions.py",
+          "sha256": "190308927737117b9f503e3e80b626ef7d9fbe658e0a9cd9096f893fd800f468"
+        },
+        {
+          "source": "examples/comparisons/compare_gas_thermochemistry.py",
+          "sha256": "f605005c8ffcf864c9c5eb6f77e0069aed1edc34f5e2ccd02e04f60c2bd94228"
+        },
+        {
+          "source": "examples/comparisons/select_atomic_ions.py",
+          "sha256": "431cb72b91b50ea044f54deb5be261608fd577a2705355108951ec7fc179012f"
+        },
+        {
+          "source": "examples/comparisons/select_major_molecules.py",
+          "sha256": "d1ecfd4cb69946ad6d784f84d420456e9ef555ccfe56b29c4f72eb32a43e4df4"
+        },
+        {
+          "source": "mceg/reviews/c2h_equilibrium_impact.py",
+          "sha256": "a4aa762a8b16c78d6689e030205c2adb834139b42af5d0f2f96cfa4c25718aeb"
+        },
+        {
+          "source": "mceg/reviews/c2h_source_review.py",
+          "sha256": "099e7f24c8fa76c645dde486f3165e70cfa2420b733a191b87c006d5065f9ca4"
+        },
+        {
+          "source": "mceg/reviews/cis_h2n2_source_review.py",
+          "sha256": "c03b451a2b73e88f513460213b8840fe577e9048af7732678d94b1db961764fc"
+        },
+        {
+          "source": "mceg/reviews/cis_hno2_source_review.py",
+          "sha256": "6ddb3be66d1b7b8885a7f2d4393abf72150af6552cc5e0e80afe8863f41b4f3a"
+        },
+        {
+          "source": "mceg/reviews/co2_candidate.py",
+          "sha256": "522e229ca33b545076f56f5fbbdb71f5b0dcf37a47e7fb5a32324f28e96043ea"
+        },
+        {
+          "source": "mceg/reviews/co2_equilibrium_impact.py",
+          "sha256": "e51449ffd5858fc9bd4ca2454952b9e3d2dc1055c4462c942149959899931e0f"
+        },
+        {
+          "source": "mceg/reviews/curated_adoption_history.py",
+          "sha256": "098671c5edcef7f0f8e072f52b1dacaf1f3489cd098b87c9c80cad00f37c37ff"
+        },
+        {
+          "source": "mceg/reviews/curated_h2o_adoption.py",
+          "sha256": "c6310b5abf669355597f57fb2d638fead3b645d45c568f89cd51eb17c3ad0194"
+        },
+        {
+          "source": "mceg/reviews/curated_history.py",
+          "sha256": "3e0748a160b6e45324088a9be08262f82a2121019d727b841f6f7e1a88424baf"
+        },
+        {
+          "source": "mceg/reviews/curated_tio_history.py",
+          "sha256": "dba777198ec0777d647bbc340952abf3a1954672bef1a87d73adb0e5a8c65ef0"
+        },
+        {
+          "source": "mceg/reviews/gas_source_comparison.py",
+          "sha256": "65cf6f5caca9ddd3ad929bb42498412bf5ca15c40ec51e9f03b1ea61004c465c"
+        },
+        {
+          "source": "mceg/reviews/h2o_candidate.py",
+          "sha256": "3cd13c858b16eeadab73f9dd007777453d4596842338280dc29280b2f2b00113"
+        },
+        {
+          "source": "mceg/reviews/h2o_source_review.py",
+          "sha256": "aaa5aae2467bfdf9fcb6bec9554857e470206fb5009dac0a62d5e53f00d38007"
+        },
+        {
+          "source": "mceg/reviews/hnco_source_review.py",
+          "sha256": "06d1d9decb5d55d30f6a07d19d578f039ececaf42cbf1ddfb2a360c18711520b"
+        },
+        {
+          "source": "mceg/reviews/hno3_source_review.py",
+          "sha256": "6248976cffbc2fbd381ed7d30b9b6ea3ce3bf8d8d03fe4e07d57a9f80193a0bd"
+        },
+        {
+          "source": "mceg/reviews/k2_candidate.py",
+          "sha256": "cd1753f3557c77b376ca505ee62dbb431e61fc5b71a3c92a4fc01cccba52ab9e"
+        },
+        {
+          "source": "mceg/reviews/k2_source_review.py",
+          "sha256": "ee04744e470155d871e15916071a52d1213f7ea536a58b2a458bfe40c6132357"
+        },
+        {
+          "source": "mceg/reviews/kcn_candidate.py",
+          "sha256": "818840f5f61fc35fccf27e2a23816e567b193ecd18ba9654543a6e6119ea71d3"
+        },
+        {
+          "source": "mceg/reviews/kcn_source_review.py",
+          "sha256": "fcebb136092be3fc55db0e882d0c77651faf221b0a26bd461948ebd93a29df2c"
+        },
+        {
+          "source": "mceg/reviews/n2h4_source_review.py",
+          "sha256": "703350be5290906aed0d40b52baf5910ebe381ec479988c8ab093c9e30a6b9fa"
+        },
+        {
+          "source": "mceg/reviews/n2o4_source_review.py",
+          "sha256": "fd2e93f2bda9ef4a1e8d887ebc1cc29d81fb55be8491649ea8755f2695b174ba"
+        },
+        {
+          "source": "mceg/reviews/n2o5_source_review.py",
+          "sha256": "fd5dfb3d5fd398c186e421ab822301175398ddc25f353cbe2d04d4f6c3093a32"
+        },
+        {
+          "source": "mceg/reviews/n2o_source_review.py",
+          "sha256": "363e0cf80d4fa2f106a4365516141840ed9ecbdfd71d1dae48bb988eea5c9a03"
+        },
+        {
+          "source": "mceg/reviews/na2_candidate.py",
+          "sha256": "4dbaad5eae24a1e5c468e6073d1980966615a39e628d1e23dd9f22a05fef0d7b"
+        },
+        {
+          "source": "mceg/reviews/na2_source_review.py",
+          "sha256": "df959a3b33b8dc60a76389fbfedee04e1894414d5252783602c0e13492f55719"
+        },
+        {
+          "source": "mceg/reviews/nacn_candidate.py",
+          "sha256": "ffc6bdb238a579dbcafe888653c8a36b23675b1fddd272e59d8ecdba37de64f8"
+        },
+        {
+          "source": "mceg/reviews/nacn_source_review.py",
+          "sha256": "085a10522de3235680b87f05e289d28eaaec3910f21e3b1df4a0b424c5851785"
+        },
+        {
+          "source": "mceg/reviews/nco_source_review.py",
+          "sha256": "e6e659d08021e71c87246fdacd5b3452400cb54c030086ef85f9f1ef2509840b"
+        },
+        {
+          "source": "mceg/reviews/nh2_source_review.py",
+          "sha256": "d6959f62cdf6549f223162d10b654664f266b13cc12db0ce1249e8c02713954c"
+        },
+        {
+          "source": "mceg/reviews/no2_source_review.py",
+          "sha256": "82d0963b6d7ced4309475a80c5d82d3c1768b6f658322397c3d1ee33bd8d5825"
+        },
+        {
+          "source": "mceg/reviews/no3_source_review.py",
+          "sha256": "73c2bf0200afd3d6382ed87547bcef734df72a91d9e6b0b0e6024a0bf2c22ca6"
+        },
+        {
+          "source": "mceg/reviews/no_source_review.py",
+          "sha256": "b7bfb5f0b38153a5626913783830612740e60c2ad3951bb7294b3855e53f7229"
+        },
+        {
+          "source": "mceg/reviews/o3_source_review.py",
+          "sha256": "1f32aca3bbc94285a3aef5a59a6b00ec61a018abd0e2e6e2a9f95dfb6468c1d9"
+        },
+        {
+          "source": "mceg/reviews/pending_candidate.py",
+          "sha256": "f2054dbffdfa8b79a180547ade383736029d0ac5aabf709ddff5b70080f86a00"
+        },
+        {
+          "source": "mceg/reviews/pending_equilibrium_impact.py",
+          "sha256": "729eb719ea1d961d43722a40d1d82ba1f828ea2d48e22f2442e898c9f08b6364"
+        },
+        {
+          "source": "mceg/reviews/pending_molecule_inputs.py",
+          "sha256": "131fffb1c45f71a3d7de1fac89a72a934c21a9577d0e87c263807e23cb61e27e"
+        },
+        {
+          "source": "mceg/reviews/pending_nitrogen_inputs.py",
+          "sha256": "a3f19aec5e64b281ca7e1ddb58e8c9ef7db49fe773f5e7b423866935aadf79d3"
+        },
+        {
+          "source": "mceg/reviews/pending_thermal_gap_inputs.py",
+          "sha256": "3142bd58fbd5ab85cc38cbf0809533acd761012b6bfe63fcfc9594a1405a6d5d"
+        },
+        {
+          "source": "mceg/reviews/tio_candidate.py",
+          "sha256": "3c2bc52e0b4766e2b38c203e95d90e9fceca9e302b6fae21afce5633e0199f22"
+        },
+        {
+          "source": "mceg/reviews/tio_equilibrium_impact.py",
+          "sha256": "b2013c6c41f98df6f826c52b725514faf19ee005e502267c765e2155a93738e8"
+        },
+        {
+          "source": "mceg/reviews/trans_hno2_source_review.py",
+          "sha256": "b0de9f591312a2027c5b56d3f6c774af7a11e9c19b044d374b17fb8664c987e0"
+        },
+        {
+          "source": "src/exogibbs/__init__.py",
+          "sha256": "5ea0dc26c879dd9e7bf1a1274b3b44c41780920fae01bbdedceb2e30528a3e16"
+        },
+        {
+          "source": "src/exogibbs/api/__init__.py",
+          "sha256": "b50e66690ae01674e930f9495b111c7ea66bbd5b544d93b041261b3498b90b02"
+        },
+        {
+          "source": "src/exogibbs/api/chemistry.py",
+          "sha256": "015434f7a6a9598f42d553a5b6248426ab96f085e0fe51bf1b1b09889556b245"
+        },
+        {
+          "source": "src/exogibbs/api/gas.py",
+          "sha256": "9951108eebd6d2da03f68dc260495171a662f22e91a3636e48696daceac50dba"
+        },
+        {
+          "source": "src/exogibbs/data/FastChem4/element_abundances/asplund_2021.dat",
+          "sha256": "06d13aad90e576147bececd1210e27b4fd525ee17ddb1721a0ec9e8755d407ef"
+        },
+        {
+          "source": "src/exogibbs/data/FastChem4/logK/logK.dat",
+          "sha256": "eda9b9d7e62ccf7398036ee84349bd0a721b779acdc9d191cbf9fe1dd01f619c"
+        },
+        {
+          "source": "src/exogibbs/data/curated/c2h2_v1.json",
+          "sha256": "cdd7f4348e05477c158b9fe0f9e3250b2d3f71d2e6fdd3cb8d051aa147bb169e"
+        },
+        {
+          "source": "src/exogibbs/data/curated/c2h_v1.json",
+          "sha256": "b2df12855bc20a27e3bed06e8ad4d6a421e5f47a8a682d6e3fdd74e3f698de48"
+        },
+        {
+          "source": "src/exogibbs/data/curated/ch2_v1.json",
+          "sha256": "a2d353156b957c38b6f3ff44af1bf735d60e58cf1089f99b7b9358e01ad81536"
+        },
+        {
+          "source": "src/exogibbs/data/curated/cn_v1.json",
+          "sha256": "28dc909f1d71e0618812be34c98246d14175156b161d7eb2b7e5dbafaa1baf47"
+        },
+        {
+          "source": "src/exogibbs/data/curated/co2_v1.json",
+          "sha256": "dfac2e1ac79ff0c0dadb9010d9f187b7d4a84fd3158916e44cc60e72f94f87ba"
+        },
+        {
+          "source": "src/exogibbs/data/curated/cos_v1.json",
+          "sha256": "0e8c7801440f1951b7f6d7516fb9cfef42fe11b8b0f4de68a5039917daaa72a2"
+        },
+        {
+          "source": "src/exogibbs/data/curated/gas_v1.json",
+          "sha256": "7ff5818ed9fd5dd0ab7787a4137893ef2a72cacc7b249df5b640950e93b00a38"
+        },
+        {
+          "source": "src/exogibbs/data/curated/h2o_v1.json",
+          "sha256": "6f79a001d34b1b107a34db322d642f0210ae6218b4f659be1cd8b193cbb1d6d6"
+        },
+        {
+          "source": "src/exogibbs/data/curated/hcp_v1.json",
+          "sha256": "7a193d32ca1b2796924a9ad024ee09396382cff530083f6ad2f24947b9061249"
+        },
+        {
+          "source": "src/exogibbs/data/curated/ho2_v1.json",
+          "sha256": "de1050836d2adfb0853594fb3c7f25253af758a9c35f40458baa32737bbf534b"
+        },
+        {
+          "source": "src/exogibbs/data/curated/kh_v1.json",
+          "sha256": "d808d0b1e5f65fabcb09759c0961b5974d2de99e7d208b914dc6a73169f52328"
+        },
+        {
+          "source": "src/exogibbs/data/curated/oh_v1.json",
+          "sha256": "f393ed490972af06f39d7804f53a68777967c7e91fda1e8da1ed713faaccd081"
+        },
+        {
+          "source": "src/exogibbs/data/curated/ps_v1.json",
+          "sha256": "d070f0fd64fe89039994ff37ec2d1f6586ed66190f97f48c38b6e13f196d90d6"
+        },
+        {
+          "source": "src/exogibbs/data/curated/tio2_v1.json",
+          "sha256": "7e07c9ed020ef1cd377f00e95eb5bbaee451788a3d75d377d1872fe66ee9aa43"
+        },
+        {
+          "source": "src/exogibbs/data/curated/tio_v1.json",
+          "sha256": "52311c1ad348dc0098a34c17cfced9a175ff0b551bcbfc3819292271762c27d1"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/__init__.py",
+          "sha256": "63a05e6341d70e90ab683936f8fb02604804d0ef6a807e7f6c13df2e62f9d058"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/__init__.py",
+          "sha256": "54176e1fcfc487e6d783c5e1e7079409659b40f889a60075fe2bd00134f179c5"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/__init__.py",
+          "sha256": "04095b7dfceb5a25f68d383323c361d69b6a9068fe827a320ae9899e25e4372e"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/build.py",
+          "sha256": "7ca8979261767b68634363880b0387793f1bfecc900541a3e0659875b6ad1161"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/initialization.py",
+          "sha256": "afd7403a7ab984689006927c2daf4cfc564f61573286a6447bfcb47b1780f380"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/interpolation.py",
+          "sha256": "8dca41b9213fabba00e88ad1db207f1f42c92373c6ffd3b799164d6016ed77f6"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/service.py",
+          "sha256": "2fd9309725a91fecdf434e5903da198f6f531a27aeed9c7453eba7f4bbef9836"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/storage.py",
+          "sha256": "689dbc4bda37d01c3b36c73d3336261c1c13e3b337bb4ebc430598e3650b9d75"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/grid/types.py",
+          "sha256": "6c9067705ba22243d88b685af9eb078ad203dac1a453649a7ceb5116758e3d23"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/initialization.py",
+          "sha256": "dcfc56f9bd0970a054106d10a7a59cb04f7d064a1952b2c1466b3134261c56e3"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/kernel/__init__.py",
+          "sha256": "e20cbe9c4e77124616a1c49e4c356bfc24049364cd244ea92b7664159f6678db"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/kernel/diagnostics.py",
+          "sha256": "d6815841c980efd2bbe2656d0b0b6875850b263cccf9137162d7d21ae13b9732"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/kernel/equations.py",
+          "sha256": "120c3d5615b2b1ef146231aff7e82444953a2baf65e0ba448f931b57e2b99366"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/kernel/solver.py",
+          "sha256": "aa45cda12204f3ee354a0277b1933f6c1eed8f099a957a8162e73c2c7060d6d0"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/profile.py",
+          "sha256": "a869f887d7b2f3d271c2620a8e52d43aea34103729e7c303779f49e7ad657b3f"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/solve.py",
+          "sha256": "609fec8eefaa9a9d92bea407617928d7e40b1851f1aeb1ae5a9176ad53610b95"
+        },
+        {
+          "source": "src/exogibbs/equilibrium/gas/types.py",
+          "sha256": "ab11f07182ef7caa0e28251390fc6380a70996f00d5340b3f541fa082daf4543"
+        },
+        {
+          "source": "src/exogibbs/io/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "src/exogibbs/io/load_data.py",
+          "sha256": "e6c9333d71a5179b20b9d71847c175028c02628f00b1475c00c7ead9761fe7ac"
+        },
+        {
+          "source": "src/exogibbs/presets/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_c2h.py",
+          "sha256": "d1e846815bb8929f9c4de64f5c2132022cae79531fa4e8c7650b23979efe8282"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_c2h2.py",
+          "sha256": "fda4ea4fdff2d99ff041bf0b4b648afdf903d812ba35b30283b33033f0445bb6"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_ch2.py",
+          "sha256": "89df53276ea87748ebd5b2e5b12daea653257090c17fb7aeda1e5b12623f4701"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_cn.py",
+          "sha256": "8641c4f12c45018b79b0150731aebe521c783811f2b5d0117728c9a643faef68"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_co2.py",
+          "sha256": "0bcc187f18fa7f6fdb350d68a6dae6ed99dbb1c904376ae34f071685e7e23e6e"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_cos.py",
+          "sha256": "505a0f0e9b6aae68c52ef1488fdf73e65377f2b46d75dc93b39e88202cb4b01f"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_h2o.py",
+          "sha256": "83ede67521dbf1a0b8c8127316c5b619b65fd73a7ad553a78f6bf42309b09b6f"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_hcp.py",
+          "sha256": "08f44b9d2b51a61576beb6f0cc6cfd20a133ffff21f06f966e7eb681b998038a"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_ho2.py",
+          "sha256": "74f95f4fb386a503359f054375651b41575c2ccc0ac9b405125b956d63870dca"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_kh.py",
+          "sha256": "cbddb94fe757cf2370854a1093cb4da339ca9c5c701049f66ab353eeb4d50f10"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_oh.py",
+          "sha256": "323f0753b3d4462ba87e626939dea9b21fc5030329881e24800c4e00f4cc7444"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_ps.py",
+          "sha256": "73e7c0f4c93386d8a7047ec0e4dd2ac983aee62ab6588790c268cd34bfe24b33"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_tio.py",
+          "sha256": "3aed1f224d37606a2afcf2cb54f4fbe63ac09d5e4f596f97b8b5ddc798bd6651"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_tio2.py",
+          "sha256": "876144aecb85f204cbf683415f4be3b2b92f266170e3ce312270a32d7cb5414f"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_v1.py",
+          "sha256": "0d84d900747386e31a75e05574e5d64c5192a444a90fa01518477fd9183bf546"
+        },
+        {
+          "source": "src/exogibbs/presets/fastchem.py",
+          "sha256": "c1e70bc930536467a95397e40ab288e2b8ce81bb2109aaddaa774d98ba4a81d3"
+        },
+        {
+          "source": "src/exogibbs/presets/fastchem4.py",
+          "sha256": "9da0fd631d12d348748334770289688ac89cf7847b2372e23c93217239f0cf76"
+        },
+        {
+          "source": "src/exogibbs/thermo/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "src/exogibbs/thermo/composition.py",
+          "sha256": "77d4fe5c05f7adc3ce9f98f0761aabecd21ded9d75e13be9d445a7482073fa8f"
+        },
+        {
+          "source": "src/exogibbs/thermo/fugacity.py",
+          "sha256": "85348725ac895bec2cd653520cf795de5e10aa9d1b1d9afed1d9205b1480e31e"
+        },
+        {
+          "source": "src/exogibbs/thermo/models.py",
+          "sha256": "33780f1e210695eba86ef13ff6a4ee9295d34495fc29ccfc462dc0a8e0885c48"
+        },
+        {
+          "source": "src/exogibbs/thermo/standard.py",
+          "sha256": "b3952552bae42925c9d339d39472c713b43587fdff06dc1192e8c4859b51bfe1"
+        },
+        {
+          "source": "src/exogibbs/thermo/stoichiometry.py",
+          "sha256": "8b3dc769db8e89859ddff3fad26a724a41faec2f1b5b99d96d435799554fd254"
+        },
+        {
+          "source": "src/exogibbs/utils/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "src/exogibbs/utils/elements.py",
+          "sha256": "cf7714ca683370ee9607d7c9b183e3e49ebeb611c0d62aac35ac239e6d9225dd"
+        },
+        {
+          "source": "src/exogibbs/utils/fastchem_parity.py",
+          "sha256": "6c88bca8effd17c3fd27dc364a0e0677bc14cc4b547919b0aa59ae0481a5115d"
+        },
+        {
+          "source": "src/exogibbs/utils/interpolation.py",
+          "sha256": "f8a564dcf8dd1c39acf8df6e313b5a458e7b2078a6e599e5ebe24825495e0f06"
+        },
+        {
+          "source": "src/exogibbs/utils/nameparser.py",
+          "sha256": "81dc8b6916a8b213ed074f9afc7c0d2fa19d4c1bb5bf7bacfea96ea5af4f876a"
+        },
+        {
+          "source": "tests/data/validation/c2_candidate/20261106/candidate.json",
+          "sha256": "30396a88f535b41cb84b24cea4a625b750c622eb41fc001b0acee796273b8934"
+        },
+        {
+          "source": "tests/data/validation/c2_candidate/20261106/validation.json",
+          "sha256": "ecefce86633713bee628097d8fc6a36e61dde9c582c0d7f16df03ec2ce26315b"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/C-113.txt",
+          "sha256": "c648c48a94fc81d0fa633a24ea297e2335e8f4b363b130b477a4057c0da74c3d"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/atct-selected.tsv",
+          "sha256": "504ca9e65bd046ee7d72b98e95c72fd24cba9874c28d22076d625b9ab6688b27"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/comparison.json",
+          "sha256": "7c7e9b33ce0e90a06ef79296846ef62a55527f4a8cdeb812bf98e6280f61f820"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/importance_inventory.json",
+          "sha256": "654aabfd8178185336e4457056cc494c50f9d05a7a23f053e5b583bf55c2e04b"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/inputs.json",
+          "sha256": "a8aa9729d98cedbd5c88038126481e83b12f679ce457fd2bbb3b3aee43df1e4b"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/nasa-selected.txt",
+          "sha256": "e21f46459db291757beaa17b4c87cd4c468ee29a62ab4b41beaf6915cab25666"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/sources.json",
+          "sha256": "7ecfa06e7e762dc9cda370457d9efd21e1442ee554ad30d2cb3094c560b4a2c7"
+        },
+        {
+          "source": "tests/data/validation/c2_source_review/20261106/state_inventory.json",
+          "sha256": "c927db41f5ed41da5192185c6ead48d656b214c196c638786cd59a20790386b4"
+        },
+        {
+          "source": "tests/data/validation/c2n2_candidate/20261106/candidate.json",
+          "sha256": "52700f2299de70132cfc28ccfa67fcb1ba4fdb1dc4f9c976bace36cf538712d1"
+        },
+        {
+          "source": "tests/data/validation/c2n2_candidate/20261106/validation.json",
+          "sha256": "b784612c25504de1a58fff9b5ac8cf15afa927e724af8906dfdd437888dba024"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/C-134.txt",
+          "sha256": "79718e230e0e58fd701dc372a5fd95c960a6d33798f2c5288302cb8eeeae86aa"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/comparison.json",
+          "sha256": "19bd84596738f213bc8e1e786cd520ede8602b7a8df9dbd658a96c836fef5a52"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/inputs.json",
+          "sha256": "4b668464be091d92867af4826ff1b9fd47b0f1cfca6643efb2afae25711b86fe"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/nasa-selected.txt",
+          "sha256": "0681a580199b0b17e3ed97793a4391a7b47b999ca6793364412b78da4566c17d"
+        },
+        {
+          "source": "tests/data/validation/c2n2_source_review/20261106/sources.json",
+          "sha256": "19c02e98619ceaab004a873eb4b7348ad6edee6fc825a3edd4da96603f83ddb7"
+        },
+        {
+          "source": "tests/data/validation/c2o_candidate/20261106/candidate.json",
+          "sha256": "b7927cb42f8f89dd74f5e93153036ff998ecf11041604210199aeb9db9e42131"
+        },
+        {
+          "source": "tests/data/validation/c2o_candidate/20261106/validation.json",
+          "sha256": "9ad9d9cf46e9c9d782c8c8a9127f2b0bc1777073ccea5a435404899eca5d354e"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/C-136.txt",
+          "sha256": "83e09f23150265ffe55b70f5dcc59e1b333e576fb8b3b639312a20b3de5a7f24"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/atct-selected.tsv",
+          "sha256": "d153af41ceafc01d9670f27bae6644aec43c55e441a0ed9ef3ddc422a4783e7a"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/comparison.json",
+          "sha256": "9b830143fdb94a2308098e5ba27b14cacf765de97304cd6ac91898f0572453be"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/identity_evidence.json",
+          "sha256": "13654b929cea3c66f8d3f53d282befb6f0b3ce843868a36ac4b0eeb664a6c5a3"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/importance_inventory.json",
+          "sha256": "8a16ae005bbc4159d44cea88d55679fe8251f7cae702f304b1eb383bc4ede477"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/inputs.json",
+          "sha256": "5f62b7738ef27c801fa851aec5d5ed40be52c5300a2867a7ad235aafb1d103b0"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/nasa-selected.txt",
+          "sha256": "f400c8e24bf3f05cdf3a425cd9efe8e8a44f01ac8f7cbf3848066e8e1b5c7756"
+        },
+        {
+          "source": "tests/data/validation/c2o_source_review/20261106/sources.json",
+          "sha256": "745cd74837cb532a36ed13522c458a7c1f7292aa18d0b4decb0687cf6696bdf3"
+        },
+        {
+          "source": "tests/data/validation/c3o2_candidate/20261106/candidate.json",
+          "sha256": "dbbd974c3927101a7965c97068ac7d788d630af59b95304e8973b0bf55119213"
+        },
+        {
+          "source": "tests/data/validation/c3o2_candidate/20261106/validation.json",
+          "sha256": "f7ca088c60d21eab2df72851045a224d554a91cc7916a5239a6fe4d81420dd74"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/C-142.txt",
+          "sha256": "f0e3d8f1502ca984fc6cb19f4f59f3dd8d0c31ad895ce2b623517b90fac98ece"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/comparison.json",
+          "sha256": "351f4dba73a8abdc1a98feeea6138d8d7f6be859e0d18d2ae7c41259456231c1"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/inputs.json",
+          "sha256": "764afd20fcab08bd7a0b4d7865deb5be9b176f3e79e9c6e871e251fad4fff1e3"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/nasa-selected.txt",
+          "sha256": "f2edf5a6c23989a961e80456ac5fb4a213702bd422809dc050a0ebdd60327637"
+        },
+        {
+          "source": "tests/data/validation/c3o2_source_review/20261106/sources.json",
+          "sha256": "d38a08dbf5e94baffcc01a1e267cfdf6a61d6e43fd738c441a3e6e4194c2d1c8"
+        },
+        {
+          "source": "tests/data/validation/c4n2_candidate/20261106/candidate.json",
+          "sha256": "e9673e8799a9884ae279b37771bcc20c21ba79b598b8e30c42d79561632e40f3"
+        },
+        {
+          "source": "tests/data/validation/c4n2_candidate/20261106/validation.json",
+          "sha256": "a14a010a7b6becfebd3710816670244154fc32482aee9472c0dda6b012f49dde"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/C-145.txt",
+          "sha256": "e5383e48ca0b11bae25048119663783864c72fea2c5472743ba9bb61bf9c6429"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/comparison.json",
+          "sha256": "c633d54ef7475c2655446c1bd6a5c8fc8a000208e574a993b93ee8e531dffc1d"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/correction_evidence.json",
+          "sha256": "98ba549efac31a333acbd69c7986def88e15ed79011bb97c590a52422f36c643"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/importance_inventory.json",
+          "sha256": "bb52aa82f712568eea1608409de2e58d163db8080d6bdb9b3732ba4eee6220b6"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/inputs.json",
+          "sha256": "57ae13b4d70b4f87ed19e9d5461f43ae8eafe6ffff59914f359ffa7e58ea305c"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/nasa-selected.txt",
+          "sha256": "731a1cb3122cfc7230ee94e32051f8b8e737ceced37170d6472e1324bca56202"
+        },
+        {
+          "source": "tests/data/validation/c4n2_source_review/20261106/sources.json",
+          "sha256": "61691e5e700cd2a6b7f3f5a826a76fe4cfa7eefd5883f412d999d1dc9243fd49"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_candidate/20261106/candidate.json",
+          "sha256": "022aca8794a50da7390828b796662de63a8edeb5e7e02e964b423c71e81415a1"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_candidate/20261106/validation.json",
+          "sha256": "153dbf40efcaefb1764075ec202f78f77deefe65e0cb454f48502d5d29fabdf1"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/H-061.txt",
+          "sha256": "8512c098063728f6f666e6a118ab24cfec21e6ff4a6627e9c8182a2f39afbeba"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/README.rst",
+          "sha256": "eb170b95d0229a5013af53f1fb73d7194ebf92b53866f96ceb57df6df23dc993"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/comparison.json",
+          "sha256": "c1a7b43e8cf1f79436bc3d706146cfc2f6096e9dd37f4c3ff435863ff6805021"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/identity.json",
+          "sha256": "2ebaf83a6b001b02a10d6602f8fcd7b04ff9dd940f8977fffba3e58ab77eb00c"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/inputs.json",
+          "sha256": "e9cdcdf1a36237a4eb1756c6bb93734726bd75d9338b7f498ae895bc5acd5331"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/literature.json",
+          "sha256": "2f2fd829e7a501ea6773e607186dd9d4670d6b4c0e32f49d359bfeb3a1c6fd28"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/nasa_records.json",
+          "sha256": "8bfd1b3c6a4408b1f04c8ff05d047bdcff8c6b8ba2e8c6511b00c7d1e3775518"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "0514c0936b33157c0fa410741ff34b896c60bc11739eccca54cb0d4160e6bbd6"
+        },
+        {
+          "source": "tests/data/validation/cis_h2n2_source_review/20261106/sources.json",
+          "sha256": "a1b78b7028706ff330e366ed3d0f55521302102b9754816b6641d966c66a26a1"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/candidate.json",
+          "sha256": "3188d8624841c43a80559549eaf277e9f879071762fad38d9525f436034e3fab"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/H-029.txt",
+          "sha256": "a7bd864e1726f8f04154abb0852dbee07fdb4f34eb905c5d3e6f96630305448b"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/comparison.json",
+          "sha256": "14e500060d1a73acfc34277b5b8732a7b075cf312cfc2f5d3f2b49edb272a0c6"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/inputs.json",
+          "sha256": "29c9e7286ee1a534b1cc60e0c45bac31524d3e47e326cff1306d880d5ef59bf2"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/nasa_records.json",
+          "sha256": "2c778a7673a8c2111186b6a2cfd1dce1c600b956b8b796ba38e23eef32ed8b3f"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/origin.json",
+          "sha256": "8e651b123a959dec17606ff7d990c015efa3c902bc308ca369c910302e25d6ff"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/companions/trans_hno2/sources.json",
+          "sha256": "a6fda2fbe1c15e8e07da9d8b28f92b3f650715769301a27da0e531dc621cad6d"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_candidate/20261106/validation.json",
+          "sha256": "b86aebad589dea7876896a0d4345a3bf7d3e206334e7c531d286bbed9ca70713"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "db39ba8212b0637d340a2972b774abe9ad71b6ec87f06c037e8f41c82b1a4751"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_equilibrium_impact/20261106/ions.npz",
+          "sha256": "9f378ff58176d481659ee4f2576b8f114c0491c5add20f06df2e21233e100ff8"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "18f8eaa2ae71834bd87821043cc4cd5225a3c2ed2a8ec2cc6e2635b1e3fdd916"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "335685407ee500863058a6c7e4cafc5ea99656fbe1a55d187d06c650952b2b97"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_equilibrium_impact/20261106/summary.json",
+          "sha256": "a194c29edecf607318f20e764cc11cf12bee4579270c634ed89dc440dd26b6e6"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/H-028.txt",
+          "sha256": "a65855f568bc26068b087e0fd6a6a23741f5a5b7a74a97cc9d6026446cc5c1a0"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/H-029.txt",
+          "sha256": "a7bd864e1726f8f04154abb0852dbee07fdb4f34eb905c5d3e6f96630305448b"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/README.rst",
+          "sha256": "b72adafdfe1963df863671a7e3c0b28136d80c86d7ed65ba19e4733adecc7899"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/comparison.json",
+          "sha256": "9aaa0de86b2a3159b7e7e5c8860c8ad3a95b303ba0e08d9cb394e2ba496c4ab6"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/conformer_gap_inputs.json",
+          "sha256": "efaa1a65c8c800dbb1833228f8050750333ae797a87070e5147288242113d0a0"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/identity.json",
+          "sha256": "d37ef8b015997f214db318ce847783083997c570335e8327f3e310fa085cdf18"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/inputs.json",
+          "sha256": "1febebde865663af0b94c6e80ae8c4abbbfd95a824cbba59d38d4f3516c99724"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/literature.json",
+          "sha256": "729a42cc261123e754764a222aa1c8051f3df6b0a0d0c06e60dcc5ec51b2ceda"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/nasa_records.json",
+          "sha256": "2c778a7673a8c2111186b6a2cfd1dce1c600b956b8b796ba38e23eef32ed8b3f"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "86df0067e12b11bbe67e4e02ebd05c93f65e456f323bc295a4cd5c68e56c793d"
+        },
+        {
+          "source": "tests/data/validation/cis_hno2_source_review/20261106/sources.json",
+          "sha256": "cc71e9c852a664c0f4c6aa109d42b34afba133695fbe6249ee397a17064c79de"
+        },
+        {
+          "source": "tests/data/validation/cnc_candidate/20261106/candidate.json",
+          "sha256": "b0c838354f837efdb281667b545517fb84ead7363dd0638830e454e7df0d6985"
+        },
+        {
+          "source": "tests/data/validation/cnc_candidate/20261106/validation.json",
+          "sha256": "e6c6025056200689770d5aeb76ff11cb73dd181402873661679aea316c9490c3"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/C-133.txt",
+          "sha256": "ad24bf20835b05f3166aa112099d3346fec20f4aebe924cfba50183b45016bd3"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/atct-selected.tsv",
+          "sha256": "ac7fa73d68e0e55930c9971e4877a1a4373f0c9d3de8d3ee7912d7e78571b5cf"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/comparison.json",
+          "sha256": "74208a49d6682bf5c10c4c95db6ef57f4b7ccb86c6ef2f89c8e85a9eb15f056f"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/corrected_experiment.json",
+          "sha256": "394faf4695867addd052fca4deb050dd4b873736102a245af4c372f1cb68f432"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/excluded_isomer.json",
+          "sha256": "f30268c485568c223c8ace6e356df14d0ed417607d47c979c5d1c5749d5a615a"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/identity_evidence.json",
+          "sha256": "7295610f1233e1cc86b1805c8b9bb3aac7aed3cae80c01e65715a4fe7c802e82"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/importance_inventory.json",
+          "sha256": "c08f85198a20fc9017dde1e57547e0594526a829f7135831bd41c6bde7038493"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/inputs.json",
+          "sha256": "fb48a5b0d716114850df468af55aed62a7b89323980845f40f887edb2358adc7"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/nasa-excluded-ccn.txt",
+          "sha256": "1216b34c7448e865971e30c2f675e19fb1a88f7e19bb2a66841018195f12a52a"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/nasa-selected.txt",
+          "sha256": "e375d22628090a6469f76d5c980d5b450f2bdaa46ee45d816c402fb241f62901"
+        },
+        {
+          "source": "tests/data/validation/cnc_source_review/20261106/sources.json",
+          "sha256": "adb71746feb6d3abaaabcdf353bbf930a6a7a25db64e0e86d3f8c02505849c4e"
+        },
+        {
+          "source": "tests/data/validation/cnn_candidate/20261106/candidate.json",
+          "sha256": "4a2c140189d3cfddabdf7b6ba58ff3d5295fa30b5b612f150cdccb7f9ef0f9f0"
+        },
+        {
+          "source": "tests/data/validation/cnn_candidate/20261106/validation.json",
+          "sha256": "c8f56ae4b569a1e6280c7ac1e548a07bd031b5def21aaffb5b13b914954b2c79"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/C-088.txt",
+          "sha256": "13e3ae8744e8c26f3248e30e2a008384d9194490e689b3d25b387afc08c69e19"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/atct-selected.tsv",
+          "sha256": "94fbc375fe3b771effea110ed8a8ec3c5fcc7eeca6a465e720bcb176cba62870"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/comparison.json",
+          "sha256": "931b0831a10c1348b05ac41d7b26eac9a1e10948d8a0d2b667813957ff143357"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/identity_evidence.json",
+          "sha256": "a4d44ca5117053dc382f2fb2b031ba89f01d9c98b146d82d7d935699bb1e4a3c"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/importance_inventory.json",
+          "sha256": "b448ff4a212ed5accdcfa74aeedaf7e65405113ec2ca066f81ec9df93786e502"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/inputs.json",
+          "sha256": "7e20ae0c6ef245019647d471c42e2800de6c8f18c7d3477c64b4ebfc4a922ff5"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/nasa-selected.txt",
+          "sha256": "87b26ff68443af5daf7b1dc1b76cb19cba93602237495efeec458531f515d45a"
+        },
+        {
+          "source": "tests/data/validation/cnn_source_review/20261106/sources.json",
+          "sha256": "2d0bb346f15e25e7c0c9a484d151dbce2eedf16b7f0b570ba7a8becbfbc56b30"
+        },
+        {
+          "source": "tests/data/validation/curated_ch2_adoption/20261106/ions.npz",
+          "sha256": "2b8b5cf2275e5177c90a11dbd604989362f04a39efcf80f5a45294c5a0832b84"
+        },
+        {
+          "source": "tests/data/validation/curated_ch2_adoption/20261106/neutral.npz",
+          "sha256": "c93f8ed204949b0921e19c8bf2ab60abe80120101ccc4b9df9ce9dc9b612d320"
+        },
+        {
+          "source": "tests/data/validation/curated_ch2_adoption/20261106/receipt.json",
+          "sha256": "693d76930fa681883e25f91c494ab6cd87e0db6f78fae1f8f305797ab80239b2"
+        },
+        {
+          "source": "tests/data/validation/curated_tio2_adoption/20261106/ions.npz",
+          "sha256": "9333c4893a4abac147f6f9c12cee11027a617d305cbf638363a6e1ad73e49bb3"
+        },
+        {
+          "source": "tests/data/validation/curated_tio2_adoption/20261106/receipt.json",
+          "sha256": "35078166bd7a19aa891ee2f6d9b872cb4cee454d2f429cbdedfde79a921c993a"
+        },
+        {
+          "source": "tests/data/validation/gas_source_comparison/baseline-001/inputs.json",
+          "sha256": "90380ae7d3f8b3c03be534f205139d9ddc050eae6d93cf44ae6fdfb4c4e33385"
+        },
+        {
+          "source": "tests/data/validation/hco_candidate/20261106/candidate.json",
+          "sha256": "2c251d42eaa4d4a7116f07fbe689bbdaccbac1efb640d555be5a4e0474589575"
+        },
+        {
+          "source": "tests/data/validation/hco_candidate/20261106/validation.json",
+          "sha256": "8f46dc2c12b9e9108539629b4db3fdf1cd6f0c1491384a69c65a5cbe470f3209"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/C-054.txt",
+          "sha256": "b86ded8f247d5a27245f55ae229f377557cb207604baaffa271a8629dfd86de2"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/atct-selected.tsv",
+          "sha256": "d218ffc9bbaac608f99f9f91b3909e507e6f63227c0778725b7175171f39d830"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/comparison.json",
+          "sha256": "b5e140f4764e1c48071d3443c5f63ab6ce646460a3b2bb7b11801a245a82dbd3"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/importance_inventory.json",
+          "sha256": "1946382fe6d33669da45accd2de53502ed7bacf433d44707c6a0ad4b1692602c"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/inputs.json",
+          "sha256": "ffa09712a67722e19c62e0746e280bbbfc4487f5189c1aa10e0871a8a9b1cc61"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/nasa-selected.txt",
+          "sha256": "b2bf4072b6ea27d40202acfd4146c66a9b9f2561b343e78bfa8e1a709cc30142"
+        },
+        {
+          "source": "tests/data/validation/hco_source_review/20261106/sources.json",
+          "sha256": "21f1bf5116bf33f000d521c9e53390e4250103bee4569138f8bf637db895e25f"
+        },
+        {
+          "source": "tests/data/validation/hnco_candidate/20261106/candidate.json",
+          "sha256": "f14c5203e36f9d6c1e5e52e16bfcd7b425ac3d0fc3780cac417abc45ced2d26d"
+        },
+        {
+          "source": "tests/data/validation/hnco_candidate/20261106/validation.json",
+          "sha256": "a8f9c9295384939f8616a2002418a9ad4e001b166b8cf02639eb5bcf65cd8558"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/C-053.txt",
+          "sha256": "6607b4c9a1adf36bef0f44bd361af679c14dab5b98afab121d55fe94ecf0f3ad"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/README.rst",
+          "sha256": "4adbfe06b7992cc5cf9d3b58cf5eb1cf367d5dfdda2106ac89dc7eee4e4b962f"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/comparison.json",
+          "sha256": "08d1976e4f5f4e41b875e8d338570791fe03a10aaf17d0ff5d48b4f561ec4922"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/identity.json",
+          "sha256": "9a30d135bfcbc3adb71ae5e43b6fa586751596874e4a0dc26bf12bc6df296923"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/inputs.json",
+          "sha256": "03ae753ab3e029c4ea5efbd0c134fe0dcc88b6aeecca48256cfbb7be33b4fd95"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/literature.json",
+          "sha256": "51a25e2beefe760a84e6cda20fb223eafef9b8abcb797c3504c1f9f6ac62877e"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/nasa_records.json",
+          "sha256": "2e8703e4e42d21165f023262a8ea625a311f442f3a5e7afdbba4500945700317"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "df5c7533acd57d0554326dba693fb2f7d8378f5c480a5360de620628f1f19b74"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/receipt.json",
+          "sha256": "48494e70cc6da979f77e398cbe0e74aa6c8a8dda02329cbabbe90956cafa9e21"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/sources.json",
+          "sha256": "eaa39a3076927dd5b720705e17b9c778f41029d94e8a63d2cbc2c159e23dcdff"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/H-030.txt",
+          "sha256": "3f2e215063103783237344be754a021a9a9624903bd8ae5c5e7ab1980e89577c"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/README.rst",
+          "sha256": "b8b50f06053b728330f94d3c198e80a5b80f6f5ba56a93826877cfd633d602c3"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/comparison.json",
+          "sha256": "26fa595ba4b5dc14551f7be570021a590155bc73ea287a0002df4bea99e0d421"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/dorofeeva2003_nodes.json",
+          "sha256": "3e0e0650c9ef3a60fe1de8a28184f6ab7cbfa47d57b07c2b91b75d0462f6f69a"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/inputs.json",
+          "sha256": "e6d0e99fd8459df973fb11d8e0129e32f42bcc727dd114e958367b315f87622e"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/literature.json",
+          "sha256": "76327dae82314e19f255e36ceba63a8bca56832ad94d4fadaced2c77e3f9745e"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/nasa_records.json",
+          "sha256": "49d64262c673969257f808856edc4d822f04efb7469aa4c52b2be0fd50f841f2"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "9f7cb42101bcbda1e09835d82f4b19fb17ead1f051af522233a8e7547466842e"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/sources.json",
+          "sha256": "25b2bfb8f5d049a666ef954161bf3061ee6d3383b80f47641d022e7a276c9fbd"
+        },
+        {
+          "source": "tests/data/validation/hno3_source_review/20261106/tips2025_nodes.json",
+          "sha256": "54631c47330b7ad923a314613760daa05d38b4e5029313fd76c0687eeaa6b7e9"
+        },
+        {
+          "source": "tests/data/validation/hno_candidate/20261106/candidate.json",
+          "sha256": "ac2b0b9571d73ff788e5747a19fdc953215ce36b3734613c6c1e898198644d35"
+        },
+        {
+          "source": "tests/data/validation/hno_candidate/20261106/validation.json",
+          "sha256": "7baeea75b11a7ae4367b7dfef2547c5b9eb6cecbcab52b2372f19a4d76048e31"
+        },
+        {
+          "source": "tests/data/validation/hno_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "f9361d56538fb5aac7dd8e15dc1e784b98cdc689bad5707572a1e6c545c2db6f"
+        },
+        {
+          "source": "tests/data/validation/hno_equilibrium_impact/20261106/ions.npz",
+          "sha256": "4f15426bde9b72dd8006e71e97d50ca17c87d2b22ac2836677466432222ab798"
+        },
+        {
+          "source": "tests/data/validation/hno_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "9648e4351f40cef3f4b443e79d222dbd5c342dee627dc30dabf6efce27cce83e"
+        },
+        {
+          "source": "tests/data/validation/hno_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "8c8f6b85f64cfcd1d0a1bf4a6ff6672d954ca5f3134f51cec662d2a3f89540f1"
+        },
+        {
+          "source": "tests/data/validation/hno_equilibrium_impact/20261106/summary.json",
+          "sha256": "4939941ddeb7bcaf6082cb03ae6f4b436dd26dc532acc047aa2b79e2df592304"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/H-027.txt",
+          "sha256": "7aae4467b81ffee6255c738a62d16aa467e2d2fe30437de93546081e17f14e13"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/comparison.json",
+          "sha256": "ee5c57fe5cd5b857234fce5b971c0c3d98d396fcdf2092a0e311d392816f0240"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/inputs.json",
+          "sha256": "b205e789cb89ce9f53bc08d961ad92bd0de3fbc93a768099e765da4669616049"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/literature.json",
+          "sha256": "708dc725552768af8cfe986e9814e74e8bcd0eda50b876a95234da38ee275b26"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/nasa_records.json",
+          "sha256": "4cf9573110692b09dcafc8839ec35a3aca5927e186720b3594b64f0e80b25ec1"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/sources.json",
+          "sha256": "da2353f732512226ad292379ba807eff81c1341a93ee5544975f4bd53aa6b92c"
+        },
+        {
+          "source": "tests/data/validation/k2_candidate/20261106/candidate.json",
+          "sha256": "69433be9d56ffb400e3aadfa21aa82d274d5fd265e8d046ff5ff2a8fd825501f"
+        },
+        {
+          "source": "tests/data/validation/k2_candidate/20261106/ground_vibrational_levels.npz",
+          "sha256": "ce98ab31e17c191597d71c44fca67d59a9774819bab10c3a4422c024f1c6492c"
+        },
+        {
+          "source": "tests/data/validation/k2_candidate/20261106/review.json",
+          "sha256": "90b62377d0b30a9ec38a96d08e5f582e4f72e418182df784ea26495f53e76096"
+        },
+        {
+          "source": "tests/data/validation/k2_candidate/20261106/sources.json",
+          "sha256": "f1610111686c3b47c67c0975e5eb85d996d9358934643cdec2e8cee4cd0ea9e4"
+        },
+        {
+          "source": "tests/data/validation/k2_candidate/20261106/validation.json",
+          "sha256": "08cbbc876a490cc44d4140be5d97dfb57a43924644b70248bf18266b004d7b1a"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/K-005.txt",
+          "sha256": "7729eda5976a6eacd68197b80eaadaf4f8bd1805f6673a08206c91827d1c407d"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/K-011.txt",
+          "sha256": "e8f761c2b4128ba82a3fb6f0e742675dd81a165b73fbbcdb006fa8133b27ded8"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/bc-selected-rows.txt",
+          "sha256": "1603530becb211662a4dd768a4eae9438168d10c7f8a367f7b22fb2d18daec38"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/bc-state-input.txt",
+          "sha256": "379ee63938dbc5b9529eeee902fc9d84c53374c9ad57bc41be9a3f9a8301cfdf"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/comparison.json",
+          "sha256": "8d7d1ea4a2e94b9c0f931396b4f576bdf65bc7bf794503d5de44dbfd06c5292a"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/inputs.json",
+          "sha256": "a367324bff5fe88acc4d84b850628a5c784f87ed8945408886264c9f6dfdf955"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/literature.json",
+          "sha256": "f3a807c57e5ecfe46fdaa76eb4127993257d8bf314b9eb4768807f61cf857204"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/nasa-selected-records.txt",
+          "sha256": "4ba469e11021488a1e76f8191cb9431b1315d324bb1e62b71506639347744bd8"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/receipt.json",
+          "sha256": "6d929fba82654851c62465de01729f4ade8ca8aa11199907a74c1eab078bbab8"
+        },
+        {
+          "source": "tests/data/validation/k2_source_review/20261106/sources.json",
+          "sha256": "f89774722f9eff6b04874794ac0820b73bdddc63d27aea5bedc709979fe746cf"
+        },
+        {
+          "source": "tests/data/validation/kcn_candidate/20261106/candidate.json",
+          "sha256": "ae1a0d387323b507ec5611ef695f85e880be0376c5edcd237e2047a8206c2589"
+        },
+        {
+          "source": "tests/data/validation/kcn_candidate/20261106/review.json",
+          "sha256": "407ec9db19b23e09c011d1343d028d897e13eed542465f2ba1f08fb6f437e35d"
+        },
+        {
+          "source": "tests/data/validation/kcn_candidate/20261106/sources.json",
+          "sha256": "d6781ed71ec087420c6c77c0d67d56d6bf7d3b552f483290261e5fabf6562285"
+        },
+        {
+          "source": "tests/data/validation/kcn_candidate/20261106/validation.json",
+          "sha256": "59c1283e35e81b50944235c3ec8a670939550fb2db7c706ac82a6243322710a4"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/C-072.txt",
+          "sha256": "31d3ca59072130cc89fa6afac3a4b805cb5baedb8ab7011f653bd28b336e07a8"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/K-005.txt",
+          "sha256": "7729eda5976a6eacd68197b80eaadaf4f8bd1805f6673a08206c91827d1c407d"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/README.rst",
+          "sha256": "2dbaf921cb031f27f440944c38619ef391edc7017dade02446e62b7b216650e5"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/comparison.json",
+          "sha256": "ceb4bdd8b69a1192004314943f0c7406daddad003ccf82c4deb391044a8ba37e"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/inputs.json",
+          "sha256": "b0d82223a372902b44b1e5c94a0b74f2dcb2f7614b9d1f4042021404d65c86b4"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/literature.json",
+          "sha256": "efabd32d0df371fa95b08d091ea8ef37b38e5e867679acc1cc8555ad6bcde81a"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/nasa-selected-records.txt",
+          "sha256": "4c6943c43e1b580f2575562f44fbf250df2ee5415df94060a2cf34a42b35c627"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/receipt.json",
+          "sha256": "df3aa6f16397a1cdcc91313765ed33a8d8b0e11a16f0be489c971247baa56e6e"
+        },
+        {
+          "source": "tests/data/validation/kcn_source_review/20261106/sources.json",
+          "sha256": "8859dbb92ce6000cde704e6f2f45ed2b937e9b9622d498d22e6f29d5d73a4857"
+        },
+        {
+          "source": "tests/data/validation/n2h4_candidate/20261106/candidate.json",
+          "sha256": "20fd1823894ac945c5a03cd71e93320a5bda3e9a3f6602b52aa520a4b2baf6df"
+        },
+        {
+          "source": "tests/data/validation/n2h4_candidate/20261106/validation.json",
+          "sha256": "7066d75759c2d598085011c477c1a4ffe2860ff2564e6138d4f95bd61ee2837e"
+        },
+        {
+          "source": "tests/data/validation/n2h4_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "727c97a328fb83d0d8f56fc3f20a81f002a94eeb343e86832fa4b0b79a5589f8"
+        },
+        {
+          "source": "tests/data/validation/n2h4_equilibrium_impact/20261106/ions.npz",
+          "sha256": "b53b21e9963184c11062d6c308369fcb8f2e58c8f6ec085b0fdd440a54e8adc1"
+        },
+        {
+          "source": "tests/data/validation/n2h4_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "fec0b7f6e1034dfd8f838c23b88c0cad89031c37874145d8715b29288f61ddb8"
+        },
+        {
+          "source": "tests/data/validation/n2h4_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "5a17d74459a226b1e08479ea8ee947531bb05de70148fee925f7acb3acc540ee"
+        },
+        {
+          "source": "tests/data/validation/n2h4_equilibrium_impact/20261106/summary.json",
+          "sha256": "b99474b69e863c0c89ae529d45a80a32bd4272ece383836eb2dcd95ab2d1de14"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/H-091.txt",
+          "sha256": "bd40213d2287501198647abecab9912fe9b5f9c44f7905e2a76151b34bd4fed1"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/README.rst",
+          "sha256": "0bda729fc087d2c9aff70b97f09ef0e1b3c028ae863d161630f4ec5b20a5e250"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/comparison.json",
+          "sha256": "393e540629e9ee3776e3baab509110dc866c3f59a8a4bb034588121752bb6cb3"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/inputs.json",
+          "sha256": "4db116faa03784b60a6113b2dcc0e1e30773deb19f5ddb0c88a97e1e6976ba12"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/literature.json",
+          "sha256": "212409f29521441e0e28acfeb519f25cad1fe860973efc3cfc025e899846ac9f"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/nasa_records.json",
+          "sha256": "f2ac7b93fd17fec65e5c92ac2a904e881565358f44e1407ff2b7377dd2a141d4"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "2bfc183264496e793280859802bccc93ea1332702d43a7bfe82a6c6df1cdeec2"
+        },
+        {
+          "source": "tests/data/validation/n2h4_source_review/20261106/sources.json",
+          "sha256": "f2116049c5bc1893d5a64ae72dc74143d9eb37d4e7f5f733862472a98097edf2"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/candidate.json",
+          "sha256": "8a56a1b206dc2fbfa9fb975fa3d0c9072b89b1e73053ef3eff893c51481c12bb"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/N-007.txt",
+          "sha256": "b6ad15bebb6ab62cd7d4677c679696106f4a1c7d45eff6b4fe40a5559497c25b"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/comparison.json",
+          "sha256": "8289b6110663eab1c1ea8a881510e88d0458b44c8d20b8ffb432236a7319e4c9"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/inputs.json",
+          "sha256": "3475eecec10e0798e6cf0d81cacb843f53851044d6b1050353a4dbbf20a0696a"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/nasa_records.json",
+          "sha256": "669e0a5cec765427698d5885b0395e5d481e0e356a919490b790e2060e628ffa"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/origin.json",
+          "sha256": "216e3b6d66d9ec615930df8c879d3e123b51de48f0c2088df86df77f13a30521"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/companions/no2/sources.json",
+          "sha256": "31cd5c2969e60fb5f8db4d22da561370a669c1d4d8222cb5053eacd9dd5e9c9c"
+        },
+        {
+          "source": "tests/data/validation/n2o4_candidate/20261106/validation.json",
+          "sha256": "f531f10d40de46ae0c1b31410b3fbfc7d47b3306b72e31c60a595079941f2ff5"
+        },
+        {
+          "source": "tests/data/validation/n2o4_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "3600d9c7289126edfb85e522dda1cad454b7db586ec78a97266cbb1e973b6209"
+        },
+        {
+          "source": "tests/data/validation/n2o4_equilibrium_impact/20261106/ions.npz",
+          "sha256": "82f40b62dd31ae125ea9cf4d2725e194cf531ef90d2c08b4e74506a001fb2cc8"
+        },
+        {
+          "source": "tests/data/validation/n2o4_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "3b307cb1194164297bdb12a150a1e38aa77e5f236bf40a5cb7f6dbc164d9681f"
+        },
+        {
+          "source": "tests/data/validation/n2o4_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "9dcfcde5ccc2748bb0bee11d67ea27e382f9da019e5771ac1321af8467c36dfd"
+        },
+        {
+          "source": "tests/data/validation/n2o4_equilibrium_impact/20261106/summary.json",
+          "sha256": "ffd644fac9e726e73b32352a1b9c61f79b1a5602186fe845cd3f77f94f0f5886"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/N-032.txt",
+          "sha256": "411f661696b1d53adc10d4ac262b983b31fdf73c9b54920effa6254cfcc8d82f"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/README.rst",
+          "sha256": "3431da286ff7406d8eee7dcba3cdacede97a9734554a5b877466a8fb007d9354"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/comparison.json",
+          "sha256": "f0ad0263004c341541ea22e2c0715ebeee8c861a66089c16c78cadfacf947675"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/inputs.json",
+          "sha256": "c25a833f67d2b1efc7969712610fd898ee0d50aac934ccb52ecf0c0250818541"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/literature.json",
+          "sha256": "dd9f58cda07e9ccb550617c7097b7a0bedcf6e8d23b211f3fa6b577123dcfb10"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/nasa_records.json",
+          "sha256": "a3fa262ed3c6ffa314c653dc21f4abc018ae799250efe8bac32c9f4d2f2bcacc"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "724eb450eccf4500a98bcdb2dd5a2ebd1c327ae2c346962bb9f390a509a0583a"
+        },
+        {
+          "source": "tests/data/validation/n2o4_source_review/20261106/sources.json",
+          "sha256": "ad5e5ea66f2e7408676854a38920a70de4847cdb8cd718912c103f97d00a71ee"
+        },
+        {
+          "source": "tests/data/validation/n2o5_candidate/20261106/candidate.json",
+          "sha256": "11f158fb872480e4fcbbe93b6a2bc0c870807ba2dbf5099a3e40ee1c8833d18a"
+        },
+        {
+          "source": "tests/data/validation/n2o5_candidate/20261106/validation.json",
+          "sha256": "ef98dd9e6ff421e8e7ac166693682e4087031afe20f4e215d94bbfaf2fe8a987"
+        },
+        {
+          "source": "tests/data/validation/n2o5_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "746b255e8f3ae1a40028a691c84aed5d6d3cf617656424ce613c77a3be52bea4"
+        },
+        {
+          "source": "tests/data/validation/n2o5_equilibrium_impact/20261106/ions.npz",
+          "sha256": "1995ff819b82ec89dd6b9763c083da1705688baa9039b32d534c507f2e43788b"
+        },
+        {
+          "source": "tests/data/validation/n2o5_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "3a13a349e59f72872528dd732f1d60b8232ff50e93d8d8694e309499bd6594bb"
+        },
+        {
+          "source": "tests/data/validation/n2o5_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "be4cac9afd083e5a0006492f657f9cce205517688bdd71c38a825da168dd8d94"
+        },
+        {
+          "source": "tests/data/validation/n2o5_equilibrium_impact/20261106/summary.json",
+          "sha256": "3ca5e352710e3d3db0d95f23e6c98ccc67cc66685ca2ecccba0680f00d81d653"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/N-033.txt",
+          "sha256": "a19cb63b1e43b5a65bcd61dcb58a116714afe8a8a85b3fc479e67372cff29424"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/README.rst",
+          "sha256": "0710a1183fd6356afce1886ad44d54d95dd14787aecaad6d7f4e45b28bff25b1"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/comparison.json",
+          "sha256": "d7262fe2c88e4dbf9912aea444a17c0a20dd75279f97e59630dbfe588fa5449e"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/inputs.json",
+          "sha256": "346004d21e9606a6f7d38a44d51b2711ff6799c80daf4fb62e6546f8ea2f8803"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/literature.json",
+          "sha256": "b8f5af24517fc8cfb8d96511bf39027fbcc0749a52472c4e38c7659ccbdbfca3"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/nasa_records.json",
+          "sha256": "fded907dca402b1ce99016e69a48a09cc730ff5be5dfc5e645e93736a0fc974a"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "a76abe22667cf424577d1c9ff348aa3d5244787f3eb04bcdd82b7bc87b6619a9"
+        },
+        {
+          "source": "tests/data/validation/n2o5_source_review/20261106/sources.json",
+          "sha256": "73235dfb44cdac7babcb07df37480930481aea6cd1ea2b92f1008a5ff7e0a8e9"
+        },
+        {
+          "source": "tests/data/validation/n2o_candidate/20261106/candidate.json",
+          "sha256": "b3653aa73b92de3baced51e65337fe9ddba1b11352c060ef2a1b238839293d21"
+        },
+        {
+          "source": "tests/data/validation/n2o_candidate/20261106/validation.json",
+          "sha256": "3d2a146e00d29f37ff887af76714362a2a0e76a39c7f2b2afce0876893e85092"
+        },
+        {
+          "source": "tests/data/validation/n2o_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "156925b3ea65c2cca2e8190e43f35cec17cdbd83e7e860c84fa2075f284464bf"
+        },
+        {
+          "source": "tests/data/validation/n2o_equilibrium_impact/20261106/ions.npz",
+          "sha256": "1e1f603d95fa30efcfba5e12acc862218a996c40cd65ffd2312d8f69f76976fc"
+        },
+        {
+          "source": "tests/data/validation/n2o_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "2a3e86455133c9866d4ad9ffa76d42fb11eeb7a83bd01c3ca180ae5692fc60c1"
+        },
+        {
+          "source": "tests/data/validation/n2o_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "93f85c3d049094681b555a3db977baf331e75cf84fb2b59b2e3326ba8db9a82f"
+        },
+        {
+          "source": "tests/data/validation/n2o_equilibrium_impact/20261106/summary.json",
+          "sha256": "b3e870e82b361f294e51b210323f936f17e29a6ab667a843fca18a884fe810bd"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/N-026.txt",
+          "sha256": "5a88a66197b73b73baf8f364f3f6b0bd2693c4f1c4fb40c2f4d43e4aa978a2d5"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/README.rst",
+          "sha256": "3ef9e5613703b8c1e3eb4afa7bfd7e4cb1ad60c7d161f10444258b32b1ec15c7"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/comparison.json",
+          "sha256": "138fd86a2452325c0047dd7a0ef569441b5982a2199206b0d1b5108f8037eb68"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/inputs.json",
+          "sha256": "8a699ef895ddcf29ea3aa61d0a22a519a53fc1050782feac9557f950636eae29"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/literature.json",
+          "sha256": "248e2ad4e5605bed9f61dd1fc0b0540634bc458fa0bc138eaaebf791d9e7cfcc"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/nasa_records.json",
+          "sha256": "b646d622f27e1ac52d34c8e98cfeee34e47d3772d59e22cb4e780c97c6e4ed64"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "289010cda5bc10c43e7254de82959615da585f422d0d911e138daab8cb97159f"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/sources.json",
+          "sha256": "4c268d32e062146307cb9273f1e1b44034ea1beba35880ab7ea8590417fac882"
+        },
+        {
+          "source": "tests/data/validation/n2o_source_review/20261106/tips2025_nodes.json",
+          "sha256": "65e399537941c777952141f48a8ee8055375e6245f58f78195a667e7ae3c9ca6"
+        },
+        {
+          "source": "tests/data/validation/na2_candidate/20261106/candidate.json",
+          "sha256": "13730be14309fa8a5a29f17e5686a477cb218c0f3706ab57b714b071349d84b1"
+        },
+        {
+          "source": "tests/data/validation/na2_candidate/20261106/review.json",
+          "sha256": "3fc74b57193b3ab2a2099febc1cbfadbb2dfdf601b52c2528c27fc358074ecda"
+        },
+        {
+          "source": "tests/data/validation/na2_candidate/20261106/sources.json",
+          "sha256": "fff58397672bb74715a425050316516dd0503cbd3ab8779d2cb54abe8fb91d45"
+        },
+        {
+          "source": "tests/data/validation/na2_candidate/20261106/validation.json",
+          "sha256": "489611f2856275b0fa0976ae9f71f74365f9fe98631ccdffb3ba12a70a7928ab"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/Na-005.txt",
+          "sha256": "56df39453bc3895f80161d7ca0146b344669da2d1a9918b27139e917d491c255"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/Na-011.txt",
+          "sha256": "fb770370f6503812dd1a82e77785a8bae8e8f06d7e88de295b31bf45dc8fb88b"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/bc-selected-rows.txt",
+          "sha256": "7a8fe64e8af6bab60b6b0fe78d6ceb7da702efac8a4ff449b15dc19af923cc79"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/bc-state-input.txt",
+          "sha256": "2df28db617fec8c7787326b8e00ef3f9fdc0160e780501dc99ffcc9fc97225cd"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/comparison.json",
+          "sha256": "efc1487c881c23b8a8b972d3935a38bef53b8e71ab4163f807f9dce832ff0a93"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/inputs.json",
+          "sha256": "617aaa2cac6d88eed5005f652571b4e68e9d29d1ad5a2018d8b252998802aa13"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/literature.json",
+          "sha256": "16b33df4e86c320b1838ee9c2f46288fb48b6d9e72feecfb7eb2626c59c1554b"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/nasa-selected-records.txt",
+          "sha256": "eabce314d27af48e1635160880036b3c3c2b8d0e7a294c795d76e5cf3252a814"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/receipt.json",
+          "sha256": "019b536933fde364669075bb6dd6b17379cff86da836bc78c6780f9a9da036e5"
+        },
+        {
+          "source": "tests/data/validation/na2_source_review/20261106/sources.json",
+          "sha256": "1090e67a6fa6e60077f95e54b6997a123bc234388b4276edff5834c21b95c6dc"
+        },
+        {
+          "source": "tests/data/validation/nacn_candidate/20261106/candidate.json",
+          "sha256": "3aefe19f9355739bf56c40ebfab726750456a42e0f0578039a217d2b0670cb7e"
+        },
+        {
+          "source": "tests/data/validation/nacn_candidate/20261106/review.json",
+          "sha256": "7f8b2d4782d45595163ce5bb151d4d7cbf4f8ef55d1ae625bf5bbc6815b118cc"
+        },
+        {
+          "source": "tests/data/validation/nacn_candidate/20261106/sources.json",
+          "sha256": "334e5b2bac955b556b89e16e7a255fa658211e5e82be13aefe630a9fd41102ca"
+        },
+        {
+          "source": "tests/data/validation/nacn_candidate/20261106/validation.json",
+          "sha256": "eed162c1686312b1b05ecde75dd900660874b2e92123639034498a0a81d0d255"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/C-086.txt",
+          "sha256": "cf97a936282d4816f579b02ce3348d75001a92acb74d4049a9d64957d91be545"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/Na-005.txt",
+          "sha256": "56df39453bc3895f80161d7ca0146b344669da2d1a9918b27139e917d491c255"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/README.rst",
+          "sha256": "7444c56e27ce51b62564d8730d22b073bd0027711dfb19d486ff43fe2426fe97"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/comparison.json",
+          "sha256": "8cee925c808d4152d5fa2f2a737c38784bf7876e1ddba32a0d7d43193501298b"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/inputs.json",
+          "sha256": "ae22542c8fa9a6399fdbe16b52371f2cf3bccfd9cd1cbfe183f3ce403407efba"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/literature.json",
+          "sha256": "2e2aec39420fd2f63f1d269802eb8c379b7eaba8582d0384f19eb9a46cdde32a"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/nasa-selected-records.txt",
+          "sha256": "3a870d9055a1418c83d44f5bf739cc86a7a45ba8882b3a6093ca08cb0c2fefe3"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/receipt.json",
+          "sha256": "e430106d3626dddae2bc51babd953dc43f75909d330e485aaf04ceae60a7b66f"
+        },
+        {
+          "source": "tests/data/validation/nacn_source_review/20261106/sources.json",
+          "sha256": "e65fd937477535a69063ba7349b126c9e1831354ec5fb43e1ba3f49d24863180"
+        },
+        {
+          "source": "tests/data/validation/ncn_candidate/20261106/candidate.json",
+          "sha256": "880edeade830b910fb84ce60253bc89f80235f436c7a6b7e5467dd2caa4aa77b"
+        },
+        {
+          "source": "tests/data/validation/ncn_candidate/20261106/validation.json",
+          "sha256": "fafc335433d2d56859dd623ce021de623ccfde29ccb296e28124289c45326fca"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/C-089.txt",
+          "sha256": "6cff81aca13ec7a1e712f3fb41ea5878f7eed423f46da3853d4d86de9fc771c0"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/atct-selected.tsv",
+          "sha256": "ca4fb5266022ffc5d5231dd8244c354d31089b177445faa762ad59d6b32f4e94"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/comparison.json",
+          "sha256": "ad2fe4e8f6ff8fbe316a1f213892cb6b1693d8f700fd07339b5526acacf13ac0"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/identity_evidence.json",
+          "sha256": "f2f86b784c44adf39572228cf127b694389b8f54b7d31084a30f97aab7c08726"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/importance_inventory.json",
+          "sha256": "67a2a9cd4841ebfdfc5ddb41526d9e5f6c50d64b60a3393c75f400eb3e571dad"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/inputs.json",
+          "sha256": "5264a4fa928e3d488c3326f4847c2c2da56edcf3d32d27e174ac40526684b5bb"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/nasa-selected.txt",
+          "sha256": "68f140585bdba8c62ef233dbdbaf9a8f066db33758a1a0cfc68653c13f36315d"
+        },
+        {
+          "source": "tests/data/validation/ncn_source_review/20261106/sources.json",
+          "sha256": "74cd2d5dde441eb680b08f2e6f88516da0b9e57af0b924bd97a42dfbf76b58b7"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/candidate.json",
+          "sha256": "823c82db7752e17b06a2026c74931f77fbbd5bc83389ccdd0fc8311bf66f791f"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/C-053.txt",
+          "sha256": "6607b4c9a1adf36bef0f44bd361af679c14dab5b98afab121d55fe94ecf0f3ad"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/identity.json",
+          "sha256": "9a30d135bfcbc3adb71ae5e43b6fa586751596874e4a0dc26bf12bc6df296923"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/inputs.json",
+          "sha256": "03ae753ab3e029c4ea5efbd0c134fe0dcc88b6aeecca48256cfbb7be33b4fd95"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/literature.json",
+          "sha256": "51a25e2beefe760a84e6cda20fb223eafef9b8abcb797c3504c1f9f6ac62877e"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/nasa_records.json",
+          "sha256": "2e8703e4e42d21165f023262a8ea625a311f442f3a5e7afdbba4500945700317"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/nasa_selected_records.txt",
+          "sha256": "df5c7533acd57d0554326dba693fb2f7d8378f5c480a5360de620628f1f19b74"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/source/hnco_source_review/sources.json",
+          "sha256": "eaa39a3076927dd5b720705e17b9c778f41029d94e8a63d2cbc2c159e23dcdff"
+        },
+        {
+          "source": "tests/data/validation/nco_candidate/20261106/validation.json",
+          "sha256": "e2ce08cd1a40585c981e6308df5402665c02de1524ff2966f13110c6c67726d6"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/C-087.txt",
+          "sha256": "286f26a5026d9aba57a26533184d7ab8a47cf24dc5dae25613d356d740a69a09"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/README.rst",
+          "sha256": "22e6d1715db042da19e47f16b6b4477ead570ce9d9c9604da6ca0ca62f024418"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/comparison.json",
+          "sha256": "d286c6b4c7cb0bdc5f9005804f3d093f31bf2865239e062e450422408b76ad0c"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/identity.json",
+          "sha256": "7f6379d58bd6cb45db7ad426fd5490f75605e21f0dff57d7cb379479530b2df8"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/inputs.json",
+          "sha256": "1d9edd4509f15c1fc504fd0f5e16fb6a7e9e08ad9ab30ed070e75a056976dc1d"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/literature.json",
+          "sha256": "800d606a0b6e402991cccceee1f55f8bd4ece347f84768d2094f80998fe149fc"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/nasa_records.json",
+          "sha256": "0d40a938ba20d424cbb7c9fe1e9c9f2c6eb0f8e0b08ea199e77f6912b8e98e57"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "6d4fd7d2ee5a168b0af3dad3ed11dfd2223696d57eb5351fdb3c44c08816f4af"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/receipt.json",
+          "sha256": "d9dfb7299a7766f47cf39157eb0e4d7e610432120a38280fbedabf8b5de0a2cd"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/sources.json",
+          "sha256": "1df8fe5109de4ac2e65ef67ba88eef370eb3f118872190d8384a534c2b9169e9"
+        },
+        {
+          "source": "tests/data/validation/nh2_candidate/20261106/candidate.json",
+          "sha256": "3d486440d9f75f5e3c6f7493f3d7db84032d2cb7f4463721a8dabd27aab5aa02"
+        },
+        {
+          "source": "tests/data/validation/nh2_candidate/20261106/validation.json",
+          "sha256": "fa6e7b77e949820d59940bec202d01c5ee7e8017ba44f4c39d6d6b402adde13c"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/H-060.txt",
+          "sha256": "ecb2a5ef41810d98cd2da7d70d2dc6e55b0c0b8296a3abcc9e06f30edac783fd"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/README.rst",
+          "sha256": "187f5eb10f71135161ecaeb2c1ea0ac92368fa6a8dd537fba6fb94b8f88c1cf0"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/comparison.json",
+          "sha256": "eedec00824e40a31ad8dce0229cf06c482ff3b47b78fddce70efc5e9d244682e"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/inputs.json",
+          "sha256": "34006072476e9560d542dbd564ce17a5c4b99343ee53f4af763889b50306dc86"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/literature.json",
+          "sha256": "b6da602825e0cb4caf80d0ab98657ad58f9a7770f43bc08ebca6c89763bd0ab4"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/modern_rrho_inputs.json",
+          "sha256": "6ee2258aae6bc7d7cc241a6857c47bed68eae7e31c848df2e567230f6bcf5d5e"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/nasa_records.json",
+          "sha256": "fa8de23d32e222aaa359c4f4e7cc7d97c7e97674b2c5d55b2e8a1b12fe169a04"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "d743f2fafd5f3fd341bfe4bf66973f3e455a5b304860ed5dfd92b72591c0406f"
+        },
+        {
+          "source": "tests/data/validation/nh2_source_review/20261106/sources.json",
+          "sha256": "0c962fda3beae22ca7c241f3364f581680eb0d9db8cfe73cb534f6f85f3b5025"
+        },
+        {
+          "source": "tests/data/validation/no2_candidate/20261106/candidate.json",
+          "sha256": "91fbc0b465ac2c3dbaf0668e9bfd692aecaeb3107e1df262d07231dbb95f27a1"
+        },
+        {
+          "source": "tests/data/validation/no2_candidate/20261106/validation.json",
+          "sha256": "24c730a77683a79b7c7ce5006440c412b617ca4cc0a73106be099a0255f2206a"
+        },
+        {
+          "source": "tests/data/validation/no2_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "de23958fe0c37f1988ff8404e0de0ce6082cf8e3bf142d2a2436fc05d470f272"
+        },
+        {
+          "source": "tests/data/validation/no2_equilibrium_impact/20261106/ions.npz",
+          "sha256": "d2bed39adfa2820fb086a03b8b380714fda7e094a5dc0aca985e4af999d63097"
+        },
+        {
+          "source": "tests/data/validation/no2_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "554d48b4b3e3671377f4cd9c0ba59c5d21e8bafd540d124471a4f3179c2e13bf"
+        },
+        {
+          "source": "tests/data/validation/no2_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "2d018af315a83105906d6c45b5d891fed71ea6f41afb36fced495af440f4e24f"
+        },
+        {
+          "source": "tests/data/validation/no2_equilibrium_impact/20261106/summary.json",
+          "sha256": "32758355689dbc3ccc1955c6d52a7784653a644bc4712a5051e20d8210b3bd57"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/N-007.txt",
+          "sha256": "b6ad15bebb6ab62cd7d4677c679696106f4a1c7d45eff6b4fe40a5559497c25b"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/README.rst",
+          "sha256": "8036b28b2f8922096bdfa2300d93dbe7d090c2ef8dfa89bc4d09b20c41a10788"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/comparison.json",
+          "sha256": "8289b6110663eab1c1ea8a881510e88d0458b44c8d20b8ffb432236a7319e4c9"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/inputs.json",
+          "sha256": "3475eecec10e0798e6cf0d81cacb843f53851044d6b1050353a4dbbf20a0696a"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/literature.json",
+          "sha256": "5551e7c74c8753a622c2deb32f472473a15d6bd23e3045102889c62124494bc2"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/nasa_records.json",
+          "sha256": "669e0a5cec765427698d5885b0395e5d481e0e356a919490b790e2060e628ffa"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "8e78a9a32e090b0275d330990a1990cde7f6b94287c59fd520d0a0919e4bfe77"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/sources.json",
+          "sha256": "31cd5c2969e60fb5f8db4d22da561370a669c1d4d8222cb5053eacd9dd5e9c9c"
+        },
+        {
+          "source": "tests/data/validation/no2_source_review/20261106/tips2025_nodes.json",
+          "sha256": "138f6fca7c841a81bf6c9532f859dd3f0c1729d87fbf25c1d77de7083c8b1c45"
+        },
+        {
+          "source": "tests/data/validation/no3_candidate/20261106/candidate.json",
+          "sha256": "a80765e4ae719ad46f49db8dd2cbdc84371f815c6b973f842c811c52429e7593"
+        },
+        {
+          "source": "tests/data/validation/no3_candidate/20261106/validation.json",
+          "sha256": "245cccddc5658e9009080abf0cea0ed059d7e032ece38e3367eb5efefb11196d"
+        },
+        {
+          "source": "tests/data/validation/no3_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "b384b838b3b1fb83b94cfd6b80dc88bf284803c6abe64c1e2ed3df06018f8742"
+        },
+        {
+          "source": "tests/data/validation/no3_equilibrium_impact/20261106/ions.npz",
+          "sha256": "e5d0fb28461a206d8c3e516f9ca18d7e715ab390b0f7cdd50ed79c239381b43b"
+        },
+        {
+          "source": "tests/data/validation/no3_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "0d91422f35aa7e072e031ff6d5118dfcb7893f4437b7fd7b5306e786b031b04e"
+        },
+        {
+          "source": "tests/data/validation/no3_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "e8385b06358179e190605b97ddcd70e2742e72b3ebf6e52a088beeed357116c2"
+        },
+        {
+          "source": "tests/data/validation/no3_equilibrium_impact/20261106/summary.json",
+          "sha256": "23d2aef3432e206daa1c2acc12e0991da564f89d971eef1b45298afe12efeb86"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/N-009.txt",
+          "sha256": "1be1d90bc79b31542a3e190e8f072ce65dc71af3342ae66971a45d4620de8860"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/README.rst",
+          "sha256": "c9eaee2caa798327c5c71a69905e269668143575ac9cfc633a2743a506867b6b"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/comparison.json",
+          "sha256": "8a5f4339c27b2242097c2a53781cca6e84cc279bd6e897b3522ccd105608d8e8"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/inputs.json",
+          "sha256": "402a5b4d027549e3f82c63e048887e50a786ea297613b9d8d1b175d049efc4cb"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/literature.json",
+          "sha256": "f558ac3833e8d8fb5a1212cb56df37327beb379d273ca5571c08aa5a438dd7f4"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/nasa_records.json",
+          "sha256": "37f7f7d5f2a6387353f782179129e66144b3e8353a5e452f178baae6ab0bb390"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "08fccb345e6b1124c778f428ecd0396e4f8ee203ca479e6013f91c31fbe9aed8"
+        },
+        {
+          "source": "tests/data/validation/no3_source_review/20261106/sources.json",
+          "sha256": "9f5047232ec2c6dd1c3777ab9f13cd93a981d55c1e37141aa1324d40e09dcf4f"
+        },
+        {
+          "source": "tests/data/validation/no_candidate/20261106/candidate.json",
+          "sha256": "d09ba2bb5dccb863a56ce5559bd32d83f4729d57a8dd6f042cc3f10d7b623081"
+        },
+        {
+          "source": "tests/data/validation/no_candidate/20261106/validation.json",
+          "sha256": "1566a5a9e22be1d855a44fec15d8cd9a2aedbac67d3c23f79a6b94a385b2be61"
+        },
+        {
+          "source": "tests/data/validation/no_equilibrium_impact/20261106/diagnostics.json",
+          "sha256": "9b462a2aed33023d166b461be0cbdc90e3e125d44bf77e1924e7c6c606a5e2d4"
+        },
+        {
+          "source": "tests/data/validation/no_equilibrium_impact/20261106/ions.npz",
+          "sha256": "d78ec91eab9a6abcd2beb3a22417ed1551771d0175c27ed8fabfa5077d2ff742"
+        },
+        {
+          "source": "tests/data/validation/no_equilibrium_impact/20261106/neutral.npz",
+          "sha256": "181c6403430349318357f60cd16b8acc00a433a48237de94fb1c67c8f7275c80"
+        },
+        {
+          "source": "tests/data/validation/no_equilibrium_impact/20261106/selected_diagnostics.json",
+          "sha256": "3762fb7eb1ea227b41d5f168341c5ba884898a2d98aaa4910dc9c6e2443a4f42"
+        },
+        {
+          "source": "tests/data/validation/no_equilibrium_impact/20261106/summary.json",
+          "sha256": "868951d58180a5c796c2fb91866491ba3248551c91f205b1173804f8db42f6cb"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/N-005.txt",
+          "sha256": "f13273f065cfe9ab4b8e150750dcf65abbdb150834e9c763de63aef5b4a50587"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/README.rst",
+          "sha256": "8416fbf337b9ebdb0c7e32b3e5df0e973e2fbdbe0e255f11486f22d8469dd923"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/comparison.json",
+          "sha256": "c07b805ecc3e32df111efcc487cfe68eb1306c366b5bc567d80b29f0a0767fc3"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/inputs.json",
+          "sha256": "95bd682ed66751549a21b0d6a57ddc192ef30f2f5c4a4c73ff8cfa2845db1889"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/literature.json",
+          "sha256": "5b05dcca79c3bf02f4625038a060214986d7f8e881abdd3cc9567bc39c5c314a"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/nasa_records.json",
+          "sha256": "5e4cd27f6500b47ddd0a70ebd371acc97288569e5cf57a46c2e393aff4a11506"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "0bc4c122cd9eb7552a56e1402fdfee805ec8aa103b640d956caec3d7561c4076"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/partition_inputs.json",
+          "sha256": "0fb2455b318425498e73b1a6b1d6823a0db4c6742cd65b87a6de89602e702a50"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/sources.json",
+          "sha256": "b54adb5d696cf51b6c01a757b3894c31f3f44e0f3b291497528daf9043e5f65e"
+        },
+        {
+          "source": "tests/data/validation/no_source_review/20261106/xabc_levels.npz",
+          "sha256": "cfdf40a1fc84f7fa3bef1bb1a701f4ace3633a4cbb718cb2afcc9ae6f41fcf9b"
+        },
+        {
+          "source": "tests/data/validation/o3_candidate/20261106/candidate.json",
+          "sha256": "7c724f0f2a009edf0697fede0e961dc7c5925f607f4e6fbbfc1f4569d209f49e"
+        },
+        {
+          "source": "tests/data/validation/o3_candidate/20261106/validation.json",
+          "sha256": "b35148db0dfca25992701a410888538d37a50af3e8c417d1348b41c5b6f96ba1"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/O-056.txt",
+          "sha256": "bebfe8d1b755cbc6a140d7201cffc784c02210c38c53ca1d49a9166a09252540"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/README.rst",
+          "sha256": "267a3d4db555de17b7c84af343756327341ebaf7402197a56073ccde4a369bb8"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/comparison.json",
+          "sha256": "867b611fdbd4dfaebb1502e30a987746b3bb5fc4c84d868cfb7dbbb013c6b40d"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/inputs.json",
+          "sha256": "9b725a6cd00e53665a598eadbbc9d231b48954bef04296ec0bcd58cd593ef658"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/literature.json",
+          "sha256": "b72b6e6c4ccf94399c0f6b9325475c911cb4e4a6a07b1743df4eb2b868b1010f"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/nasa_records.json",
+          "sha256": "6650a8b4ded3fe5e7f306bd7000533d07a89d4ebd1675f6104d33b8c649ea4e0"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "9b8d54ddf806144f4a412637f8b0f8bcb3f182d35774389cf48985798e1bc3ef"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/sources.json",
+          "sha256": "ab190afa61661f7644ad6949ecb0edab061b1e62628d0d2c38ab70d3a45a64a3"
+        },
+        {
+          "source": "tests/data/validation/o3_source_review/20261106/tips2025_nodes.json",
+          "sha256": "39a0e3b7597f0bf2a66d8420bb414b66de981c1caaa43d0d69bbe7329a2744da"
+        },
+        {
+          "source": "tests/data/validation/p4s3_candidate/20261106/candidate.json",
+          "sha256": "92e74fae09f0edf54d1f1129758fb0427558de5f33d1c17a572a02058505ac7f"
+        },
+        {
+          "source": "tests/data/validation/p4s3_candidate/20261106/validation.json",
+          "sha256": "65e8f4bacf65a6d62dd9a0d6f662c9b40c5172bf4c2e06fd1191546032925167"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/P-008.txt",
+          "sha256": "a71761ba86cfb2b728d22642903bbf44eb7cfcf78fbee07a73930ce652cec879"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/P-017.txt",
+          "sha256": "38f5bc02c00d6b915defe5edb04b00b45aa361817b34c025688813ebe305fde6"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/S-006.txt",
+          "sha256": "a85fdb5db4289f30ef7a39f951c1bc79b79e843c7522d4310ce1a27bcc89ce9a"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/comparison.json",
+          "sha256": "73c40772eaab737d606f8f162de5c59a98c9105f479d696a0c341a45ce4ea411"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/inputs.json",
+          "sha256": "20d6e65d05d5d9c3306b4a6bbf07ec6691e8747f02866ec4b76e0ca0f4ad84df"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/literature.json",
+          "sha256": "bc672678611666038a9d1e8a056711ea8f1d9e408022cdc25ad405e1f1e3e5f9"
+        },
+        {
+          "source": "tests/data/validation/p4s3_source_review/20261106/sources.json",
+          "sha256": "1922d6e744835730e2b58482c39336824df4e82ad5a9a0b44cc352e686f9721c"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/H-028.txt",
+          "sha256": "a65855f568bc26068b087e0fd6a6a23741f5a5b7a74a97cc9d6026446cc5c1a0"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/H-029.txt",
+          "sha256": "a7bd864e1726f8f04154abb0852dbee07fdb4f34eb905c5d3e6f96630305448b"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/README.rst",
+          "sha256": "f12c264ca78970d7725c28e00c7cb4eaf357b6609e96c3c207bde13ea29fbbea"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/comparison.json",
+          "sha256": "14e500060d1a73acfc34277b5b8732a7b075cf312cfc2f5d3f2b49edb272a0c6"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/conformer_gap_inputs.json",
+          "sha256": "efaa1a65c8c800dbb1833228f8050750333ae797a87070e5147288242113d0a0"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/identity.json",
+          "sha256": "dc1766cfde9a1ae30f99475c17cc746e8bb9a4a566c19b9f24ac710cdb2e2ef2"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/inputs.json",
+          "sha256": "29c9e7286ee1a534b1cc60e0c45bac31524d3e47e326cff1306d880d5ef59bf2"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/literature.json",
+          "sha256": "fa1dbbaa88121d3e8f4268cb2522e99f5b5c24951ee414adf0cfeb3c5052674e"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/nasa_records.json",
+          "sha256": "2c778a7673a8c2111186b6a2cfd1dce1c600b956b8b796ba38e23eef32ed8b3f"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "86df0067e12b11bbe67e4e02ebd05c93f65e456f323bc295a4cd5c68e56c793d"
+        },
+        {
+          "source": "tests/data/validation/trans_hno2_source_review/20261106/sources.json",
+          "sha256": "a6fda2fbe1c15e8e07da9d8b28f92b3f650715769301a27da0e531dc621cad6d"
+        },
+        {
+          "source": "tests/data/validation/vn_candidate/20261106/candidate.json",
+          "sha256": "438d114c087cd4ca317ffcbc3161a194a834c1c74913730e1b65daff64bd58ad"
+        },
+        {
+          "source": "tests/data/validation/vn_candidate/20261106/validation.json",
+          "sha256": "23d7c9dba74fb635e4ec4969c3876750aa0ebcda1e3475559c24e7d48da8b766"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/N-018.txt",
+          "sha256": "4bf5eb96ecf144fb23de27f811bc021392661ee0e740ec228222d3c18115e912"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/V-005.txt",
+          "sha256": "4d69eb5d7ccbad1c8c9bc836ae2c9cee09433ade3e659ee18e259bc5a9ac7f02"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/comparison.json",
+          "sha256": "6f06ae421a85d27998925cb2684e1cf626d0f7f753e6143d718e119e2fbb6415"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/inputs.json",
+          "sha256": "04b62e9234a4f18f57ac4437748abfcb217fcdd2eea3d9535676b9cdcb2be67c"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/literature.json",
+          "sha256": "43867fceff7d701cffc2252542fc630b5b2d6ed36beafaadf6d427c15df32dd1"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/nasa-selected-records.txt",
+          "sha256": "1e88ed59ac564065ac41f3999edf5c5228480d83223a678acecdc63a90c380cb"
+        },
+        {
+          "source": "tests/data/validation/vn_source_review/20261106/sources.json",
+          "sha256": "db0a08ee2633e8a9f023e1cccea2ac7ecab68570ebe39b149977cba6ad2b3668"
+        },
+        {
+          "source": "tests/model_evidence/cis_h2n2_source_review_test.py",
+          "sha256": "0e0f2831e77abb1702e7ded0deb868e26d259c207cf14b302a115de00cfb2297"
+        },
+        {
+          "source": "tests/model_evidence/cis_hno2_source_review_test.py",
+          "sha256": "9a2e2f1d5cf03fbc9ae0a0126a5026c6303db234bae01d7cf18ea49af210546e"
+        },
+        {
+          "source": "tests/model_evidence/hnco_source_review_test.py",
+          "sha256": "199ae7c156388699bca3b69dea43ef10dbde149a3c9c0880aaa701a78a28da6f"
+        },
+        {
+          "source": "tests/model_evidence/hnco_source_review_test.py",
+          "sha256": "3ea6ae4c324a8930a993af42e6c4c920cc995452bfe7f05db814ed35598706d9"
+        },
+        {
+          "source": "tests/model_evidence/hno3_source_review_test.py",
+          "sha256": "3b884ad78afb42c72aed212f9e86db2e8d6a3ebb95f4b7f66e924ef77ab1b1ed"
+        },
+        {
+          "source": "tests/model_evidence/n2h4_source_review_test.py",
+          "sha256": "1e9af93cdc992d65791270ce1a0bb4eb0c97bde3af6454420541b146b2ce3af3"
+        },
+        {
+          "source": "tests/model_evidence/n2o4_source_review_test.py",
+          "sha256": "ee4c5c5e5a523a9ec96ef3af261f7cfacfd736cd0026d6d55649fdffa98929ae"
+        },
+        {
+          "source": "tests/model_evidence/n2o5_source_review_test.py",
+          "sha256": "abf99b7226f1f17993bc6cf13b4257adaceff10af343c31cd45990af7409f0c1"
+        },
+        {
+          "source": "tests/model_evidence/n2o_source_review_test.py",
+          "sha256": "1a411fb24c843945652afa4e1e89d495c9cbd08c27e38b759355bb28a77f01bc"
+        },
+        {
+          "source": "tests/model_evidence/nco_source_review_test.py",
+          "sha256": "208bac744979d5e5c764bf855567e65829808231db2ce8e637c665c128ab5ff0"
+        },
+        {
+          "source": "tests/model_evidence/nco_source_review_test.py",
+          "sha256": "bb99cd3d09c5c1e262ba18f646244c8a19f0fe447adc53277785eb69498a7468"
+        },
+        {
+          "source": "tests/model_evidence/nh2_source_review_test.py",
+          "sha256": "77bd6f2701c517640dd260355d6f1d0064880deb46c4410d7ccc151021b89758"
+        },
+        {
+          "source": "tests/model_evidence/no2_source_review_test.py",
+          "sha256": "e4e13e08df82a3caa4d523cf80e005b90c5662c5ce37031ed6d0892619184c86"
+        },
+        {
+          "source": "tests/model_evidence/no3_source_review_test.py",
+          "sha256": "7a714d5aca6d73c1bb1e0bb45e1e573c99ea73ef2e668b414f52d9ae23a3e693"
+        },
+        {
+          "source": "tests/model_evidence/no_source_review_test.py",
+          "sha256": "8e20f1dd551c2561753372e1f38ba7a8f8e9404e61ebd7bc67c89322d78a64c8"
+        },
+        {
+          "source": "tests/model_evidence/o3_source_review_test.py",
+          "sha256": "9aa4fc69c8f3654631465fcedd7d644cdf6f7e32bc1213c7161bbf2a5cdd22a9"
+        },
+        {
+          "source": "tests/model_evidence/trans_hno2_source_review_test.py",
+          "sha256": "d4bcb313be815515a67de28438d6f840b7c7f8b7a24bab23732130d1b7437e91"
+        }
+      ]
+    },
+    {
+      "id": "literature_generator",
+      "kind": "implementation",
+      "summary": "Original literature-review receipt and generator.",
+      "scope": "Original file identity only; current authored replay remains a separate execution.",
+      "sources": [
+        "tests/data/validation/mceg/h2_literature_update.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/mceg/h2_literature_update.json",
+        "inspection": "inspected",
+        "note": "Preserve the original generator hash when the optional review tool delegates known-file checks to MCEG."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/mceg/h2_literature_update.json",
+          "sha256": "91bcf3f61f3cdc65aff5ea43cbeaf33e8db937cd4f4b5493aba3e3c2b85cc727"
+        },
+        {
+          "source": "mceg/reviews/h2_literature_update/update.py",
+          "sha256": "6495ddb5d694ecc38813ab6fdc604eaedff4e9482d4eff88e76428bf08e27661"
+        }
+      ]
+    }
+  ],
+  "limitations": [],
+  "subjects": [
+    {
+      "id": "historical_checkout",
+      "implementation": {
+        "repository": "https://github.com/HajimeKawahara/exogibbs",
+        "revision": "cc6b8e654a0246b1b41e125e60d29e1cae8c74ae",
+        "entry_points": [
+          "mceg/reviews/pending_candidate.py"
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "offline_archive",
+      "scope": "Explicit frozen file identities; no numerical solver is executed."
+    }
+  ],
+  "assessments": []
+}

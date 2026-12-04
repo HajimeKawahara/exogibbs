@@ -36,7 +36,7 @@ for directory in 20261021_volatile_sources new_fastchem_logk_20261024; do
     cp -a "$REPOSITORY/tests/data/validation/$directory/." \
         "$CHECKOUT/tests/data/validation/mceg/$directory/"
 done
-# One migrated selection uses native MCEG against the explicit historical root.
+# Migrated selections use native MCEG against the explicit historical root.
 # The API checks records only; layout is checked separately on the current tree.
 RECORD_ROOT="$REPOSITORY" HISTORY_ROOT="$CHECKOUT" python - <<'PYCODE'
 import os
@@ -44,13 +44,18 @@ from pathlib import Path
 from mceg.check import check_contract
 
 root = Path(os.environ["RECORD_ROOT"])
-report = check_contract(root / "mceg/verification/archived-records.yaml", {},
-                        evidence_id="hno_execution", root=Path(os.environ["HISTORY_ROOT"]),
-                        artifact_locations=root / "mceg/verification/artifact-locations.json")
-assert {c["name"]: c["status"] for c in report["checks"]} == {
-    "structure": "PASS", "source_audit": "PASS", "artifact_hashes": "PASS"}, report
-assert len(report["integrity"]["artifact_hashes"]) == 51
-print("HNO historical record: 51/51 native artifact checks passed.")
+for contract, evidence, locations, count in (
+    ("archived-records.yaml", "hno_execution", "artifact-locations.json", 51),
+    ("historical-records.yaml", "execution_pins", "historical-locations.json", 676),
+    ("historical-records.yaml", "literature_generator", "historical-locations.json", 2),
+):
+    report = check_contract(root / "mceg/verification" / contract, {},
+                            evidence_id=evidence, root=Path(os.environ["HISTORY_ROOT"]),
+                            artifact_locations=root / "mceg/verification" / locations)
+    assert {c["name"]: c["status"] for c in report["checks"]} == {
+        "structure": "PASS", "source_audit": "PASS", "artifact_hashes": "PASS"}, report
+    assert len(report["integrity"]["artifact_hashes"]) == count
+    print(f"{evidence}: {count}/{count} native artifact checks passed.")
 PYCODE
 mapfile -t CHECKS < "$REPOSITORY/tools/mceg/historical_checks.txt"
 cd "$CHECKOUT"
