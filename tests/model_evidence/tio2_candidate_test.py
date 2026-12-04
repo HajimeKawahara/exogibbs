@@ -9,7 +9,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"tools/curation"))
-from gas_source_comparison import verify_data_inputs
 from gas_source_comparison import candidate_data
 import tio2_candidate as candidate
 
@@ -32,9 +31,6 @@ def test_source_zero_and_current_fit_are_retained():
     assert model["mass_u"] == 79.8788
     assert model["frequencies_cm-1"] == [959,322,944]
     assert "ZPE is already included" in model["physical_scope"]
-    receipt = json.loads((candidate.DATA/"receipt.json").read_text())
-    verify_data_inputs(receipt["input_sha256"])
-    assert "src/exogibbs/presets/curated_cos.py" in receipt["input_sha256"]
 
 
 def test_independent_calorics_and_h298_control():

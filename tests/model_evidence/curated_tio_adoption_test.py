@@ -15,8 +15,6 @@ sys.path.insert(0, str(ROOT / "tools/curation"))
 
 
 def test_tio_receipt_pins_original_sources_and_completed_outputs():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed"
     summary = json.loads((DATA / "summary.json").read_text())
     assert summary["dataset"] == "curated-tio-v1"
     assert summary["legacy_dataset"] == "curated-c2h-v1"

@@ -1,7 +1,6 @@
 """Guard the neutral HNCO identity, source gauges and fixed current inventory."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -120,11 +119,6 @@ def test_native_energy_and_fitting_residual_are_separate(report):
     else:
         assert report["energy_alignment_reference_K"] == 298.15
         assert all(row["ATcT_energy_only_over_current"] is None for row in report["source_samples"])
-
-
-def test_pinned_inputs_resolve_history_and_outputs_are_direct():
-    revalidation = json.loads((study.DATA.parent/"ci-revalidation-20261106/revalidation.json").read_text())
-    assert sha256((study.DATA/"receipt.json").read_bytes()).hexdigest() == revalidation["original_receipt_sha256"]
 
 
 def test_exact_molecular_identity_precedes_numerical_comparison():

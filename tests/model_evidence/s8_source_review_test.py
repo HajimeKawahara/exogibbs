@@ -10,7 +10,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/curation"))
-from gas_source_comparison import verify_data_inputs
 import s8_source_review as study
 from gas_source_comparison import check_equal
 
@@ -22,8 +21,6 @@ def report():
 
 def test_official_records_and_pinned_replay(report):
     check_equal(report, json.loads((study.DATA / "comparison.json").read_text()))
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    verify_data_inputs(receipt["input_and_artifact_sha256"])
     assert report["official_nasa_matching_coefficients"] == 18
     assert report["official_janaf_frozen_matching_nodes"] == 4
     header = report["nasa_header_check"]

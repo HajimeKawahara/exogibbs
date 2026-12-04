@@ -1,6 +1,5 @@
 """Check N3 atom balancing, source identity and archived nitrogen accounting."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -98,10 +97,3 @@ def test_existing_grid_conserves_nitrogen_and_matches_current_fit(report):
             assert -h == pytest.approx(study.curated_ln_k(t), abs=3e-12)
     assert report["equilibrium_substitution"] == "not_run"
     assert report["production_change"] == "none"
-
-
-def test_selected_inputs_and_outputs_are_pinned():
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA/source["file"]).read_bytes()).hexdigest() == source["sha256"]

@@ -151,6 +151,3 @@ def test_execution_counts_convergence_independent_solver_and_hashes():
             assert row["element_relative_residual"] < 1e-8
             assert row["charge_relative_residual"] < 1e-8
             assert row["mass_action_max_abs_ln"] < 1e-8
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
-    assert receipt["fastchem_binary_sha256"] == "64cb8d525346cb3b68116d53de08f74855744db01b161b27fa753973f95680a2"

@@ -136,7 +136,3 @@ def test_tighter_controls_and_independent_solver_are_bounded():
     for case in summary["independent_solver"]:
         assert len(case["comparisons"])==1+len(candidate.VARIANTS)
         for row in case["comparisons"]:assert row["max_abs_delta_log10_x"]<1e-4
-
-
-def test_candidate_and_impact_execution_receipts():
-    assert len(json.loads((DATA/"receipt.json").read_text())["fastchem_binary_sha256"])==64

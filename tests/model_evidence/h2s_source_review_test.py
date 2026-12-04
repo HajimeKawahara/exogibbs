@@ -1,7 +1,6 @@
 """Check H2S energy, spin normalization, source limits and archived sulfur scope."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -161,10 +160,3 @@ def test_replay_rejects_energy_spin_and_thermal_perturbations(report):
     assert wrong["S_J_mol_K"]-normal["S_J_mol_K"] == pytest.approx(study.major.R*math.log(4))
     with pytest.raises(ValueError, match="Q_spin_free"):
         check_equal(wrong, normal)
-
-
-def test_receipt_pins_every_selected_input_and_output():
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for item in sources["downloads"]:
-        if item["archived"]:
-            assert sha256((study.DATA/item["file"]).read_bytes()).hexdigest() == item["sha256"]

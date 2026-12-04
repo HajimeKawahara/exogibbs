@@ -1,6 +1,5 @@
 """Verify independent HCP energy anchors, unchanged thermals and bounded replay."""
 
-import json
 from pathlib import Path
 import sys
 
@@ -100,9 +99,3 @@ def test_jax_scalar_array_jit_vmap_and_domain():
                 candidate.energy_shift(anchor, offset)
     finally:
         jax.config.update("jax_enable_x64", previous)
-
-
-def test_execution_pins_are_separate_from_later_test_verification():
-    receipt = json.loads((candidate.DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
-    assert receipt["command"][-2:] == ["mceg/reviews/hcp_candidate.py", "--build"]

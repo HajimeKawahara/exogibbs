@@ -1,7 +1,6 @@
 """Check OH source identity, balanced anchors, spin conventions and calorics."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -130,10 +129,3 @@ def test_current_footprint_closes_oxygen_and_is_not_a_substitution(report):
     assert f["maximum_oxygen_fraction"] == pytest.approx(.11239064812028421)
     assert report["production_change"] == "none"
     assert report["equilibrium_substitution"] == "not_run"
-
-
-def test_offline_evidence_inputs_are_pinned():
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA / source["file"]).read_bytes()).hexdigest() == source["archive_sha256"]

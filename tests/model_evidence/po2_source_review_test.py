@@ -1,6 +1,5 @@
 """Guard PO2 reference balancing, source transcriptions and saved P accounting."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -104,10 +103,3 @@ def test_archived_footprint_conserves_phosphorus_and_uses_this_fit(report):
             assert -h == pytest.approx(study.curated_ln_k(t), abs=3e-12)
     assert report["equilibrium_substitution"] == "not_run"
     assert report["production_change"] == "none"
-
-
-def test_selected_inputs_and_outputs_are_pinned():
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA/source["file"]).read_bytes()).hexdigest() == source["sha256"]

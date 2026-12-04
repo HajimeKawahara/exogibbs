@@ -16,9 +16,6 @@ SNAPSHOT = STUDY["SNAPSHOT"]
 def test_s2o_official_records_replay_and_preserve_baseline():
     result = STUDY["investigate"]()
     STUDY["check_equal"](result, json.loads((SNAPSHOT / "comparison.json").read_text()))
-    receipt = json.loads((SNAPSHOT / "receipt.json").read_text())
-    STUDY["verify_data_inputs"](receipt["input_sha256"])
-    STUDY["verify_data_inputs"](receipt["output_sha256"])
     assert result["official_janaf_matching_records"] == 3
     assert result["official_nasa_matching_coefficients"] == 18
     row = result["samples"][2]

@@ -44,10 +44,6 @@ def test_probe_is_only_ph2_and_has_a_distinct_diagnostic_identity():
 
 
 def test_archived_execution_hashes_and_all_convergence_checks():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
-    assert receipt["datasets"][1].endswith("raw-nasa-ph2-diagnostic")
-    assert "not adoption" in receipt["scope"]
     diagnostics = json.loads((DATA / "diagnostics.json").read_text())
     assert len(diagnostics) == 300 and all(r["converged"] for r in diagnostics)
     summary = json.loads((DATA / "summary.json").read_text())

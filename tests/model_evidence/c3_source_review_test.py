@@ -194,9 +194,3 @@ def test_archived_state_moments_preserve_published_partition_mismatch(study, rep
         assert row["mean_squared_E_over_kT"] >= row["mean_E_over_kT"]**2
         for key in ("fraction_E_above_15000_cm-1", "fraction_J_above_130", "fraction_l2_above_10"):
             assert 0 <= row[key] <= 1
-
-
-def test_source_manifest_and_fresh_receipt_hashes(study):
-    receipt = json.loads((study["DATA"] / "receipt.json").read_text())
-    assert receipt["execution_kind"] == "fresh_offline_execution"
-    assert receipt["result"] == "passed"

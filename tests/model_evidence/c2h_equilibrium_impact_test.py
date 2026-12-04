@@ -37,8 +37,6 @@ def test_correction_rebuild_and_archived_execution_hashes(monkeypatch, summation
         np.testing.assert_allclose(rebuilt.pop(key), expected.pop(key),
                                    rtol=4*np.finfo(float).eps, atol=0)
     assert rebuilt == expected
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed"
 
 
 def test_full_archive_retains_fixed_network_budgets_and_all_amounts():

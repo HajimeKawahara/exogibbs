@@ -296,7 +296,7 @@ jobs:
           python - <<'PYCODE'
           from xml.etree import ElementTree
           report = ElementTree.parse("results/model-records.xml")
-          assert len(report.findall(".//testcase")) == 27
+          assert len(report.findall(".//testcase")) == 141
           assert not report.findall(".//skipped")
           PYCODE
           bash tools/mceg/check_historical_records.sh

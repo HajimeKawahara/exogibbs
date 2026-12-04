@@ -88,8 +88,3 @@ def test_nasa_control_uses_the_same_D0_and_native_reference_constant():
     assert delta[7]==pytest.approx(-(model['D0_J_mol']/candidate.R-model['nasa_D0_J_mol']/source.NASA_R),abs=1e-10,rel=0)
     wrong=(model['D0_J_mol']-model['nasa_D0_J_mol'])/candidate.R
     assert abs(-delta[7]-wrong)>.1
-
-
-def test_candidate_sources_and_real_receipt_are_pinned():
-    receipt=json.loads((candidate.DATA/'receipt.json').read_text())
-    assert receipt['result']=='passed'

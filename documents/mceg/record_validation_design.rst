@@ -1,6 +1,37 @@
 Scientific tooling and record verification
 ==========================================
 
+Current record-check migration
+------------------------------
+
+The follow-up to PR #432 separates saved-record checks from 83 functions in
+80 scientific test files. The 29 record-only functions are removed from the
+scientific suite; the other 54 retain their numerical comparisons, convergence
+criteria, tolerances, and input-tampering checks.
+
+``mceg/verification/current-records.yaml`` declares 200 native file checks:
+31 archived downloads, three original-receipt links, 87 source/receipt ledgers,
+and 79 saved numerical artifacts. Artifact digests are copied from the original
+ledgers. Newly pinned ledger bytes identify the immutable ExoGibbs revision
+``6f3c2b2475c2d977fca062ecee6c49d93618905b``. The source ledgers explicitly
+exclude 54 unarchived or unnamed entries; those entries are not reported as
+verified. Historical Python pins remain with the historical-record job.
+
+``tests/model_contracts/current_records_test.py`` selects these Evidence
+records and requires every requested native integrity check to pass. The
+checks need neither a numerical provider import nor a new MCEG receipt format.
+``tests/model_records/receipts_test.py`` separately parameterizes the original
+ExoGibbs expectations for result, command, backend, dtype, diagnostic scope,
+binary-digest presence, and selected-input membership. A saved successful result
+or a recorded binary digest does not imply fresh numerical verification.
+
+Mandatory producer input guards and execution-receipt generation remain
+available without MCEG. In particular, the SO2 extractor-tampering tests, S2O
+input-drift test, and OHNO relative-input CLI test retain their original checks.
+
+Earlier design and implementation
+---------------------------------
+
 This records the audit following ExoGibbs PR #431 and the resulting
 implementation. Inventory numbers and limitations in the audit sections refer
 to the revisions below; the implemented scope is listed at the end.

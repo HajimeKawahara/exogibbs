@@ -42,9 +42,3 @@ def test_packaging_preserves_the_reviewed_energy_cutoff_and_sources():
     assert model["nuclear_spin_divisor"]==2
     assert model["molecular_mass_u"]==63.038761
     assert model["NASA_native_R_J_mol_K"]==8.314510
-
-
-def test_fit_receipt_pins_execution_inputs_and_output():
-    receipt=json.loads((build.DATA/"fit_receipt.json").read_text())
-    assert receipt["result"]=="passed" and receipt["dtype"]=="float64"
-    assert receipt["command"][-2:]==["mceg/reviews/build_ps_adoption.py","--validate"]
