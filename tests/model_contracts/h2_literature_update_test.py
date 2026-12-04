@@ -11,6 +11,7 @@ pytest.importorskip("mceg")
 from mceg import assess_conditions, load_contract, restore_v01, trace_provenance
 from mceg.__main__ import main
 from mceg.assessment import compare_condition
+from mceg.integrity import check_file
 from mceg.schema_v02 import Context
 
 
@@ -24,7 +25,17 @@ def test_review_preserves_history_and_replays_without_private_material():
     before = load_contract(TRIAL["BASELINE"])
     after = TRIAL["build"]()
     report = TRIAL["summarize"](after)
-    assert report == json.loads(RESULT.read_text())
+    expected = json.loads(RESULT.read_text())
+    original_generator = expected.pop("generator_sha256")
+    current_generator = report.pop("generator_sha256")
+    assert check_file(ROOT, (HERE / "update.py").relative_to(ROOT).as_posix(),
+                      current_generator)["status"] == "PASS"
+    assert report == expected
+    # The original generator remains checked in the explicit historical root;
+    # this replay records the current generator without rewriting that receipt.
+    archive = load_contract(ROOT / "mceg/verification/historical-records.yaml")
+    evidence = next(e for e in archive.evidence if e.id == "literature_generator")
+    assert next(a.sha256 for a in evidence.artifacts if a.source.endswith("update.py")) == original_generator
     assert all(report["historical_records_preserved"].values())
     assert restore_v01(after) == restore_v01(before)
     assert after.subjects == before.subjects and after.claims == before.claims

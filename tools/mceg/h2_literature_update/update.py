@@ -9,6 +9,7 @@ from pathlib import Path
 
 from mceg import assess_conditions, load_contract, restore_v01, trace_provenance
 from mceg.check import source_audit
+from mceg.integrity import check_file
 from mceg.migration import write_document
 from mceg.schema_v02 import ContractV02
 from mceg.validator import read_document
@@ -25,10 +26,13 @@ def sha256(path: Path) -> str:
 
 def build(baseline: Path = BASELINE, pdf: Path | None = None) -> ContractV02:
     review = read_document(REVIEW)
-    if sha256(baseline) != review["baseline_sha256"]:
+    baseline = baseline.resolve()
+    if check_file(baseline.parent, baseline.name, review["baseline_sha256"])["status"] != "PASS":
         raise ValueError("Baseline changed; review it before replaying this literature update")
-    if pdf is not None and sha256(pdf) != review["private_source"]["sha256"]:
-        raise ValueError("Private PDF bytes differ from the inspected copy; a new source review is required")
+    if pdf is not None:
+        pdf = pdf.resolve()
+        if check_file(pdf.parent, pdf.name, review["private_source"]["sha256"])["status"] != "PASS":
+            raise ValueError("Private PDF bytes differ from the inspected copy; a new source review is required")
     before = load_contract(baseline)
     data = before.model_dump()
     revision = "sha256:" + sha256(REVIEW)

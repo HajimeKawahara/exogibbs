@@ -10,7 +10,7 @@ an assessment of every subsequent ExoGibbs revision. The
 [MCEG's earlier consumer snapshot](https://github.com/HajimeKawahara/mceg/blob/fc3be98af63ccaf9081843fcfdc7f6d77de27475/examples/v02/h2_solubility.yaml).
 Its SHA-256 is recorded in `review.json`. Keeping it here makes replay independent
 of MCEG's examples and any separate provider checkout. The current
-[provider contract](../../contracts/h2_solubility.yaml) and numerical receipts
+[provider contract](../../../mceg/contracts/h2_solubility.yaml) and numerical receipts
 retain their recorded revisions; this review does not rebind them to current code.
 
 The user supplied an authorized institutional copy of Hirschmann et al. (2012).
@@ -58,7 +58,7 @@ completed source trace.
 From the repository root, using the MCEG environment:
 
 ```bash
-python mceg/reviews/h2_literature_update/update.py \
+python tools/mceg/h2_literature_update/update.py \
   --output /tmp/h2-full-text.yaml > /tmp/h2-full-text-report.json
 python -m mceg /tmp/h2-full-text.yaml
 python -m mceg check /tmp/h2-full-text.yaml
@@ -68,8 +68,8 @@ python -m mceg explain /tmp/h2-full-text.yaml --evidence calibration_adoption_fu
 python -m mceg explain /tmp/h2-full-text.yaml --assessment physical_accuracy:full_text:2026-10-19
 ```
 
-Use package `0.2.0rc2` or later, including the generic completion records in
-[MCEG PR #9](https://github.com/HajimeKawahara/mceg/pull/9).
+Use the MCEG revision pinned in the [CI workflow](../../../.github/workflows/main.yml),
+which supplies `mceg.integrity.check_file` and the generic completion records.
 The output must be a new file. Replay requires
 no private paper, network or provider installation; it reuses the authored
 inspection. Optionally add
@@ -78,6 +78,11 @@ identity. A matching hash does not repeat inspection. The artifact locator is
 a content-addressed `urn:sha256:...`; the DOI locates the publication, not a
 publicly hosted copy of those PDF bytes. A different legitimate PDF copy may
 have a different hash and needs its own source record.
+
+MCEG checks the baseline and optional PDF against their recorded digests.
+A fresh replay reports its current generator hash; the tests compare all other
+report fields with the saved result. The optional historical job separately
+checks the original result and generator against their immutable file pins.
 
 The procedure pins the baseline contract hash, adds six Evidence records and
 four material-specific marginal Conditions, then adds a reviewed support

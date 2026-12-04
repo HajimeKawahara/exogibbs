@@ -29,6 +29,39 @@ Mandatory producer input guards and execution-receipt generation remain
 available without MCEG. In particular, the SO2 extractor-tampering tests, S2O
 input-drift test, and OHNO relative-input CLI test retain their original checks.
 
+Historical record-check migration
+---------------------------------
+
+``mceg/verification/historical-records.yaml`` replaces 44 legacy selectors:
+13 frozen candidate receipts, four continuous candidate receipts, 15 source
+reviews, three construction receipts, and nine paired candidate/impact receipt
+tests. The native Evidence closure checks 621 distinct original file pins and
+55 immutable receipt/revalidation ledgers. Three explicit source-plus-digest
+locations cover the earlier history-resolver snapshot and the original HNCO/NCO
+test snapshots. No source search occurs during native verification.
+
+``tests/model_contracts/historical_records_test.py`` reconstructs the exact
+pin set from the original receipts, preserving repository-relative versus
+receipt-relative output paths and both HNCO/NCO test revisions. It also checks
+that all 44 covered selectors have been retired. The three construction
+result/backend expectations remain in the parameterized receipt suite; the
+nine paired-receipt expectations retain both result/dtype and exclusion of the
+later test source in ``tests/model_records/historical_receipts_test.py``.
+
+The optional H2 literature tool now delegates its known baseline/PDF digest
+checks to ``mceg.integrity.check_file``. Its fresh report identifies its current
+generator. Two separate native historical pins retain the original report and
+generator, while the replay still compares every other report field and
+preserves the original scientific judgments and history.
+
+The historical job explicitly reconstructs Git revision ``cc6b8e65``, overlays
+the retained data, and runs 51 existing HNO checks, 676 migrated execution
+checks, and two literature-generator checks. The remaining 204 legacy selectors
+(217 parametrized cases) continue to run their original assertions. Full
+retirement of that job requires a separate review of their mixed scientific
+and record checks. All verification is offline; original records and archived
+source snapshots are unchanged.
+
 Earlier design and implementation
 ---------------------------------
 
