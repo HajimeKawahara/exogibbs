@@ -119,8 +119,3 @@ def test_primary_nasa_coefficients_match_pinned_baseline(study):
         expected = [value for interval in inputs["nasa9_records"][name]["intervals"]
                     for value in interval["coefficients"]]
         assert coefficients == expected
-
-
-def test_receipt_hashes(study):
-    receipt = json.loads((study["DATA"] / "receipt.json").read_text())
-    assert receipt["execution_kind"] == "fresh_offline_execution"

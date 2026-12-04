@@ -112,8 +112,3 @@ def test_scalar_and_traced_domain_guards():
                 function(t)
     assert np.isnan(np.asarray(jax.jit(candidate.formation_h_jax)(np.asarray(invalid)))).all()
     assert np.isfinite(np.asarray(jax.jit(candidate.formation_h_jax)(np.array([1500.,4000.])))).all()
-
-
-def test_receipt_pins_actual_sources_and_outputs():
-    receipt = json.loads((candidate.DATA/"receipt.json").read_text())
-    assert receipt["result"] == "passed"

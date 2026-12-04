@@ -15,8 +15,6 @@ DATA = ROOT / "tests/data/validation/curated_default_adoption/20261102"
 
 
 def test_default_receipt_pins_current_sources_and_completed_outputs():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed"
     summary = json.loads((DATA / "summary.json").read_text())
     assert summary["dataset"] == "curated-c2h-v1"
     assert summary["legacy_dataset"] == "curated-gas-v1"

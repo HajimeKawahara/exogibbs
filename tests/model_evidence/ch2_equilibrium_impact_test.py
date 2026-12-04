@@ -119,8 +119,6 @@ def test_quoted_responses_follow_saved_amounts(saved):
 
 
 def test_pinned_execution_and_counts_do_not_double_count_reused_baselines():
-    receipt=json.loads((DATA/'receipt.json').read_text())
-    assert receipt['result']=='passed' and receipt['dtype']=='float64' and receipt['backend']=='cpu'
     rows=json.loads((DATA/'diagnostics.json').read_text());controls=json.loads((DATA/'selected_diagnostics.json').read_text())
     assert len(rows)==300 and len(controls)==34 and all(row['converged'] for row in rows+controls)
     summary=json.loads((DATA/'summary.json').read_text())

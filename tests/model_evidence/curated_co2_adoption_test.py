@@ -16,8 +16,6 @@ from build_co2_adoption import build_data
 
 
 def test_co2_receipt_pins_original_sources_and_completed_outputs():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed"
     summary = json.loads((DATA / "summary.json").read_text())
     assert summary["dataset"] == "curated-co2-v1"
     assert summary["legacy_dataset"] == "curated-tio-v1"

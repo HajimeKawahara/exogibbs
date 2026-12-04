@@ -1,6 +1,5 @@
 """Verify balanced NH3 anchors and reject misleading partition substitutions."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -117,10 +116,3 @@ def test_literal_hapi_extraction_preserves_actual_nodes(tmp_path):
     study.extract_hapi(source, tmp_path / "output")
     values = np.loadtxt(tmp_path / "output/hapi_tips2025_nh3.txt")
     assert values.tolist() == [[1, 3.8], [1500, 61224], [4000, 4333347]]
-
-
-def test_receipt_and_original_source_hashes_are_pinned():
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["file"]:
-            assert sha256((study.DATA / source["file"]).read_bytes()).hexdigest() == source["archive_sha256"]

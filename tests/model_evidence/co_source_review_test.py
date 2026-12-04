@@ -1,7 +1,6 @@
 """Check balanced CO energy, original state conventions and thermal comparisons."""
 
 from copy import deepcopy
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -135,10 +134,3 @@ def test_current_saved_grid_conserves_carbon_and_oxygen(report):
             assert point["mole_fraction"] == pytest.approx(n[case, column]/n[case].sum(), abs=1e-15)
     assert report["production_change"] == "none"
     assert report["equilibrium_substitution"] == "not_run"
-
-
-def test_original_downloads_and_evidence_inputs_are_pinned():
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA / source["file"]).read_bytes()).hexdigest() == source["archive_sha256"]

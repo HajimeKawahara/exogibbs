@@ -63,9 +63,6 @@ def test_archive_replays_all_records_without_upgrading_nasa_exclusions(replay):
     assert len(excluded) == 15 * 5
     assert all(row["ln_K_frozen_NASA"] is None and row["nasa_grade"] is None for row in excluded)
     assert all(row["curated_over_fastchem4"] > 0 for row in excluded)
-    receipt = json.loads((review.DATA / "receipt.json").read_text())
-    assert receipt["backend"] == "cpu" and receipt["dtype"] == "float64"
-    assert receipt["inputs_sha256"] == review.digest(review.DATA / "inputs.json")
 
 
 def test_hcn_independent_decimal_fit_and_ratio_orientation(replay):

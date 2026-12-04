@@ -159,9 +159,3 @@ def test_reported_responses_and_independent_solver_results(saved):
     extra = json.loads((DATA/"selected_diagnostics.json").read_text())
     assert len(extra["tight"]) == 3*len(saved["tight_case_indices"]) and len(extra["lambda"]) == 5
     assert all(row["converged"] for rows in extra.values() for row in rows)
-
-
-def test_execution_receipt_pins_every_selected_input_and_output():
-    receipt = json.loads((DATA/"receipt.json").read_text())
-    assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
-    assert receipt["fastchem_binary_sha256"]

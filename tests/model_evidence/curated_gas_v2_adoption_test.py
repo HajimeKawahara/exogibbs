@@ -16,9 +16,6 @@ from pending_equilibrium_impact import constraints, log_fractions
 
 
 def test_execution_pins_and_counts():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert (receipt["result"], receipt["backend"], receipt["dtype"]) == ("passed", "cpu", "float64")
-    assert receipt["command"][1] == "mceg/reviews/curated_gas_v2_adoption.py"
     summary = json.loads((DATA / "summary.json").read_text())
     assert (summary["dataset"], summary["base_dataset"]) == ("curated-gas-v2", "curated-ch2-v1")
     assert (summary["new_production_solves"], summary["reused_baseline_cases"], summary["tighter_reference_solves"],

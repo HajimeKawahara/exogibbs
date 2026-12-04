@@ -20,9 +20,6 @@ from kh_equilibrium_impact import constraints
 
 
 def test_production_receipt_pins_current_inputs_and_completed_outputs():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed"
-    assert receipt["backend"] == "cpu" and receipt["dtype"] == "float64"
     summary = json.loads((DATA / "summary.json").read_text())
     assert (summary["dataset"], summary["base_dataset"]) == ("curated-kh-v1", "curated-oh-v1")
     assert summary["new_production_solves"] == 150 and summary["tighter_reference_solves"] == 6

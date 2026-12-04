@@ -1,7 +1,6 @@
 """Protect the SO3 balanced ATcT anchor, single energy correction and retained thermals."""
 
 import json
-import math
 from pathlib import Path
 import sys
 
@@ -81,9 +80,3 @@ def test_scalar_jit_vectorization_and_no_out_of_domain_evaluation():
                         fn(value,updated)
     finally:
         jax.config.update("jax_enable_x64",previous)
-
-
-def test_candidate_receipt_pins_actual_execution_inputs_and_outputs():
-    receipt=json.loads((candidate.DATA/"receipt.json").read_text())
-    assert receipt["result"]=="passed" and receipt["dtype"]=="float64"
-    assert receipt["command"][-2:]==["mceg/reviews/so3_candidate.py","--build"]

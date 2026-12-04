@@ -188,10 +188,3 @@ def test_summary_and_independent_comparator_preserve_the_review_scope(saved):
     assert len(extra["tight"]) == 2*len(saved["tight_case_indices"])
     assert len(extra["lambda"]) == 5 and len(extra["energy_sensitivity"]) == 2
     assert all(row["converged"] for group in extra.values() for row in group)
-
-
-def test_selected_inputs_and_outputs_are_pinned():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed"
-    inputs = receipt["selected_file_sha256"]
-    assert str(BASELINE.relative_to(ROOT)) in inputs

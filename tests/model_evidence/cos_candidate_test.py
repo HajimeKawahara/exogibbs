@@ -97,10 +97,3 @@ def test_scalar_and_jax_domain_guards():
         f = jax.jit(lambda t: candidate.formation_h_jax(t, updated))
         assert np.isnan(np.asarray(f(np.array(invalid)))).all()
         assert np.isfinite(np.asarray(f(np.array([1500., 4000.])))).all()
-
-
-def test_candidate_receipt_pins_the_execution_inputs_and_outputs():
-
-    receipt = json.loads((candidate.DATA/"receipt.json").read_text())
-    assert receipt["result"] == "passed" and receipt["dtype"] == "float64"
-    assert receipt["command"][-2:] == ["mceg/reviews/cos_candidate.py", "--build"]

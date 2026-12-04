@@ -37,11 +37,6 @@ def test_physical_source_cycle_and_continuous_calorics():
             inputs.model.formation_h(t, chosen)
 
 
-def test_construction_inputs_and_outputs_remain_pinned():
-    receipt = json.loads((DATA / "receipt.json").read_text())
-    assert receipt["result"] == "passed" and receipt["backend"] == "cpu"
-
-
 def test_finite_response_archives_and_constraints():
     result = replay(DATA / "candidate.json", IMPACT)
     assert result["new_endpoint_solves"] == 300

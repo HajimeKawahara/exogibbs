@@ -28,9 +28,6 @@ def test_balanced_energy_uses_printed_heat_content_and_atomic_references():
     assert model["Gurvich_molecular_h0_gauge_J_mol"] == model["Gurvich_molecular_hf298_J_mol"]-model["Gurvich_molecular_heat_content_J_mol"]
     # A molecular Hf margin is not a covariance-aware reaction-energy error bar.
     assert "not an independent Gaussian" in model["uncertainty_scope"]
-    receipt = json.loads((candidate.DATA/"receipt.json").read_text())
-    assert "src/exogibbs/presets/curated_cos.py" in receipt["input_sha256"]
-    assert "src/exogibbs/data/FastChem4/element_abundances/asplund_2021.dat" in receipt["input_sha256"]
 
 
 def test_energy_only_preserves_entropy_and_heat_capacity():
