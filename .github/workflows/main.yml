@@ -278,6 +278,9 @@ jobs:
   model-records:
     name: Optional model records and historical source pins
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        pydantic: ["2.7.3", "2.14.1"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -286,10 +289,16 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install -c tools/mceg/constraints.txt -e . pytest matplotlib==3.9.1 "mceg[symbolic] @ git+https://github.com/HajimeKawahara/mceg.git@d9ed9d7d2f5641707c2dcbcd51404744536f166f"
+        run: python -m pip install -e . pytest matplotlib==3.9.1 "pydantic==${{ matrix.pydantic }}" "mceg[symbolic] @ git+https://github.com/HajimeKawahara/mceg.git@13c8e6159cd9bc3a78eb4b454fad54ee2cc3f539"
       - name: Check current records and original execution identities
         run: |
-          pytest tests/model_records tests/model_contracts
+          pytest tests/model_records tests/model_contracts --junitxml=results/model-records.xml
+          python - <<'PYCODE'
+          from xml.etree import ElementTree
+          report = ElementTree.parse("results/model-records.xml")
+          assert len(report.findall(".//testcase")) == 27
+          assert not report.findall(".//skipped")
+          PYCODE
           bash tools/mceg/check_historical_records.sh
 
   docs:
@@ -316,7 +325,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[docs]"
-          python -m pip install -c tools/mceg/constraints.txt "mceg @ git+https://github.com/HajimeKawahara/mceg.git@d9ed9d7d2f5641707c2dcbcd51404744536f166f"
+          python -m pip install "pydantic==2.14.1" "mceg @ git+https://github.com/HajimeKawahara/mceg.git@13c8e6159cd9bc3a78eb4b454fad54ee2cc3f539"
           dot -V
 
       - name: Checkout the EOS contract selected by the H2 documentation case
