@@ -77,6 +77,10 @@ initializer receives the value as ``request.user_init`` and controls its own
 precedence.  The effective convergence tolerance is the larger of the
 requested ``epsilon_crit`` and eight machine epsilons in the solver dtype.
 
+Gas scans pass ``b`` as a dynamic input. With the same setup, providers,
+options, shapes and dtypes, repeated calls can reuse the compiled scan
+as elemental abundances change.
+
 The gas route provides a first-order implicit JVP and an automatically
 transposed VJP, including when ``return_diagnostics=True``. Composition and
 convergence diagnostics come from one numerical solve. Diagnostic floating
@@ -124,6 +128,10 @@ recovery, and empty-support recovery use one exact-refinement entry point.
 Each accepted exact candidate is independently audited after restoring the
 caller's amount gauge. An early certified result is reused without repeating
 that audit.
+
+For independent layers, the CPU runs the fixed-support PD-IPM solver in a
+compiled loop so each layer can stop independently. Accelerators retain
+vectorized execution. Both paths use the same phase selection and audits.
 
 The internal and caller-gauge decisions are carried in an immutable
 ``PhysicalKKTValidation`` value. Production result acceptance uses this value;

@@ -7,175 +7,199 @@
   "references": {
     "input_1": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "pyproject.toml"
     },
     "input_10": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/equilibrium/condensate/lifecycle.py"
     },
     "input_11": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/equilibrium/condensate/policy.py"
     },
     "input_12": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/equilibrium/gas/kernel/solver.py"
     },
     "input_13": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "src/exogibbs/presets/fastchem4.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "src/exogibbs/equilibrium/gas/profile.py"
     },
     "input_14": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "src/exogibbs/presets/fastchem4_cond.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "src/exogibbs/presets/fastchem4.py"
     },
     "input_15": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/conftest.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "src/exogibbs/presets/fastchem4_cond.py"
     },
     "input_16": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/api/equilibrium_diagnostics_grad_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/conftest.py"
     },
     "input_17": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/benchmarks/rocky_raccoon_trace_mg_example_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/api/condensate_equilibrium_profile_test.py"
     },
     "input_18": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fastchem4_cold_start_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/api/equilibrium_diagnostics_grad_test.py"
     },
     "input_19": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/autodiff_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/benchmarks/rocky_raccoon_trace_mg_example_test.py"
     },
     "input_2": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "run_examples.sh"
     },
     "input_20": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/boundary_consistency_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fastchem4_cold_start_test.py"
     },
     "input_21": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/data/rocky_raccoon_rank_deficient_polish.npz"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/autodiff_test.py"
     },
     "input_22": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/data/rocky_raccoon_trace_mg_polish.npz"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/boundary_consistency_test.py"
     },
     "input_23": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/m1_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/data/rocky_raccoon_rank_deficient_polish.npz"
     },
     "input_24": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/profile_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/data/rocky_raccoon_trace_mg_polish.npz"
     },
     "input_25": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/rocky_raccoon_trace_mg_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/m1_test.py"
     },
     "input_26": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/equilibrium/condensate/fixed_support/zero_barrier_attempt_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/profile_test.py"
     },
     "input_27": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
-      "source": "tests/unittests/examples/run_examples_test.py"
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/rocky_raccoon_trace_mg_test.py"
+    },
+    "input_28": {
+      "map": "/inputs",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/zero_barrier_attempt_test.py"
+    },
+    "input_29": {
+      "map": "/inputs",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/condensate/fixed_support/zero_barrier_test.py"
     },
     "input_3": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/data/FastChem4/element_abundances/asplund_2021.dat"
+    },
+    "input_30": {
+      "map": "/inputs",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/equilibrium/gas/profile_cache_test.py"
+    },
+    "input_31": {
+      "map": "/inputs",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
+      "source": "tests/unittests/examples/run_examples_test.py"
     },
     "input_4": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/data/FastChem4/logK/logK.dat"
     },
     "input_5": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/data/FastChem4/logK/logK_condensates.dat"
     },
     "input_6": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/data/FastChem4/logK/logK_wo_ions.dat"
     },
     "input_7": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py"
     },
     "input_8": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/equilibrium/condensate/fixed_support/batch.py"
     },
     "input_9": {
       "map": "/inputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json",
-      "record_sha256": "f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json",
+      "record_sha256": "4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f",
       "source": "src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py"
     },
     "receipt": {
       "map": "/outputs",
-      "record": "mceg/trials/43f89fb1d9d04f32a54fde63bff59028/finish.json",
-      "record_sha256": "d36aa5548216580723a7215cf2dd3397d620a47675b17bb5216f835eddcdca43",
+      "record": "mceg/trials/c3471bd92e4749f1b6aef5624de9d973/finish.json",
+      "record_sha256": "b725578b650de1233710a094091f42735db839a50f9a45e1969ac9c832cf2cb8",
       "source": "tests/data/validation/condensate_equilibrium/receipt.json"
     }
   },
   "regeneration": {
-    "command": "python -m pytest -q --disable-warnings --junitxml=results/verify/trial.xml tests/unittests/api/equilibrium_diagnostics_grad_test.py tests/unittests/equilibrium/condensate/fastchem4_cold_start_test.py tests/unittests/equilibrium/condensate/fixed_support/autodiff_test.py tests/unittests/equilibrium/condensate/fixed_support/boundary_consistency_test.py tests/unittests/equilibrium/condensate/fixed_support/m1_test.py tests/unittests/equilibrium/condensate/fixed_support/profile_test.py tests/unittests/equilibrium/condensate/fixed_support/zero_barrier_attempt_test.py tests/unittests/examples/run_examples_test.py tests/unittests/benchmarks/rocky_raccoon_trace_mg_example_test.py tests/unittests/equilibrium/condensate/fixed_support/rocky_raccoon_trace_mg_test.py && python -c 'import json,xml.etree.ElementTree as et; s=et.parse(\"results/verify/trial.xml\").find(\"testsuite\"); print(json.dumps(dict(tests=int(s.get(\"tests\")),failures=int(s.get(\"failures\")),errors=int(s.get(\"errors\")),skipped=int(s.get(\"skipped\")),max_scaled_residual={p.get(\"name\"):float(p.get(\"value\")) for p in s.iter(\"property\")}),indent=2))' > tests/data/validation/condensate_equilibrium/receipt.json",
+    "command": "python -m pytest -q --disable-warnings --junitxml=results/verify/trial.xml tests/unittests/api/equilibrium_diagnostics_grad_test.py tests/unittests/equilibrium/condensate/fastchem4_cold_start_test.py tests/unittests/equilibrium/condensate/fixed_support/autodiff_test.py tests/unittests/equilibrium/condensate/fixed_support/boundary_consistency_test.py tests/unittests/equilibrium/condensate/fixed_support/m1_test.py tests/unittests/equilibrium/condensate/fixed_support/profile_test.py tests/unittests/equilibrium/condensate/fixed_support/zero_barrier_attempt_test.py tests/unittests/examples/run_examples_test.py tests/unittests/benchmarks/rocky_raccoon_trace_mg_example_test.py tests/unittests/equilibrium/condensate/fixed_support/rocky_raccoon_trace_mg_test.py tests/unittests/equilibrium/gas/profile_cache_test.py tests/unittests/api/condensate_equilibrium_profile_test.py tests/unittests/equilibrium/condensate/fixed_support/zero_barrier_test.py && python -c 'import json,xml.etree.ElementTree as et; s=et.parse(\"results/verify/trial.xml\").find(\"testsuite\"); print(json.dumps(dict(tests=int(s.get(\"tests\")),failures=int(s.get(\"failures\")),errors=int(s.get(\"errors\")),skipped=int(s.get(\"skipped\")),max_scaled_residual={p.get(\"name\"):float(p.get(\"value\")) for p in s.iter(\"property\")}),indent=2))' > tests/data/validation/condensate_equilibrium/receipt.json",
     "requires": [
       "input_1",
       "input_2",
@@ -203,9 +227,13 @@
       "input_24",
       "input_25",
       "input_26",
-      "input_27"
+      "input_27",
+      "input_28",
+      "input_29",
+      "input_30",
+      "input_31"
     ]
   },
   "reviews": [],
-  "scope": "Fixed-support regressions, gas JVP and runner compatibility, trace Mg cases and 28 FastChem4 cold starts at 0.1 bar."
+  "scope": "Verify dynamic gas scans, distinct fixed-support layers, element-potential initialization, capacity bounds, prior condensate regressions and 28 FastChem4 cold starts at 0.1 bar."
 }
