@@ -417,9 +417,9 @@ Implemented scope
 -----------------
 
 The optional reader is pinned to MCEG
-``13c8e6159cd9bc3a78eb4b454fad54ee2cc3f539``
-(`upstream PR #37 <https://github.com/HajimeKawahara/mceg/pull/37>`_).
-It now provides ``--evidence`` / ``--decision`` file scopes,
+``fdaba97a38b9acc2834b5ee67b8cb4a6ef622802``
+(`upstream PR #58 <https://github.com/HajimeKawahara/mceg/pull/58>`_).
+It provides ``--evidence`` / ``--decision`` file scopes,
 ``--artifact-locations``, and explicit ``--digest-profile`` selection. ExoGibbs
 uses ``pydantic-2.7.3`` for its unversioned Decision fingerprints, including
 generated documentation. The Pydantic constraint is removed; upstream golden

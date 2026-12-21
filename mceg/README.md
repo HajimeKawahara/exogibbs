@@ -6,6 +6,23 @@ optional authored record tooling lives in `tools/mceg/`. Historical receipts
 retain their original paths and hashes; the curation guide explains their
 separate verification at the recorded Git revision.
 
+The [condensate equilibrium contract](contracts/condensate_equilibrium.yaml)
+uses schema 0.6. The [trial](trials/43f89fb1d9d04f32a54fde63bff59028/start.json)
+pins 27 inputs and records the command that generated the
+[receipt](../tests/data/validation/condensate_equilibrium/receipt.json) for 122 regressions,
+including 28 FastChem4 cold starts. The charge correction applies to
+monovalent ions with neutral condensates. Physical accuracy remains open.
+
+Use MCEG at `fdaba97a38b9acc2834b5ee67b8cb4a6ef622802` from the repository
+root to check the [product](products/condensate_equilibrium.json) and the
+equation bindings against the recorded implementation. Changes to the pinned
+inputs will appear as mismatches.
+
+```bash
+python -m mceg audit mceg/products/condensate_equilibrium.json --root .
+python -m mceg check mceg/contracts/condensate_equilibrium.yaml --assessment cold_starts --root .
+```
+
 The [Planetlib adoption](planetlib/README.md) provides pinned shared Sun-Yao,
 NASA9 and binary ideal-mixing definitions with local implementation mappings.
 Its generated native contract and optional checks preserve the provider histories
