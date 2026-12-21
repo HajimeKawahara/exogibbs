@@ -276,3 +276,38 @@ def test_dual_coordinate_scaling_keeps_representable_trace_finite(
     assert np.all(np.isfinite(inspected[0]))
     assert inspected[0][1] != 0.0
     assert not result["applied"]
+
+
+@pytest.mark.parametrize(
+    "formula, gas, expected_error",
+    [
+        (np.eye(2), [5.e-16, 1.5e-15], 0.75),
+        (np.array([[1., 1., 0.], [0., -1., 1.]]), [0.5, 4.e-30, 1.e-30], 0.6),
+    ],
+)
+def test_zero_budget_cannot_hide_forbidden_gas_or_net_charge(
+    formula, gas, expected_error
+):
+    q = np.log(gas)
+    qtot = np.log(sum(gas))
+    audit = zero_barrier._physical_zero_barrier_audit(
+        gas_formula_matrix=formula,
+        condensate_formula_matrix_full=np.array([[1.], [0.]]),
+        target_inventory=np.array([1., 0.]),
+        gas_standard_source=qtot - q,
+        condensate_standard_source_full=np.zeros(1),
+        gas_log_amounts=q,
+        condensate_amounts=np.array([1. - gas[0]]),
+        total_gas_log_amount=qtot,
+        element_potential=np.zeros(2),
+        support_indices=(0,),
+        condensate_valid_mask=np.array([True]),
+        budget_scale=np.array([1., 1.e6]),
+        optimizer_success=True,
+        stationarity_tolerance=1.e-8,
+        budget_tolerance=1.e-8,
+        total_density_tolerance=1.e-8,
+        support_closure_tolerance=1.e-8,
+    )
+    assert not audit["accepted"]
+    assert audit["budget_scaled_max_abs"] == pytest.approx(expected_error)

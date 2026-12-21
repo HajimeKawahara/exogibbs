@@ -1348,6 +1348,31 @@ def _build_alternative_basic_support_candidates(
     return tuple(candidates), report
 
 
+def _monovalent_charge_row(ag, ac, target):
+    """Recognize one neutral, signed, unit-charge row with uncharged solids."""
+    rows = np.flatnonzero(np.any(ag < 0., axis=1))
+    if rows.size != 1:
+        return None
+    row = int(rows[0])
+    z = ag[row]
+    if (target[row] != 0 or np.any(ac[row] != 0)
+            or not np.all((z == 0) | (np.abs(z) == 1)) or not np.any(z > 0)):
+        return None
+    return row
+
+
+def _balance_charge(ag, ac, target, q, potential):
+    """Solve neutrality analytically while preserving gas stationarity."""
+    row = _monovalent_charge_row(ag, ac, target)
+    if row is None:
+        return q, potential
+    z = ag[row]
+    shift = 0.5 * (logsumexp(q[z < 0]) - logsumexp(q[z > 0]))
+    adjusted = potential.copy()
+    adjusted[row] += shift
+    return q + z * shift, adjusted
+
+
 def _audit_zero_barrier_state(
     *,
     gas_formula_matrix: np.ndarray,
@@ -1441,6 +1466,35 @@ def _audit_zero_barrier_state(
                 budget_amount_scale,
             )
         )
+        # Preserve the absolute zero-row bound and also check what the
+        # returned composition means when the entire gas is a trace.
+        if np.any(~nonzero_target):
+            monotone = _monotone_formula_row_mask(
+                gas_formula_matrix, condensate_formula_matrix_full
+            )
+            absent = ~nonzero_target & monotone
+            excluded = np.any(gas_formula_matrix[absent] > 0, axis=0)
+            if np.any(excluded):
+                excluded_fraction = np.sum(np.exp(q[excluded] - qtot))
+                budget_residual_scaled[absent] = np.maximum(
+                    np.abs(budget_residual_scaled[absent]), excluded_fraction
+                )
+            if np.any(condensate_formula_matrix_full[absent][:, support_mask] > 0):
+                support_consistent = False
+
+            # Opposite charges must cancel even below the absolute floor.
+            signed = ~nonzero_target & ~monotone
+            if np.any(signed):
+                magnitude = (
+                    np.abs(gas_formula_matrix[signed]) @ gas
+                    + np.abs(condensate_formula_matrix_full[signed]) @ np.abs(amounts)
+                )
+                budget_residual_scaled[signed] = np.maximum(
+                    np.abs(budget_residual_scaled[signed]),
+                    np.abs(budget_residual[signed]) / np.maximum(
+                        magnitude, np.finfo(np.float64).tiny
+                    ),
+                )
     active_driving = full_driving[support_mask]
     active_amounts = amounts[support_mask]
     finite = bool(
@@ -1978,7 +2032,9 @@ def _solve_normalized_gas_reduced_linear_support(
         q = attempt.state.gas_log_amounts
         full_m = attempt.state.condensate_amounts
         qtot = attempt.state.total_gas_log_amount
-        lambda_ = attempt.state.element_potential
+        q, lambda_ = _balance_charge(
+            ag, ac_full, target, q, attempt.state.element_potential,
+        )
         active_amounts = full_m[active]
         amount_scales = attempt.amount_scales
         assessment = _audit_zero_barrier_state(
@@ -3286,7 +3342,9 @@ def _solve_reduced_log_domain_active_support(
         q = attempt.state.gas_log_amounts
         full_m = attempt.state.condensate_amounts
         qtot = attempt.state.total_gas_log_amount
-        lambda_ = attempt.state.element_potential
+        q, lambda_ = _balance_charge(
+            ag, ac_full, target, q, attempt.state.element_potential,
+        )
         v = attempt.phase_coordinates
         lower_bound_support_indices = attempt.lower_bound_support_indices
         at_lower_bound = np.asarray(
@@ -6344,7 +6402,9 @@ def _run_zero_barrier_support_stage(
         q = attempt.state.gas_log_amounts
         candidate_full_m = attempt.state.condensate_amounts
         qtot = attempt.state.total_gas_log_amount
-        lambda_ = attempt.state.element_potential
+        q, lambda_ = _balance_charge(
+            ag, ac_full, target, q, attempt.state.element_potential,
+        )
         active_amounts = candidate_full_m[active]
         amount_scales = attempt.amount_scales
         candidate_assessment = _audit_zero_barrier_state(
