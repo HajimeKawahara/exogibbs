@@ -1,0 +1,12 @@
+{
+  "tests": 122,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "max_scaled_residual": {
+    "logK_wo_ions.dat.elements": 2.8913300393189507e-13,
+    "logK_wo_ions.dat.zero": 1.9287498479639406e-22,
+    "logK.dat.elements": 5.795951601216939e-12,
+    "logK.dat.zero": 5.541337483116513e-15
+  }
+}

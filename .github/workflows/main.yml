@@ -289,7 +289,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install -e . pytest matplotlib==3.9.1 "pydantic==${{ matrix.pydantic }}" "mceg[symbolic] @ git+https://github.com/HajimeKawahara/mceg.git@13c8e6159cd9bc3a78eb4b454fad54ee2cc3f539"
+        run: python -m pip install -e . pytest matplotlib==3.9.1 "pydantic==${{ matrix.pydantic }}" "mceg[symbolic] @ git+https://github.com/HajimeKawahara/mceg.git@fdaba97a38b9acc2834b5ee67b8cb4a6ef622802"
       - name: Check current records and original execution identities
         run: |
           pytest tests/model_records tests/model_contracts --junitxml=results/model-records.xml
@@ -299,6 +299,7 @@ jobs:
           assert len(report.findall(".//testcase")) == 141
           assert not report.findall(".//skipped")
           PYCODE
+          python -m mceg check mceg/contracts/condensate_equilibrium.yaml --evidence regressions --root .
           bash tools/mceg/check_historical_records.sh
 
   docs:
@@ -325,7 +326,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[docs]"
-          python -m pip install "pydantic==2.14.1" "mceg @ git+https://github.com/HajimeKawahara/mceg.git@13c8e6159cd9bc3a78eb4b454fad54ee2cc3f539"
+          python -m pip install "pydantic==2.14.1" "mceg @ git+https://github.com/HajimeKawahara/mceg.git@fdaba97a38b9acc2834b5ee67b8cb4a6ef622802"
           dot -V
 
       - name: Checkout the EOS contract selected by the H2 documentation case

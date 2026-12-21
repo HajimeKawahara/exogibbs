@@ -6,6 +6,7 @@ from typing import Optional
 
 from exogibbs.equilibrium.condensate.fixed_support.types import (
     ContinuationConfig,
+    FilterConfig,
     FixedSupportV2Config,
     SolverLimitConfig,
 )
@@ -71,6 +72,9 @@ def fixed_support_v2_production_policy(
                 epsilon_schedule=(-11.0, -13.0, -15.0, -17.0),
                 initial_state_policy="center",
             ),
+            # Large log steps can lower Gibbs energy by creating material.
+            # Bound the violation relative to the initial scaled residual.
+            filter=FilterConfig(theta_max_factor=2.0),
             limits=SolverLimitConfig(
                 max_normal_iterations=1000,
                 max_line_search_trials=20,

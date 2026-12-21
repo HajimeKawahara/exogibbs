@@ -1,0 +1,184 @@
+schema_version: '0.6'
+model:
+  id: exogibbs.condensate_equilibrium
+  name: Ideal gas and pure condensates on a fixed support
+  description: Phase selection proposes a support. The full zero-barrier system determines acceptance.
+  implementation: &implementation
+    repository: https://github.com/HajimeKawahara/exogibbs
+    revision: 5e48dcd00c1736e2d31a38805908b6fbafdf0913
+    entry_points:
+    - exogibbs.api.condensate.solve
+    - src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py:zero_barrier_residuals
+    - src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py:_balance_charge
+assumptions:
+- statement: Gas and solid amounts use the same inventory basis. Differentiation holds the active phases fixed.
+  evidence: [solver]
+- statement: Analytic charge balance requires one zero-target signed row, gas charges in {-1, 0, 1} and neutral solids.
+  evidence: [solver]
+domains:
+- kind: numerical_evaluation
+  status: documented
+  description: The sampled cold starts use the reference inventories and the packaged FastChem4 tables.
+  conditions:
+  - At 0.1 bar, sample 200 through 1000 K in 100 K steps, then 1200, 1400, 1600, 1800 and 2500 K.
+  - Repeat for logK_wo_ions.dat and logK.dat with logK_condensates.dat.
+  evidence: [regressions]
+- kind: scientific_applicability
+  status: unknown
+  description: No independent experimental validation of the thermochemistry was performed.
+  conditions: []
+  evidence: [regressions]
+claims:
+- id: conservation
+  revision: '1'
+  kind: numerical_verification
+  statement: The 28 sampled solutions converge and conserve each inventory to a scaled tolerance of 1e-8.
+  scope: Divide by positive targets, total absolute gas charge for ions and total gas for the isolated zero-budget electron.
+  equations:
+  - {id: balance, revision: '1'}
+  - {id: neutrality, revision: '1'}
+evidence:
+- id: solver
+  kind: implementation
+  summary: Gas and phase stationarity, elemental budgets, ion correction and support checks.
+  sources:
+  - src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py
+  - src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py
+  scope: Source correspondence at the recorded revision.
+  subject: implementation
+  provenance:
+    role: primary
+    location: zero_barrier_residuals, _balance_charge and _audit_zero_barrier_state
+    inspection: inspected
+    note: The log-space correction shifts the charge potential and gas logs together.
+- id: regressions
+  kind: numerical_test
+  result: passed
+  context: cpu
+  subject: implementation
+  summary: >-
+    The two tables passed all 14 cold starts each. The suite also checked the analytic
+    pressure derivative from unit scale to 1e-20, support order, single-layer batching,
+    trace Mg, the finite-barrier filter and dense fallback termination.
+  scope: Numerical checks at the recorded inputs only. The receipt reports the largest scaled residual per table and row type.
+  sources:
+  - tests/data/validation/condensate_equilibrium/receipt.json
+  - mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json
+  - mceg/trials/43f89fb1d9d04f32a54fde63bff59028/finish.json
+  - mceg/products/condensate_equilibrium.json
+  artifacts:
+  - source: tests/data/validation/condensate_equilibrium/receipt.json
+    sha256: 08dd93dc4af5513bbecb876cb4681cf901ad4d4154b5dfd8c6378cfdd15ec300
+  - source: mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json
+    sha256: f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65
+  - source: mceg/trials/43f89fb1d9d04f32a54fde63bff59028/finish.json
+    sha256: d36aa5548216580723a7215cf2dd3397d620a47675b17bb5216f835eddcdca43
+  - source: mceg/products/condensate_equilibrium.json
+    sha256: 24e842de462e6c26b753ccfdb6b83bda7197f2c422407d1961559ed83167f548
+  provenance:
+    role: primary
+    location: The trial start, finish and receipt identify the exact test selection, inputs and observed residuals.
+    inspection: inspected
+    note: The receipt was produced from the pytest JUnit report. No external measurements are used.
+  reviews:
+  - actor: ai
+    actor_name: Codex
+    human_verification: none
+    method: Compare pytest outcomes and residuals recomputed from returned amounts with the stated tolerances.
+    scope: Recorded numerical samples.
+    outcome: All checks passed.
+limitations:
+- statement: These samples establish neither convergence for all compositions nor gradients across phase changes.
+  evidence: [regressions]
+subjects:
+- id: implementation
+  implementation: *implementation
+  selected_files:
+    src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py: b02ed387d7ec0e06c16ab6f6151a22b64550aaeb5a742edb27463b026ca627cf
+    src/exogibbs/equilibrium/condensate/fixed_support/batch.py: 2aea89cfed8106d92a19ddbb1db3193cae1d901787d97b7e7ea71194526aea7b
+    src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py: 60e2c4112f543a5c3ac5657d502f8215b717fcc4749643f3cd6b1ab3f002760c
+    src/exogibbs/equilibrium/condensate/lifecycle.py: fa4b3addd9977d37bdaa25e70c7cdeccebf988b2c24bdf96fad06310fe579485
+    src/exogibbs/equilibrium/condensate/policy.py: 81015e7daf7f93ec8199a974f84df3e0fb61c41da1310b2459faf71a7a0235d9
+    src/exogibbs/equilibrium/gas/kernel/solver.py: b27dc40e2da0a8153d62bc07429c95221f4f567803dfa653a59f05274485e76e
+contexts:
+- id: cpu
+  scope: Double precision on CPU with one BLAS thread. The trial records the command and selected inputs.
+  settings:
+    python: '3.9.19'
+    jax: '0.4.30'
+    scipy: '1.13.1'
+    numpy: '1.26.4'
+    mceg_revision: fdaba97a38b9acc2834b5ee67b8cb4a6ef622802
+equations:
+- id: balance
+  revision: '1'
+  latex: r=A_g\exp(q)+A_c m-b
+  description: The elemental residual must vanish, including any charge row.
+  scope: Gas log amounts and linear amounts of active pure condensates.
+  symbols:
+    r: {latex: r, description: Inventory residual, unit: mol}
+    ag: {latex: A_g, description: Gas formula matrix, unit: '1'}
+    ac: {latex: A_c, description: Active condensate formula matrix, unit: '1'}
+    q: {latex: q, description: Natural log of gas amounts in the chosen mole basis, unit: '1'}
+    m: {latex: m, description: Active condensate amounts, unit: mol}
+    b: {latex: b, description: Target inventory, unit: mol}
+  evidence: [solver]
+- id: neutrality
+  revision: '1'
+  latex: q'_i=q_i+\frac{z_i}{2}\log\left(\frac{\sum_{z_j=-1}\exp(q_j)}{\sum_{z_j=1}\exp(q_j)}\right)
+  description: The positive and negative gas totals become their geometric mean.
+  scope: Monovalent gas with both signs present and zero net charge.
+  symbols:
+    q: {latex: q, description: Initial gas log amounts, unit: '1'}
+    z: {latex: z, description: Signed coefficients in the electron inventory row, unit: '1'}
+    adjusted: {latex: "q'", description: Charge-balanced gas log amounts, unit: '1'}
+  evidence: [solver]
+bindings:
+- id: budget_residual
+  equation: {id: balance, revision: '1'}
+  subject: implementation
+  source: src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py
+  symbol: zero_barrier_residuals
+  arguments:
+    gas_formula_matrix: {symbol: ag}
+    condensate_formula_matrix: {symbol: ac}
+    target_inventory: {symbol: b}
+  result: r
+  note: The state supplies q and m. The budget field holds r.
+- id: gas_correction
+  equation: {id: neutrality, revision: '1'}
+  subject: implementation
+  source: src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py
+  symbol: _balance_charge
+  arguments:
+    q: {symbol: q}
+  result: adjusted
+  note: The gas formula matrix supplies z. The first return value holds the adjusted logs.
+assessments:
+- id: cold_starts
+  kind: evidence_support
+  subject: implementation
+  context: cpu
+  claim: conservation
+  claim_revision: '1'
+  method:
+    id: recompute_inventories
+    revision: '1'
+    description: Multiply the gas and condensate formula matrices by the public amounts and check each scaled residual.
+  evidence: [solver, regressions]
+  reasons:
+  - Both tables passed the 1e-8 threshold at every sampled temperature.
+  status: supported
+  origin: reviewed
+  equation_pins:
+  - id: balance
+    revision: '1'
+    sha256: f80e69e6f60fbec978af20b0edb327e34743c8e82b97d5dff9c8f5c6a26c512b
+  - id: neutrality
+    revision: '1'
+    sha256: ecf51cbd271758c2f4f97dfc520b564615dffe69d23a022cab4cdf0c39bb0285
+  binding_pins:
+  - id: budget_residual
+    sha256: 2a9d8bf404cf635417bb570fceddc34053d2c0f2461f2bce4ce59668c1dffdfd
+  - id: gas_correction
+    sha256: 8d2af59da87b74dc9157549aba62a986ff136120d3fd8670df4cc1cd57d4f06c
