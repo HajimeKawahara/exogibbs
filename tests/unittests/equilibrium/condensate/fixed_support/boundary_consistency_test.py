@@ -276,3 +276,65 @@ def test_dual_coordinate_scaling_keeps_representable_trace_finite(
     assert np.all(np.isfinite(inspected[0]))
     assert inspected[0][1] != 0.0
     assert not result["applied"]
+
+
+@pytest.mark.parametrize(
+    "formula, gas, expected_error",
+    [
+        (np.eye(2), [5.e-16, 1.5e-15], 0.75),
+        (np.array([[1., 1., 0.], [0., -1., 1.]]), [0.5, 4.e-30, 1.e-30], 0.6),
+    ],
+)
+def test_zero_budget_cannot_hide_forbidden_gas_or_net_charge(
+    formula, gas, expected_error
+):
+    q = np.log(gas)
+    qtot = np.log(sum(gas))
+    audit = zero_barrier._physical_zero_barrier_audit(
+        gas_formula_matrix=formula,
+        condensate_formula_matrix_full=np.array([[1.], [0.]]),
+        target_inventory=np.array([1., 0.]),
+        gas_standard_source=qtot - q,
+        condensate_standard_source_full=np.zeros(1),
+        gas_log_amounts=q,
+        condensate_amounts=np.array([1. - gas[0]]),
+        total_gas_log_amount=qtot,
+        element_potential=np.zeros(2),
+        support_indices=(0,),
+        condensate_valid_mask=np.array([True]),
+        budget_scale=np.array([1., 1.e6]),
+        optimizer_success=True,
+        stationarity_tolerance=1.e-8,
+        budget_tolerance=1.e-8,
+        total_density_tolerance=1.e-8,
+        support_closure_tolerance=1.e-8,
+    )
+    assert not audit["accepted"]
+    assert audit["budget_scaled_max_abs"] == pytest.approx(expected_error)
+
+
+def test_neutral_dual_seed_is_refined_with_all_charged_species() -> None:
+    # A, A+, electron, B. Neutral equilibrium predicts x_A = 1/4.
+    # Restoring the ions changes the gas total and the amount of solid A.
+    ag = np.array([[1., 1., 0., 0.], [0., 0., 0., 1.], [0., -1., 1., 0.]])
+    source = -np.log([0.25, 0.2, 0.05, 0.5])
+    potential = np.array([0.5, 0., 0.])
+    result = zero_barrier.polish_zero_barrier_active_support(
+        gas_formula_matrix=ag,
+        condensate_formula_matrix_full=np.array([[1.], [0.], [0.]]),
+        target_inventory=np.array([0.95, 0.5, 0.]),
+        gas_standard_source=source,
+        condensate_standard_source_full=np.zeros(1),
+        gas_log_amounts_init=ag.T @ potential - source,
+        condensate_amounts_init=np.zeros(1),
+        total_gas_log_amount_init=0.,
+        element_potential_init=potential,
+        support_indices=(),
+    )
+    oracle = result.report["zero_barrier_dual_support_oracle"]
+    assert oracle["neutral_gas_initializer"] and oracle["applied"]
+    assert result.accepted
+    assert result.support_indices == (0,)
+    fractions = np.exp(result.gas_log_amounts - result.total_gas_log_amount)
+    np.testing.assert_allclose(fractions, [0.25, 0.1, 0.1, 0.55], rtol=1.e-8)
+    assert result.condensate_amounts[0] == pytest.approx(0.95 - 0.35 * 0.5 / 0.55)

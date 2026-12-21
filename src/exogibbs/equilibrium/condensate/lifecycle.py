@@ -471,6 +471,7 @@ def _solver_log_state_from_condensate_init(
     return PreparedFixedSupportV2LayerState(
         ln_nk=gas_ln_n,
         ln_mk=jnp.log(jnp.maximum(support_amounts, 1.0e-300)),
+        in_support_order=True,
         ln_ntot=jnp.log(jnp.asarray(gas_ntot, dtype=jnp.float64)),
         element_potential=element_potential,
         rho=rho,
@@ -755,27 +756,49 @@ def _head_v2_best_residual_element_potential(
     hcond = jnp.asarray(
         setup.condensate_setup.hvector_func(float(T)), dtype=jnp.float64
     )[support]
-    eta = jnp.ones_like(r)
-    gas_matrix = ag.T
-    gas_rhs = q + gamma - qtot
-    joint_matrix = jnp.concatenate([ag.T, ac.T], axis=0)
-    joint_rhs = jnp.concatenate([gas_rhs, hcond - eta])
+    matrices = _element_potential_matrices(ag, ac)
+    return _best_residual_element_potential(
+        ag, ac, q, r, qtot, gamma, hcond, b, epsilon, matrices
+    )
 
-    def damped_lstsq(matrix: Array, rhs: Array) -> Array:
+
+@jax.jit
+def _element_potential_matrices(ag, ac):
+    """Materialize the scaled transposes before fitting nearly tied candidates."""
+
+    def scale(matrix):
         column_scale = jnp.maximum(
             jnp.linalg.norm(matrix, axis=0),
             jnp.asarray(1.0e-300, dtype=matrix.dtype),
         )
-        scaled = matrix / column_scale[None, :]
-        normal = scaled.T @ scaled
-        normal_rhs = scaled.T @ rhs
+        return column_scale, (matrix / column_scale[None, :]).T
+
+    joint = jnp.concatenate([ag.T, ac.T], axis=0)
+    return joint, scale(ag.T), scale(joint)
+
+
+@jax.jit
+def _best_residual_element_potential(
+    ag, ac, q, r, qtot, gamma, hcond, b, epsilon, matrices
+):
+    """Fit and score the five candidates together after host-side thermochemistry."""
+    joint_matrix, gas_scaled, joint_scaled = matrices
+    eta = jnp.ones_like(r)
+    gas_matrix = ag.T
+    gas_rhs = q + gamma - qtot
+    joint_rhs = jnp.concatenate([gas_rhs, hcond - eta])
+
+    def damped_lstsq(scaled, rhs):
+        column_scale, transposed = scaled
+        normal = transposed @ transposed.T
+        normal_rhs = transposed @ rhs
         damping = jnp.maximum(
-            jnp.asarray(1.0e-12, dtype=matrix.dtype)
+            jnp.asarray(1.0e-12, dtype=normal.dtype)
             * jnp.mean(jnp.diag(normal)),
-            jnp.asarray(1.0e-30, dtype=matrix.dtype),
+            jnp.asarray(1.0e-30, dtype=normal.dtype),
         )
         solution = jnp.linalg.solve(
-            normal + damping * jnp.eye(normal.shape[0], dtype=matrix.dtype),
+            normal + damping * jnp.eye(normal.shape[0], dtype=normal.dtype),
             normal_rhs,
         )
         return jnp.nan_to_num(
@@ -790,8 +813,8 @@ def _head_v2_best_residual_element_potential(
             jnp.zeros((ag.shape[0],), dtype=jnp.float64),
             jnp.linalg.lstsq(gas_matrix, gas_rhs, rcond=None)[0],
             jnp.linalg.lstsq(joint_matrix, joint_rhs, rcond=None)[0],
-            damped_lstsq(gas_matrix, gas_rhs),
-            damped_lstsq(joint_matrix, joint_rhs),
+            damped_lstsq(gas_scaled, gas_rhs),
+            damped_lstsq(joint_scaled, joint_rhs),
         ],
         axis=0,
     )
@@ -936,6 +959,7 @@ def _head_v2_prepared_buckets(
         PreparedFixedSupportV2LayerState(
             ln_nk=state.gas_ln_n,
             ln_mk=state.condensate_log_amounts,
+            in_support_order=True,
             ln_ntot=state.total_gas_log_amount,
             element_potential=state.element_potential,
         )

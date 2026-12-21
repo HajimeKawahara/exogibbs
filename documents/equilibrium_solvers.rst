@@ -77,6 +77,10 @@ initializer receives the value as ``request.user_init`` and controls its own
 precedence.  The effective convergence tolerance is the larger of the
 requested ``epsilon_crit`` and eight machine epsilons in the solver dtype.
 
+Gas scans pass ``b`` as a dynamic input. With the same setup, providers,
+options, shapes and dtypes, repeated calls can reuse the compiled scan
+as elemental abundances change.
+
 The gas route provides a first-order implicit JVP and an automatically
 transposed VJP, including when ``return_diagnostics=True``. Composition and
 convergence diagnostics come from one numerical solve. Diagnostic floating
@@ -124,6 +128,10 @@ recovery, and empty-support recovery use one exact-refinement entry point.
 Each accepted exact candidate is independently audited after restoring the
 caller's amount gauge. An early certified result is reused without repeating
 that audit.
+
+For independent layers, the CPU runs the fixed-support PD-IPM solver in a
+compiled loop so each layer can stop independently. Accelerators retain
+vectorized execution. Both paths use the same phase selection and audits.
 
 The internal and caller-gauge decisions are carried in an immutable
 ``PhysicalKKTValidation`` value. Production result acceptance uses this value;
@@ -300,6 +308,17 @@ normalization and nonnegative phase driving. Tight dual constraints select an
 initializer support; only the subsequent exact root and full physical audit
 can accept it.
 
+For a single zero charge target, unit gas charges and uncharged condensates,
+the oracle can propose phases using neutral gases. It requires a stationary
+gas seed and preserves a small support with no unstable inactive phase.
+The joint solve restores all ions. A shift of the charge potential by half
+the difference between the negative and positive log totals balances the
+two ion populations while preserving gas stationarity. If this moves a trace
+element outside tolerance, the normalized solver can refine the same support
+within its remaining evaluation budget. The final audit checks net charge
+relative to the total absolute charge and limits the combined mole fraction
+of gases containing absent elements.
+
 If the oracle is ineligible, infeasible, or its selected support does not
 produce a local exact root, a bounded gas-eliminated homotopy may follow the
 original finite-barrier central state toward zero. It retains the deepest
@@ -379,7 +398,10 @@ gate. The v2 budget denominator for a non-charge element row ``i`` is
 non-charge targets; non-finite scales fail closed.
 
 The experimental prepared fixed-support adapter remains a low-level interface;
-its caller owns both the input amount gauge and barrier schedule.
+its caller owns both the input amount gauge and barrier schedule. Set
+``in_support_order=True`` when supplying ``ln_mk`` and ``rho`` in support order
+for a permutation of the entire condensate catalog. The default interprets
+full-length arrays in catalog order.
 
 Trace-gas initial amounts are regularized only for the zero-barrier optimizer,
 using their elemental capacities; the accepted equations remain floorless.
@@ -417,8 +439,12 @@ non-negative stoichiometry with exact-zero element rows,
 structurally impossible gases and phases are omitted and the absent-element
 potentials are reconstructed to close both gas and inactive-phase inequalities.
 The dense all-gas formulation is retained only as a compatibility fallback
-when reduced formulations do not pass a local KKT block. The normalized
-log-domain fallback partitions conservation rows by formula geometry. Rows
+when reduced formulations do not pass a local KKT block. While the scaled
+residual norm remains above one, the dense solver must halve it within
+20 evaluations to continue. Stagnation releases unused evaluations and
+cannot authorize a phase drop.
+
+The normalized log-domain fallback partitions conservation rows by formula geometry. Rows
 that are non-negative across the joint gas and condensate catalogs and have
 positive targets use logarithmic budget residuals; signed rows such as zero
 charge balance remain scaled linear residuals. Exact-zero monotone rows remain

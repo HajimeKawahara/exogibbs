@@ -1,6 +1,5 @@
 """Check formaldehyde energy balance, conventions and archived-grid scope offline."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -10,7 +9,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import ch2o_source_review as study
 
 
@@ -122,8 +121,3 @@ def test_replay_and_actual_input_receipt(report):
         else:
             assert a == b
     equal(report, expected)
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    assert "src/exogibbs/data/fastchem/logK/logK.dat" in receipt["selected_input_sha256"]
-    for group in ("selected_input_sha256", "output_sha256"):
-        for name, digest in receipt[group].items():
-            assert sha256((ROOT/name).read_bytes()).hexdigest() == digest, name

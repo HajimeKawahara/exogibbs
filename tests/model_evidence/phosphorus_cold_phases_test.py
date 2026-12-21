@@ -8,7 +8,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/phosphorus_cold_phases_20261031.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/phosphorus_cold_phases_20261031.py"))
 
 
 def test_phase_insertion_sign_and_reference_invariance():

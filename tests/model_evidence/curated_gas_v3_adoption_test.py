@@ -1,0 +1,65 @@
+"""Replay six simultaneous substitutions without FastChem or network access."""
+
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/curation"))
+from curated_gas_v3_adoption import BASELINE, DATA, selected_specs
+from pending_candidate import formation_h
+from pending_equilibrium_impact import constraints, log_fractions
+
+
+def test_recorded_execution_and_individual_selections():
+    selection = json.loads((DATA / "selection.json").read_text())["selection"]
+    assert len(selection) == 7
+    assert {r["species"] for r in selection if r["decision"] == "retain"} == {"C2N2"}
+    assert {r["species"] for r in selection if r["decision"] == "adopt_provisionally"} == {"N2O3"}
+    summary = json.loads((DATA / "summary.json").read_text())
+    assert [summary[k] for k in ("new_production_solves", "reused_baseline_cases",
+                                "tighter_reference_solves", "joint_path_solves")] == [150, 150, 6, 10]
+    for name, count in (("diagnostics.json", 150), ("controls.json", 16)):
+        rows = json.loads((DATA / name).read_text())
+        assert len(rows) == count and all(row["converged"] for row in rows)
+    assert len(summary["independent_solver"]) == 2
+    assert max(r["max_abs_delta_log10_x"] for r in summary["independent_solver"]) < 1e-4
+
+
+@pytest.mark.parametrize("network,count", [("ions", 537), ("neutral", 421)])
+def test_saved_combined_functions_closure_and_independent_controls(network, count):
+    specs, _ = selected_specs()
+    summary = json.loads((DATA / "summary.json").read_text())["networks"][network == "neutral"]
+    with np.load(DATA / f"{network}.npz") as data, np.load(BASELINE / f"{network}.npz") as base:
+        assert data["ln_n"].shape == (75, count) and data["converged"].all()
+        for key in ("species", "elements", "formula_matrix", "budget", "temperature_K", "pressure_bar", "C_over_O"):
+            np.testing.assert_array_equal(data[key], base[key])
+        species, elements = data["species"].tolist(), data["elements"].tolist()
+        matrix, budget, t, p = (data[k] for k in ("formula_matrix", "budget", "temperature_K", "pressure_bar"))
+        targets = [species.index(s) for s in specs]
+        expected = base["h"].copy()
+        for species_id, spec in specs.items():
+            expected[:, species.index(species_id)] = [formation_h(float(temp), spec) for temp in t]
+        np.testing.assert_allclose(data["h"], expected, atol=2e-12, rtol=0)
+        np.testing.assert_array_equal(np.delete(data["h"]-base["h"], targets, axis=-1), 0)
+        checks = constraints(matrix, elements, species, budget,
+                             np.stack((base["ln_n"], data["ln_n"])), np.stack((base["h"], data["h"])),
+                             p, ["C", "H", "N", "O", "S"])
+        for key, value in checks.items():
+            assert float(value.max()) == pytest.approx(summary["closure"][key], abs=1e-12, rel=1e-8)
+        selected, tight = data["tight_case_indices"], data["tight_reference_ln_n"]
+        delta = log_fractions(tight)-log_fractions(data["ln_n"][selected])
+        assert abs(delta).max() < 1e-4 and abs(delta[:, targets]).max() < 1e-8
+        i = int(data["path_case_index"])
+        direction = data["h"][i]-base["h"][i]
+        ph = base["h"][i]+data["lambda_values"][:, None]*direction
+        constraints(matrix, elements, species, np.broadcast_to(budget[i], (5, len(elements))),
+                    data["lambda_ln_n"], ph, np.repeat(p[i], 5), ["C", "H", "N", "O", "S"])
+        assert np.diff(np.exp(data["lambda_ln_n"]) @ direction).max() < 1e-10
+        dense = summary["dense_identity"]
+        assert (dense["temperature_count"], dense["offgrid_count"]) == (2752, 251)
+        assert np.all(np.array(dense["GHSCp_max_abs_errors"]) < [2e-8, 2e-8, 2e-10, 2e-10])

@@ -4,7 +4,7 @@ Preliminary FastChem data: abundance evidence and retrieval follow-up
 This record accompanies `ExoGibbs issue #297
 <https://github.com/HajimeKawahara/exogibbs/issues/297>`_. It compares Daniel's
 preliminary 2026-10-23 tables with ``curated-gas-v1`` and the original FastChem 4
-table. The :download:`v0.2 contract <../../mceg/contracts/new_fastchem_logk.yaml>`
+table. The `v0.2 contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/new_fastchem_logk.yaml>`_
 separates numerical evidence, source choices and the untested downstream
 metallicity-retrieval hypothesis. MCEG is an optional documentation tool.
 
@@ -74,7 +74,7 @@ atoms. This atomic-product factor includes the response of the whole network;
 it does not isolate an intervention on atomic-ion coefficients.
 
 The :download:`attribution report
-<../../tests/data/validation/mceg/new_fastchem_logk_20261024/attribution.json>` records all five
+<../../tests/data/validation/new_fastchem_logk_20261024/attribution.json>` records all five
 samples, absolute mole fractions, atom factors, residuals and selected-file
 hashes. At the HCN inverted-column extremum the mole fractions are about 1e-10.
 A 25.5 percent difference there is not a measured metallicity error, an opacity
@@ -84,7 +84,7 @@ Public-source inspection
 ------------------------
 
 The :download:`2026-10-24 literature review
-<../../mceg/reviews/new_fastchem_logk_public_sources_20261024.json>` records six
+<../../tools/curation/new_fastchem_logk_public_sources_20261024.json>` records six
 DOIs, public copies, inspected locations and access limits. No additional
 user-supplied paper is required for this reading task.
 

@@ -1,7 +1,6 @@
 """Regression checks for source adoption, without importing MCEG."""
 
 from collections import Counter
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -123,18 +122,3 @@ def test_threshold_updates_resolve_energy_errors_but_not_partition_errors():
     ordinary = [row for row in decisions if row["condition"] == "candidate_1000_6000_K"]
     assert len(ordinary) == 39
     assert max(row["threshold_updated_nasa9_max_factor"] for row in ordinary) < 1.014
-
-
-def test_evidence_identifies_the_evaluated_files_and_scientific_limits():
-    directory = ROOT / "tests/data/validation/atomic_ion_adoption"
-    receipt = json.loads((directory / "receipt.json").read_text())
-    for name, expected in receipt["selected_file_sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
-    for name, expected in receipt["output_sha256"].items():
-        assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == expected, name
-    contract = (ROOT / "mceg/contracts/atomic_ion_adoption.yaml").read_text()
-    script_hash = receipt["selected_file_sha256"]["examples/comparisons/select_atomic_ions.py"]
-    assert "revision: sha256:" + script_hash in contract
-    assert "kind: physical_validation\n  status: unknown" in contract
-    assert "tests/data/validation/atomic_ion_adoption/receipt.json" in contract
-    assert "tests/data/validation/atomic_ion_adoption/tests.json" in contract

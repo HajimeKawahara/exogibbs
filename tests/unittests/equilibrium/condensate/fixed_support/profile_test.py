@@ -714,3 +714,41 @@ def test_public_v2_defaults_enable_restoration_and_pass_temperature_validity(
         captured["closure"]["condensate_valid_mask"],
         jnp.asarray([[True, False], [True, False]]),
     )
+
+
+@pytest.mark.parametrize("fixed_shape", [None, FixedSupportV2BatchShape(3, 2)])
+def test_full_support_permutation_preserves_layer_order(fixed_shape):
+    kwargs = _fixed_shape_prepare_kwargs()
+    kwargs["support_indices_by_layer"] = ((1, 0), (1, 0))
+    local = jnp.array([0.392, 0.008])
+    kwargs["init_states"] = tuple(
+        replace(
+            state, ln_mk=jnp.log(amounts), rho=amounts, in_support_order=ordered
+        )
+        for state, amounts, ordered in zip(
+            kwargs["init_states"], (local, local[::-1]), (True, False)
+        )
+    )
+    bucket, = prepare_fixed_support_v2_buckets(**kwargs, fixed_shape=fixed_shape)
+    expected = jnp.stack([local, local])
+    assert jnp.exp(bucket.ln_mk_init[:, :2]) == pytest.approx(expected)
+    assert bucket.rho_init[:, :2] == pytest.approx(expected)
+
+
+def test_distinct_layers_match_individual_solves():
+    config = _config()
+    bucket = replace(_bucket(), hvector_cond_active=jnp.array([[0.5], [2.0]]))
+    problems = _prepared_problem_batch(
+        bucket, jnp.ones((1, 1)), budget_relative_floor=1.e-6
+    )
+    states = _prepared_original_state_batch(bucket, problems, config)
+    solve = _compiled_solver_factory(config, False)
+    batch = solve(problems, states)
+    for index in range(2):
+        row = slice(index, index + 1)
+        single = solve(*jax.tree_util.tree_map(lambda x: x[row], (problems, states)))
+        for actual, expected in zip(
+            jax.tree_util.tree_leaves(single), jax.tree_util.tree_leaves(batch)
+        ):
+            assert actual.shape == expected[row].shape
+            assert jnp.allclose(actual, expected[row], rtol=1.e-10, atol=1.e-12)

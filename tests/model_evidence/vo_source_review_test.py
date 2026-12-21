@@ -1,6 +1,5 @@
 """Check VO hybrid reconstruction, spin normalization and vanadium accounting."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -11,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import vo_source_review as study
 from gas_source_comparison import check_equal
 
@@ -95,13 +94,3 @@ def test_archived_grid_conserves_vanadium_and_matches_current_hybrid(report):
         assert point["mole_fraction"] == pytest.approx(n[i, molecule]/n[i].sum(), rel=2e-12, abs=0)
         for t, h in zip(grid["temperature_K"], grid["h"][:, molecule]):
             assert -h == pytest.approx(study.curated_ln_k(t), abs=3e-11)
-
-
-def test_review_artifact_hashes():
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT/path).read_bytes()).hexdigest() == digest, path
-    for source in json.loads((study.DATA / "sources.json").read_text())["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA/source["file"]).read_bytes()).hexdigest() == source["sha256"]

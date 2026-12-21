@@ -586,3 +586,29 @@ def test_integer_stoichiometric_matrices_promote_to_floating_solver_dtype():
     assert jnp.issubdtype(result.gas_log_amounts.dtype, jnp.floating)
     assert bool(diagnostics.converged)
     assert jnp.exp(result.gas_log_amounts) == pytest.approx([1.0 / 3.0, 1.0])
+
+
+@pytest.mark.parametrize("scale", [1.0, 1.e-8, 1.e-12, 1.e-20])
+def test_charge_neutral_root_and_pressure_gradient_are_scale_invariant(scale):
+    # A, A+, electron, B coexist with pure A(s). At P/Pref = 1 the
+    # equilibrium fractions are 0.25, 0.1, 0.1, 0.55, respectively.
+    ag = jnp.array([[1., 1., 0., 0.], [0., 0., 0., 1.], [0., -1., 1., 0.]])
+    initial = jnp.array([0.25, 0.2, 0.05, 0.5])
+
+    def solve(solver, log_pressure):
+        return solver(
+            ThermoState(1000., log_pressure, scale * jnp.array([0.95, 0.5, 0.])),
+            jnp.log(initial * scale), jnp.array([0.5 * scale]), jnp.log(scale),
+            ag, jnp.array([[1.], [0.], [0.]]),
+            lambda t: -jnp.log(initial), lambda t: jnp.zeros(1),
+        )
+
+    result, diagnostics = solve(minimize_gibbs_fixed_support_with_diagnostics, 0.)
+    assert diagnostics.converged
+    np.testing.assert_allclose(
+        jax.nn.softmax(result.gas_log_amounts), [0.25, 0.1, 0.1, 0.55], rtol=1.e-10
+    )
+    derivative = jax.grad(
+        lambda p: solve(minimize_gibbs_fixed_support, p).gas_log_amounts[1]
+    )(0.)
+    np.testing.assert_allclose(derivative, -1. / 0.55, rtol=1.e-10)

@@ -96,7 +96,7 @@ With MCEG 0.2 installed separately:
    mceg check mceg/contracts/gas_source_comparison.yaml \
      --assessment baseline_replay_review --root .
 
-The :download:`contract <../../mceg/contracts/gas_source_comparison.yaml>` binds
+The `contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/gas_source_comparison.yaml>`_ binds
 the selected code and inputs to a Subject, the sampled conventions to a
 Context, the receipt and results to Evidence, and the scoped judgment to an
 Assessment. The full execution receipt is an ExoGibbs artifact attached to

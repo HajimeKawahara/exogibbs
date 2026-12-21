@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'mceg/reviews'))
+sys.path.insert(0,str(ROOT/'tools/curation'))
 import o2_candidate as study
 from pending_candidate import formation_g, formation_h, formation_h_jax, reaction_properties
 from c2h_source_review import nasa_properties
@@ -100,13 +100,3 @@ def test_frozen_endpoint_and_control_replay():
     assert summary['new_endpoint_solves']==150
     assert summary['tighter_control_solves']==12 and summary['path_control_solves']==10
     assert summary['selected_variant_solves']==4 and summary['independent_fastchem_runs']==4
-
-
-def test_continuous_receipt_preserves_input_and_output_bytes():
-    from hashlib import sha256
-    from curated_history import historical_source
-    receipt=json.loads((study.DATA/'receipt.json').read_text())
-    for name,digest in receipt['selected_file_sha256'].items():
-        assert sha256(historical_source(ROOT,name).read_bytes()).hexdigest()==digest
-    for name,digest in receipt['output_sha256'].items():
-        assert sha256((study.DATA/name).read_bytes()).hexdigest()==digest

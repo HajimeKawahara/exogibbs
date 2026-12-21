@@ -1,6 +1,5 @@
 """Check TiO candidate derivatives, independent state references and gauge closure."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -10,7 +9,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/"mceg/reviews"))
+sys.path.insert(0, str(ROOT/"tools/curation"))
 import tio_candidate as candidate
 
 
@@ -134,12 +133,3 @@ def test_bound_cutoff_spin_and_completeness_are_explicit():
         ratio = sum(fractions[a]*normalized[a] for a in fractions)/normalized["48"]
         assert row["titanium_fraction_weighted_internal_Q_over_48"] == pytest.approx(ratio)
     assert scope["rows"][-1]["omit_five_approximate_states_Q_over_full"] == pytest.approx(.9927939877059252)
-
-
-def test_extraction_receipt_pins_model_and_independent_references():
-    receipt = load("receipt.json")
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT/path).read_bytes()).hexdigest() == digest, path
-    for path, digest in candidate.load_candidate()["source_sha256"].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest() == digest, path

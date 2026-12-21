@@ -1,6 +1,5 @@
 """Replay the scoped molecular attribution without importing MCEG."""
 
-import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -11,38 +10,15 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
-from curated_history import historical_source
-REPORT = ROOT / "tests/data/validation/mceg/new_fastchem_logk_20261024/attribution.json"
-
-
-def test_attribution_selected_inputs_remain_pinned():
-    saved = json.loads(REPORT.read_text())
-    for name, expected in saved["selected_file_sha256"].items():
-        if name.startswith("results/"):
-            path = ROOT / "tests/data/validation" / Path(name).relative_to("results")
-        elif name in {"examples/comparisons/compare_new_fastchem_logk.py",
-                       "mceg/reviews/new_fastchem_logk_20261024.py"}:
-            path = ROOT / "tests/data/validation/new_fastchem_logk/source" / Path(name).name
-            # Numerical code stays byte-identical; only archived input paths move.
-            relocated = path.read_bytes().replace(
-                b'"results/new_fastchem_logk/logK.zip"',
-                b'"tests/data/validation/new_fastchem_logk/logK.zip"').replace(
-                b'RESULTS = ROOT / "results/new_fastchem_logk"',
-                b'RESULTS = ROOT / "tests/data/validation/new_fastchem_logk"').replace(
-                b'"results/major_molecule_adoption/decisions.csv"',
-                b'"tests/data/validation/major_molecule_adoption/decisions.csv"')
-            assert historical_source(ROOT, name).read_bytes() == relocated, name
-        else:
-            path = historical_source(ROOT, name)
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
+sys.path.insert(0, str(ROOT / "tools/curation"))
+REPORT = ROOT / "tests/data/validation/new_fastchem_logk_20261024/attribution.json"
 
 
 def test_five_sample_attribution_replays_with_mass_action():
     previous = jax.config.x64_enabled
     jax.config.update("jax_enable_x64", True)
     try:
-        review = runpy.run_path(str(ROOT / "mceg/reviews/new_fastchem_logk_20261024.py"))
+        review = runpy.run_path(str(ROOT / "tools/curation/new_fastchem_logk_20261024.py"))
         actual = review["attribution"]()
     finally:
         jax.config.update("jax_enable_x64", previous)

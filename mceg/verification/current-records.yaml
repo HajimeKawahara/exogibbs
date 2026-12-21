@@ -1,0 +1,1096 @@
+{
+  "schema_version": "0.2",
+  "model": {
+    "id": "exogibbs.current_record_integrity",
+    "name": "Current offline record selections",
+    "description": "Saved artifact identities separated from scientific replay.",
+    "implementation": {
+      "repository": "https://github.com/HajimeKawahara/exogibbs",
+      "revision": "6f3c2b2475c2d977fca062ecee6c49d93618905b",
+      "entry_points": [
+        "tools/curation/co_source_review.py"
+      ]
+    }
+  },
+  "assumptions": [],
+  "domains": [
+    {
+      "kind": "scientific_applicability",
+      "status": "unknown",
+      "conditions": [],
+      "description": "This selection verifies archived bytes only.",
+      "evidence": [
+        "co_downloads"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "archive_identity",
+      "revision": "1",
+      "kind": "theoretical",
+      "statement": "The selected archived files retain their recorded identities.",
+      "scope": "File identity only; scientific validity is outside this selection."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "co_downloads",
+      "kind": "implementation",
+      "summary": "Co downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/co_source_review/20261103/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/co_source_review/20261103/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 5 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/co_source_review/20261103/4thplus.def.json",
+          "sha256": "c769f676c3b14c15b31b77e1e732a6c1fa318d51fb38662a51d398fc4c62b4d8"
+        },
+        {
+          "source": "tests/data/validation/co_source_review/20261103/Li2015.def.json",
+          "sha256": "79eed38e3219d514e371ab4ef9bc9e716f1878cd11e9fb15f2becc4973950426"
+        }
+      ]
+    },
+    {
+      "id": "h2s_downloads",
+      "kind": "implementation",
+      "summary": "H2s downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/h2s_source_review/20261104/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/h2s_source_review/20261104/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 9 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/h2s_source_review/20261104/AYT2.def.json",
+          "sha256": "215d415c6a44f8ac12bd3e35556f8b8d1b56678a5510081cac424903cd86ac3a"
+        },
+        {
+          "source": "tests/data/validation/h2s_source_review/20261104/AYT2.readme",
+          "sha256": "3aa90470cbbc64d097cce6a69a5a673ea4daec58072f2a935e88e2220c5019f1"
+        }
+      ]
+    },
+    {
+      "id": "n3_downloads",
+      "kind": "implementation",
+      "summary": "N3 downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/n3_source_review/20261103/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/n3_source_review/20261103/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 3 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/n3_source_review/20261103/N-034.txt",
+          "sha256": "56584e4693761305e7eebdd87bc865867abfcada057ee3e0cce9f06220ce2edd"
+        },
+        {
+          "source": "tests/data/validation/n3_source_review/20261103/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        }
+      ]
+    },
+    {
+      "id": "nh3_downloads",
+      "kind": "implementation",
+      "summary": "Nh3 downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/nh3_source_review/20261104/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/nh3_source_review/20261104/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with a non-empty file value; 4 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/nh3_source_review/20261104/CoYuTe.pf",
+          "sha256": "671bcb85a59500feaee1898f49c64e590c5cb0bbe565b12bf00df0e460627b68"
+        },
+        {
+          "source": "tests/data/validation/nh3_source_review/20261104/CoYuTe.def",
+          "sha256": "0ff5897c999ecb0230233b67771314c0a36cad553a0bda0f9c3513e674d5124a"
+        },
+        {
+          "source": "tests/data/validation/nh3_source_review/20261104/hapi_tips2021_nh3.txt",
+          "sha256": "358c2a6830bc59fbd276a47b41cf257e3e2ffa0286e86fe8cfc1fcb6d0b5bb5d"
+        },
+        {
+          "source": "tests/data/validation/nh3_source_review/20261104/hapi_tips2025_nh3.txt",
+          "sha256": "f7640cb661c11b30bf4d4184a5008ad747972d8327e7ac434db04434f18de024"
+        }
+      ]
+    },
+    {
+      "id": "oh_downloads",
+      "kind": "implementation",
+      "summary": "Oh downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/oh_source_review/20261105/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/oh_source_review/20261105/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 9 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/MYTHOS.def.json",
+          "sha256": "0fbfd6811a8c2a75e38f51e62b1dca54f476f1404b12924d2a71cc48d477e0f4"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/MoLLIST-OH.def.json",
+          "sha256": "856aafeaf91c7b86f61cc895c43bfe4f08d64a75c0f933011edb7b832c4cf198"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/H-038.txt",
+          "sha256": "5d676fdf41f19da94506bb95139e0e15326905f062cd440cb78a9891593bff36"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/nasa_H.txt",
+          "sha256": "376979df2a1bddc5b25e4ada120d2a78d4a19f1b8650f490375285ae1f727dca"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/nasa_O.txt",
+          "sha256": "bf127e8c2ef2e3ded946562217d978ea0da0f3b73179b9321a30fff0a634e040"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/nasa_OH.txt",
+          "sha256": "cfae51379a97e9abc9ed348fbe20cf248b4ee46819ac986520434f87162cd382"
+        }
+      ]
+    },
+    {
+      "id": "po2_downloads",
+      "kind": "implementation",
+      "summary": "Po2 downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/po2_source_review/20261103/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/po2_source_review/20261103/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 7 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/po2_source_review/20261103/O-032.txt",
+          "sha256": "a93f51f8dbd7d0e1ac7005519cd33dc41e066acd7d90830de97ec9f38feb8513"
+        },
+        {
+          "source": "tests/data/validation/po2_source_review/20261103/P-001.txt",
+          "sha256": "06086a8d0f26ace07c4d0207646987a2cff605380e69b89af9a21da28649c81b"
+        },
+        {
+          "source": "tests/data/validation/po2_source_review/20261103/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/po2_source_review/20261103/P-008.txt",
+          "sha256": "a71761ba86cfb2b728d22642903bbf44eb7cfcf78fbee07a73930ce652cec879"
+        }
+      ]
+    },
+    {
+      "id": "sio_downloads",
+      "kind": "implementation",
+      "summary": "Sio downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/sio_source_review/20261103/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/sio_source_review/20261103/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 8 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/sio_source_review/20261103/O-012.txt",
+          "sha256": "e786b264b198a4e3fce25393c511dca8c24d2049651ff20c8f6f44079f064f45"
+        },
+        {
+          "source": "tests/data/validation/sio_source_review/20261103/Si-005.txt",
+          "sha256": "269ee0967ede0a7277d9bfd946a1e9fa99f5fa02a8dd605f3ba036f63c3850a8"
+        },
+        {
+          "source": "tests/data/validation/sio_source_review/20261103/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        }
+      ]
+    },
+    {
+      "id": "vo_downloads",
+      "kind": "implementation",
+      "summary": "Vo downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/vo_source_review/20261103/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/vo_source_review/20261103/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 3 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/vo_source_review/20261103/hyvo.def",
+          "sha256": "3f45e96cd915c74906a43d9018c77fbe40f110e140da181224b713c0bc9a290d"
+        },
+        {
+          "source": "tests/data/validation/vo_source_review/20261103/O-026.txt",
+          "sha256": "88369ab3325b6ee6561fbda52124e48407645d6f77cbd75877e0c4597f73a552"
+        },
+        {
+          "source": "tests/data/validation/vo_source_review/20261103/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/vo_source_review/20261103/V-005.txt",
+          "sha256": "4d69eb5d7ccbad1c8c9bc836ae2c9cee09433ade3e659ee18e259bc5a9ac7f02"
+        }
+      ]
+    },
+    {
+      "id": "so2_downloads",
+      "kind": "implementation",
+      "summary": "So2 downloads.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/so2_source_review/20261104/sources.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/so2_source_review/20261104/sources.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b. Select entries with archived: true; 6 unarchived or unnamed entries remain unverified."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/so2_source_review/20261104/exoames.pf",
+          "sha256": "184e8d11657b795c6c3165c024194d92b9284f441d98063d2e97523c753c5ef4"
+        },
+        {
+          "source": "tests/data/validation/so2_source_review/20261104/exoames.def.json",
+          "sha256": "22ebf0fdcabe5ef50c8e01d1cde86253b6e11ed04900906b7bb10f704d817a24"
+        }
+      ]
+    },
+    {
+      "id": "hnco_receipt_link",
+      "kind": "implementation",
+      "summary": "Hnco receipt link.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/hnco_source_review/ci-revalidation-20261106/revalidation.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/hnco_source_review/ci-revalidation-20261106/revalidation.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/hnco_source_review/20261106/receipt.json",
+          "sha256": "48494e70cc6da979f77e398cbe0e74aa6c8a8dda02329cbabbe90956cafa9e21"
+        }
+      ]
+    },
+    {
+      "id": "nco_receipt_link",
+      "kind": "implementation",
+      "summary": "Nco receipt link.",
+      "scope": "File identity only; no fresh calculation or scientific support.",
+      "sources": [
+        "tests/data/validation/nco_source_review/ci-revalidation-20261106/revalidation.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/nco_source_review/ci-revalidation-20261106/revalidation.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the saved source ledger at ExoGibbs 6f3c2b2475c2d977fca062ecee6c49d93618905b."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/nco_source_review/20261106/receipt.json",
+          "sha256": "d9dfb7299a7766f47cf39157eb0e4d7e610432120a38280fbedabf8b5de0a2cd"
+        }
+      ]
+    },
+    {
+      "id": "record_ledgers",
+      "kind": "implementation",
+      "summary": "Record ledgers.",
+      "scope": "Recorded file identity only; no fresh calculation or scientific support is inferred.",
+      "sources": [
+        "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b",
+        "inspection": "inspected",
+        "note": "Copy recorded artifact digests; ledger-file pins identify the immutable migration baseline. The saved-artifact selection retains the original numerical-data projection; historical Python pins are checked separately."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/alh_equilibrium_impact/20261102/prioritization.json",
+          "sha256": "9c1d15a9f60d4a04250d93ed8d55cf4175d402723d28c19ca13d3b99dd850e26"
+        },
+        {
+          "source": "tests/data/validation/alh_equilibrium_impact/20261102/receipt.json",
+          "sha256": "d35f871a8cce1fb3992b47363b5aa0e8771611f786e8ed2fa7087d087f5b6e48"
+        },
+        {
+          "source": "tests/data/validation/alh_source_review/20261102/receipt.json",
+          "sha256": "c471400cb997346d1848f09d17a58be2a8e5dd841b0724ef8fca3e1581fd7039"
+        },
+        {
+          "source": "tests/data/validation/c2h2_equilibrium_impact/20261106/receipt.json",
+          "sha256": "4f97911040ee44e5801088c7485446dc6a60f906fc9eaebc412a91ed2a2a1d30"
+        },
+        {
+          "source": "tests/data/validation/c2h_equilibrium_impact/20261102/receipt.json",
+          "sha256": "243117443c3b632c7397b4fc15f3b80f049ea6175568316737e3a83bde4cf687"
+        },
+        {
+          "source": "tests/data/validation/c2n2_candidate/20261106/receipt.json",
+          "sha256": "9b701db2bcd968ede9bc63ce00346444740d1581dd8161571fb90e80086b60de"
+        },
+        {
+          "source": "tests/data/validation/c3_equilibrium_impact/20261102/prioritization.json",
+          "sha256": "8a56c391af8cb0faac8b63853a24274525b72e2713f3d2248391e519b62cc9ab"
+        },
+        {
+          "source": "tests/data/validation/c3_equilibrium_impact/20261102/receipt.json",
+          "sha256": "2d2137de2c243496af673893fbae8522d42ecc155b7784d3fde4984a2f175349"
+        },
+        {
+          "source": "tests/data/validation/c3_source_review/20261102/receipt.json",
+          "sha256": "f51ca8eb2d79d0ca9574e358d63e0ae228298c6b2d687439bb9d71402b7424ee"
+        },
+        {
+          "source": "tests/data/validation/c3o2_candidate/20261106/receipt.json",
+          "sha256": "9d2aae8d3aaa0fdf4a7a0af8189f9381358444f391d4167e22a3f67ebed52376"
+        },
+        {
+          "source": "tests/data/validation/c4_source_review/20261103/receipt.json",
+          "sha256": "3742c08bddbbf9b5c309761471abb35a03ce20cc87abe863419d05b5c4cf885b"
+        },
+        {
+          "source": "tests/data/validation/ch2_equilibrium_impact/20261106/receipt.json",
+          "sha256": "25187ebbe123904a14ddcca1f33662881ed78cad07fb2d01057a10c08534ea1c"
+        },
+        {
+          "source": "tests/data/validation/ch2o_candidate/20261105/receipt.json",
+          "sha256": "ca9df7d9a2c677eab2a5c916bb9ecad4d362a8b34df1ea47fca4db3a9bb8efd9"
+        },
+        {
+          "source": "tests/data/validation/ch2o_equilibrium_impact/20261105/receipt.json",
+          "sha256": "585123b6cd9c995141c6ae7ae7410798b4253acff457f5e872edd06c8b7d99f1"
+        },
+        {
+          "source": "tests/data/validation/cn_candidate/20261106/receipt.json",
+          "sha256": "631951d13b0a805813b70d200b80b355450e56fec7b049f42a6ab682af1284ed"
+        },
+        {
+          "source": "tests/data/validation/cn_equilibrium_impact/20261106/receipt.json",
+          "sha256": "5a362aac341795c667ba2eea701ed0626cbb6f5edb0bc7a6e4633dde48aa01e4"
+        },
+        {
+          "source": "tests/data/validation/co_source_review/20261103/sources.json",
+          "sha256": "c244e0276760cc5386cdc62298f28ad52ad7410c5e366280b0c24b91ea4adb48"
+        },
+        {
+          "source": "tests/data/validation/cos_candidate/20261105/receipt.json",
+          "sha256": "5ea27c9914f220c98ad1ca41dbe9553e2ca781e5c3e8d7c450587c3feca2d41b"
+        },
+        {
+          "source": "tests/data/validation/cos_equilibrium_impact/20261105/receipt.json",
+          "sha256": "8d319fbfbedcc1593de018cb056889409012dba685017882f5be4019738f9f29"
+        },
+        {
+          "source": "tests/data/validation/cs2_candidate/20261105/receipt.json",
+          "sha256": "eefb2c81de7eb08a23f544bf6f2f206e370b0197916d28e833ea9c098ede97bf"
+        },
+        {
+          "source": "tests/data/validation/cs2_equilibrium_impact/20261105/receipt.json",
+          "sha256": "d341f7bbbfb5a182c65cb8512668db458fdc744f6e845906bd5c0030166d7ed2"
+        },
+        {
+          "source": "tests/data/validation/cs_candidate/20261105/receipt.json",
+          "sha256": "0e3856bd2d2be1e9e609c9f853bb356f877e5709b49e1820e7325730869396d1"
+        },
+        {
+          "source": "tests/data/validation/cs_equilibrium_impact/20261105/receipt.json",
+          "sha256": "1d1ef686ca2bffe25b4c2bc33198e6fdbb0a04c5ef7215423ff2781ee3fefe9c"
+        },
+        {
+          "source": "tests/data/validation/curated_c2h2_adoption/20261106/receipt.json",
+          "sha256": "bace469770aa5eacee21ed021fb70122d82244de9e17e784e2d4b70d40f7e74b"
+        },
+        {
+          "source": "tests/data/validation/curated_ch2_adoption/20261106/receipt.json",
+          "sha256": "693d76930fa681883e25f91c494ab6cd87e0db6f78fae1f8f305797ab80239b2"
+        },
+        {
+          "source": "tests/data/validation/curated_cn_adoption/20261106/receipt.json",
+          "sha256": "52e6b8ae6217374ebaa2047a4fc587669051fadb56cacfa5dfb6e9b79c6ad72f"
+        },
+        {
+          "source": "tests/data/validation/curated_co2_adoption/20261104/receipt.json",
+          "sha256": "d4db585dc04f1ab0165b49a950f147f8f91a62ff6f54d9e36043dc024278cbba"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/receipt.json",
+          "sha256": "08e9a07dc13b644e55a2a16a8dee6bd320ae4ba06e06c5011c4c37a817529385"
+        },
+        {
+          "source": "tests/data/validation/curated_default_adoption/20261102/receipt.json",
+          "sha256": "78669938002d13e74384b4966084262e5848dc132e7d78be9ab34e14501970ba"
+        },
+        {
+          "source": "tests/data/validation/curated_fastchem4_comparison/20261106/receipt.json",
+          "sha256": "522cd621e852245e41c762bb83a6f3ea4b3a6650ad40042fbe044a7a3844c030"
+        },
+        {
+          "source": "tests/data/validation/curated_gas_v2_adoption/20261106/receipt.json",
+          "sha256": "dc3461c958dffb10dfd67116017509578a47f680a21ffc887e204eb9658fda82"
+        },
+        {
+          "source": "tests/data/validation/curated_gas_v3_adoption/20261203/receipt.json",
+          "sha256": "8ff0f9f9de77ac5cc78bc3ec1404362df071042959e76aa88f93d0fe5fe8bc59"
+        },
+        {
+          "source": "tests/data/validation/curated_gas_v3_adoption/20261203/selection.json",
+          "sha256": "c6757dd03dc18937e44ec0f92fd917bb777310aa1932e029c3f555a27dbbfe46"
+        },
+        {
+          "source": "tests/data/validation/curated_h2o_adoption/20261104/receipt.json",
+          "sha256": "eabd4e991eaee343816877ca1c0b3927d74adee11b28b4d0d7ec8ce9a5ca8ce0"
+        },
+        {
+          "source": "tests/data/validation/curated_hcp_adoption/20261106/receipt.json",
+          "sha256": "9e5c697c49d11a247dbdad983713243c7da0a2d6ff525a1357e738549be9821c"
+        },
+        {
+          "source": "tests/data/validation/curated_ho2_adoption/20261105/receipt.json",
+          "sha256": "bed9348a665cc891ec000e38d80547953dca4391b847b90b396687d663525bf7"
+        },
+        {
+          "source": "tests/data/validation/curated_kh_adoption/20261105/receipt.json",
+          "sha256": "2c53e4636de348e7872758905008b0a3cda835e6b35e2e61c6315e2194261e3a"
+        },
+        {
+          "source": "tests/data/validation/curated_oh_adoption/20261105/receipt.json",
+          "sha256": "3f219f3e8b722d4a72b5c97b761aae67a10df85d5f3a021b9ffdca5347acf1f5"
+        },
+        {
+          "source": "tests/data/validation/curated_ps_adoption/20261106/fit_receipt.json",
+          "sha256": "4a74fecc92b1ac170e075594b89004de97d50d0cb445fa3ae92660e7ed9a9592"
+        },
+        {
+          "source": "tests/data/validation/curated_ps_adoption/20261106/receipt.json",
+          "sha256": "9ffe02ec6a5ef96af1f84434d99e802cfddc663d46b9265dc4151cc0b94d074f"
+        },
+        {
+          "source": "tests/data/validation/curated_tio2_adoption/20261106/receipt.json",
+          "sha256": "35078166bd7a19aa891ee2f6d9b872cb4cee454d2f429cbdedfde79a921c993a"
+        },
+        {
+          "source": "tests/data/validation/curated_tio_adoption/20261103/receipt.json",
+          "sha256": "cb4bf1df140cc46ea12b7b290668c7d63e1c7e63c8b0641d74b47050273d1180"
+        },
+        {
+          "source": "tests/data/validation/h2o2_equilibrium_impact/20261105/receipt.json",
+          "sha256": "818cb6f43488cf1a5047f5221d35079233ee530a8c8d1b3f316972794debe5d4"
+        },
+        {
+          "source": "tests/data/validation/h2o_equilibrium_impact/20261104/receipt.json",
+          "sha256": "939de35155c0988d6013780a5b93fcf9824a13b34319e65b8be14cb49d932ebf"
+        },
+        {
+          "source": "tests/data/validation/h2s_source_review/20261104/sources.json",
+          "sha256": "0e0bfbda46218fcaa09454219aa7b70ecabf04390c8b916fa1f70dbb1a02793f"
+        },
+        {
+          "source": "tests/data/validation/hcp_candidate/20261106/receipt.json",
+          "sha256": "ccf2244f0cde63ea98b0ff58406a9c1a2896795931ac11b2336ddea93082358c"
+        },
+        {
+          "source": "tests/data/validation/hcp_equilibrium_impact/20261106/receipt.json",
+          "sha256": "af93647db26225afaebb9898ee83d2a439da265b178d16d14fa8b42360fbb26e"
+        },
+        {
+          "source": "tests/data/validation/hnco_source_review/ci-revalidation-20261106/revalidation.json",
+          "sha256": "063b719ab27ebd2d3409759a6ec0780be1245f6352747d1c0c52b46a4a1de39f"
+        },
+        {
+          "source": "tests/data/validation/ho2_candidate/20261105/receipt.json",
+          "sha256": "b56645246e02d86a5df19432c5c6a7cd044c39af9841932e3c42529a57e6338a"
+        },
+        {
+          "source": "tests/data/validation/ho2_equilibrium_impact/20261105/receipt.json",
+          "sha256": "8e61d7551aaa20bf8affa8aa8b466d52f2ecfc00fba9ee80d927a23807ec3d86"
+        },
+        {
+          "source": "tests/data/validation/kh_candidate/20261105/receipt.json",
+          "sha256": "84df748a2156c0955594533aa6b5dc03b95a359774b29b5f5bb59e6d8168adce"
+        },
+        {
+          "source": "tests/data/validation/kh_equilibrium_impact/20261105/receipt.json",
+          "sha256": "394e84078c08c9f722ab21da1d7273d1fea872a4e51c9719dbf27523ac4f2547"
+        },
+        {
+          "source": "tests/data/validation/koh_candidate/20261105/receipt.json",
+          "sha256": "50ba804f5e023ea659d5a0f41abcc34c41f1e2a250a0ebf186d898e305b2b8cb"
+        },
+        {
+          "source": "tests/data/validation/koh_equilibrium_impact/20261105/receipt.json",
+          "sha256": "e8dde0662d21fbdce3821d493d5777e63660b1ed2229a37a8fdd48a0bb08f940"
+        },
+        {
+          "source": "tests/data/validation/n2o3_equilibrium_impact/20261105/receipt.json",
+          "sha256": "9cdccd45c89f5b953eec03d751e99cc906d83f3f21a12bba0f66faf64c9f3422"
+        },
+        {
+          "source": "tests/data/validation/n3_source_review/20261103/sources.json",
+          "sha256": "ed884277942eb0c683176b0ee83209f44b53480efe57a7735eee698372558111"
+        },
+        {
+          "source": "tests/data/validation/naoh_candidate/20261105/receipt.json",
+          "sha256": "36d9ecbfb52f6936e0689c86925f96cf889937c3574bf53089a8b65de850164f"
+        },
+        {
+          "source": "tests/data/validation/naoh_equilibrium_impact/20261105/receipt.json",
+          "sha256": "a8c72381e109df5c5b583f8854b2ef51292f1c9b0a7ecfe96948a1556f92a33a"
+        },
+        {
+          "source": "tests/data/validation/nco_source_review/ci-revalidation-20261106/revalidation.json",
+          "sha256": "bfab8bbe622c30a3bc79d416b819c274b518d99e4b667a10545bec86545d81e7"
+        },
+        {
+          "source": "tests/data/validation/nh3_source_review/20261104/sources.json",
+          "sha256": "06539462af3fbc60467c590a3b6cc499eca2934262c28846381abdc89e5d93ef"
+        },
+        {
+          "source": "tests/data/validation/o3_candidate/20261106/receipt.json",
+          "sha256": "559bb5ddfe53cb84b6ec05083457415ef4ebd25bfc37f882732df8cb52cdd7cc"
+        },
+        {
+          "source": "tests/data/validation/oh_equilibrium_impact/20261105/receipt.json",
+          "sha256": "f3b37ec0894a7cf6b9e1490283118b85a549270b5905ed88ce45c558bf39f6d9"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/sources.json",
+          "sha256": "3312c062118313a7a193242696e0f4cf458c4cb6c9f5c643b87b5e0c700c938e"
+        },
+        {
+          "source": "tests/data/validation/ph2_equilibrium_impact/20261102/receipt.json",
+          "sha256": "8be8d6a190f101c852df2d24f263b50db2ab8ea0b01bc3fbd1e2202eee84aa79"
+        },
+        {
+          "source": "tests/data/validation/ph2_source_review/20261102/receipt.json",
+          "sha256": "868c8bce3197a8c3ee59305afb74369156c0454fb137e6b76d3c7be49f4114d1"
+        },
+        {
+          "source": "tests/data/validation/po2_source_review/20261103/sources.json",
+          "sha256": "9c1d62f5d3f260b144d284cf2874dea82cc2dd8ea9977bfd9a0d6b017d9cbab5"
+        },
+        {
+          "source": "tests/data/validation/ps_candidate/20261106/receipt.json",
+          "sha256": "22569f175a75bad6b000abae81e272af9b22fea53de099a3748e5530099f6f98"
+        },
+        {
+          "source": "tests/data/validation/ps_equilibrium_impact/20261106/receipt.json",
+          "sha256": "ab45cb81ff824f0c7c0b1f4ca31d81ad5a620e78e5df010b26fc6dc487b2bb0a"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/receipt.json",
+          "sha256": "facb949a35429997cc39b1df5b838da3ece6d341f98dd3b41f08b2d7e3787450"
+        },
+        {
+          "source": "tests/data/validation/s4_source_review/20261105/receipt.json",
+          "sha256": "5f0ba2676bf7b8110c7d0d98454fa014b318856d14fa0bb13ab6894d5253021b"
+        },
+        {
+          "source": "tests/data/validation/s5_source_review/20261103/receipt.json",
+          "sha256": "f66b60aaf1091b506d5adcb2d909e34f71a06e20715c4ce06833602fdcb2e8b8"
+        },
+        {
+          "source": "tests/data/validation/s6_source_review/20261105/receipt.json",
+          "sha256": "bf7b44d0cee25c6b2d8ebf98f71383dcd57cadf77b931d22a6c0de7448c771ab"
+        },
+        {
+          "source": "tests/data/validation/s8_candidate/20261105/receipt.json",
+          "sha256": "31c54974d6f6d96a450ad27ae9e8f550b70bbb639fcfe7594b5b678a09e547d8"
+        },
+        {
+          "source": "tests/data/validation/s8_equilibrium_impact/20261105/receipt.json",
+          "sha256": "c3d87b7acec53dfe5e5cc0a9294d11c5f98c36b609fd8a8956463823eadb6d3b"
+        },
+        {
+          "source": "tests/data/validation/s8_source_review/20261105/receipt.json",
+          "sha256": "0797f7d61665b3a5ec02df474cd6a47f7750fc9d803115d8f237091526a273e4"
+        },
+        {
+          "source": "tests/data/validation/sio_source_review/20261103/sources.json",
+          "sha256": "6e0f35e9244864b5aee22dc5c8f17dee76056f2c61f84e048ec544ede5ab903f"
+        },
+        {
+          "source": "tests/data/validation/so2_source_review/20261104/sources.json",
+          "sha256": "380cecba5065c99d469f8f8210444f9bce49e965e13d3fb14e864bf51b2725d1"
+        },
+        {
+          "source": "tests/data/validation/so3_candidate/20261105/receipt.json",
+          "sha256": "2bcdc3b547d997322946ba4aa1d68591f83eab1ea489002f348b44d10b2c9abb"
+        },
+        {
+          "source": "tests/data/validation/so3_equilibrium_impact/20261105/receipt.json",
+          "sha256": "fa54895b6e4de016afd5bc17757d4d900acc9fd9874676fdae2f7cee7a6d9f89"
+        },
+        {
+          "source": "tests/data/validation/tio2_candidate/20261106/receipt.json",
+          "sha256": "6184c8cbc72e8edf4e20814d3c84772e372f1913c8a85fafe1de45eaeb40871c"
+        },
+        {
+          "source": "tests/data/validation/tio2_equilibrium_impact/20261106/receipt.json",
+          "sha256": "d5fba6205404b120a793bb3be950f7c37081ce5526cdeb9436e1a6bbf5adf720"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/receipt.json",
+          "sha256": "b01e28de0482dae464c131585f5a1cb8938f82c46da1a3f93ed41d1b7df536af"
+        },
+        {
+          "source": "tests/data/validation/tio_equilibrium_impact/20261103/receipt.json",
+          "sha256": "e0977670c937b1aac1b474686e4465b40abeb8df8e6aea7715e1830c4f79015d"
+        },
+        {
+          "source": "tests/data/validation/vo2_equilibrium_impact/20261102/receipt.json",
+          "sha256": "03d87fb0adcabf8af8dc769f0f48ef690dffa12c04b2a1ed8f43a90d1f978869"
+        },
+        {
+          "source": "tests/data/validation/vo2_equilibrium_impact/20261102/summary.json",
+          "sha256": "d029c3246e60bf3bb01c0d898a9e8f218f3effc81ef0e8143fd4ffe3b7d8935b"
+        },
+        {
+          "source": "tests/data/validation/vo2_equilibrium_impact/revalidation-20261106/revalidation.json",
+          "sha256": "a232924aa5bb33d22696fd72b1d08ad77521e8e8a083e86d9eeb00d4e877c29f"
+        },
+        {
+          "source": "tests/data/validation/vo_source_review/20261103/sources.json",
+          "sha256": "77372829ec8081c9c1fcf86cbc833c72eb129543a5cd6ea4311097c4b0872bb0"
+        }
+      ]
+    },
+    {
+      "id": "saved_artifacts",
+      "kind": "implementation",
+      "summary": "Saved artifacts.",
+      "scope": "Recorded file identity only; no fresh calculation or scientific support is inferred.",
+      "sources": [
+        "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b",
+        "inspection": "inspected",
+        "note": "Copy recorded artifact digests; ledger-file pins identify the immutable migration baseline. The saved-artifact selection retains the original numerical-data projection; historical Python pins are checked separately."
+      },
+      "artifacts": [
+        {
+          "source": "documents/mceg/c2n2_candidate.rst",
+          "sha256": "d43e6e988dbeb52d29a6a97ca0e24b8394f82c81312131c899e749b49402180d"
+        },
+        {
+          "source": "documents/mceg/c4_source_review.rst",
+          "sha256": "0468eb49bf683cbf716f7371d2a123e5da337d29dd4f2334ef70143e337490de"
+        },
+        {
+          "source": "documents/mceg/ch2o_candidate.rst",
+          "sha256": "3257582b311e8196c4eaab9b941e64109650d14ad76489d762f2197d7a6c0536"
+        },
+        {
+          "source": "documents/mceg/cs2_candidate.rst",
+          "sha256": "d34855c9ade07dc30c2f28cc3cb4b0bed67f54ff27c29c8bef09a9f5f66c034d"
+        },
+        {
+          "source": "documents/mceg/cs_candidate.rst",
+          "sha256": "afd9be8f57ff887944bff696eb37aab2fc00aafe919afa0a784cd4e26f6cef72"
+        },
+        {
+          "source": "documents/mceg/h2o2_candidate.rst",
+          "sha256": "921bb973d88edfd44ba6743a0bbdc3fa313f4b587a2c07712a0c136feef06fbc"
+        },
+        {
+          "source": "documents/mceg/n2o3_candidate.rst",
+          "sha256": "f3336115a2a5d09819c1a91ba752e0a3701277b1ab86547c2852443796a0021d"
+        },
+        {
+          "source": "documents/mceg/s4_source_review.rst",
+          "sha256": "c30604f9894c6c4c1870402ea8669b715bd30986af22ed58631a298d96cf7207"
+        },
+        {
+          "source": "documents/mceg/s5_source_review.rst",
+          "sha256": "2b303ff7481f2f1f28a8e6f15d08cea5aeb77c16b3628f5662b2c17e6aca68c8"
+        },
+        {
+          "source": "documents/mceg/s6_source_review.rst",
+          "sha256": "a0157a51d59b6d9070a9b23264439f5ff032c034a16234bac34e050531cd4802"
+        },
+        {
+          "source": "documents/mceg/s8_source_review.rst",
+          "sha256": "c84bcb2a721ec65d1c82a39ae86c27eced0cac42cbcdaef6f2aed39ce4908416"
+        },
+        {
+          "source": "documents/mceg/so3_candidate.rst",
+          "sha256": "44067528a00866301bb95fdfbdd95d9cde6dafef227834b7855e1b1e05a3abfe"
+        },
+        {
+          "source": "documents/mceg/tio2_source_review.rst",
+          "sha256": "901df1bb5145a04afe536e52f2378246e3f5946039add7f36858b15d6e947747"
+        },
+        {
+          "source": "src/exogibbs/data/FastChem4/element_abundances/asplund_2021.dat",
+          "sha256": "06d13aad90e576147bececd1210e27b4fd525ee17ddb1721a0ec9e8755d407ef"
+        },
+        {
+          "source": "src/exogibbs/data/FastChem4/logK/logK.dat",
+          "sha256": "eda9b9d7e62ccf7398036ee84349bd0a721b779acdc9d191cbf9fe1dd01f619c"
+        },
+        {
+          "source": "src/exogibbs/data/curated/c2h_v1.json",
+          "sha256": "b2df12855bc20a27e3bed06e8ad4d6a421e5f47a8a682d6e3fdd74e3f698de48"
+        },
+        {
+          "source": "src/exogibbs/data/curated/co2_v1.json",
+          "sha256": "dfac2e1ac79ff0c0dadb9010d9f187b7d4a84fd3158916e44cc60e72f94f87ba"
+        },
+        {
+          "source": "src/exogibbs/data/curated/cos_v1.json",
+          "sha256": "0e8c7801440f1951b7f6d7516fb9cfef42fe11b8b0f4de68a5039917daaa72a2"
+        },
+        {
+          "source": "src/exogibbs/data/curated/gas_v1.json",
+          "sha256": "7ff5818ed9fd5dd0ab7787a4137893ef2a72cacc7b249df5b640950e93b00a38"
+        },
+        {
+          "source": "src/exogibbs/data/curated/h2o_v1.json",
+          "sha256": "6f79a001d34b1b107a34db322d642f0210ae6218b4f659be1cd8b193cbb1d6d6"
+        },
+        {
+          "source": "src/exogibbs/data/curated/ho2_v1.json",
+          "sha256": "de1050836d2adfb0853594fb3c7f25253af758a9c35f40458baa32737bbf534b"
+        },
+        {
+          "source": "src/exogibbs/data/curated/kh_v1.json",
+          "sha256": "d808d0b1e5f65fabcb09759c0961b5974d2de99e7d208b914dc6a73169f52328"
+        },
+        {
+          "source": "src/exogibbs/data/curated/oh_v1.json",
+          "sha256": "f393ed490972af06f39d7804f53a68777967c7e91fda1e8da1ed713faaccd081"
+        },
+        {
+          "source": "src/exogibbs/data/curated/tio_v1.json",
+          "sha256": "52311c1ad348dc0098a34c17cfced9a175ff0b551bcbfc3819292271762c27d1"
+        },
+        {
+          "source": "tests/data/validation/c2n2_candidate/20261106/candidate.json",
+          "sha256": "52700f2299de70132cfc28ccfa67fcb1ba4fdb1dc4f9c976bace36cf538712d1"
+        },
+        {
+          "source": "tests/data/validation/c3_source_review/20261102/C-003.txt",
+          "sha256": "df9d51b1fd89984f5c7bce53fb445d34aa688209d15a228c396ed52b793d27d4"
+        },
+        {
+          "source": "tests/data/validation/c3_source_review/20261102/nasa_selected_records.txt",
+          "sha256": "f90ba2908303460a2885377f59549c78d7f6132efd662f17824d0b070ce56b9e"
+        },
+        {
+          "source": "tests/data/validation/c4_source_review/20261103/README.rst",
+          "sha256": "583d045e6ab88e0e3db63048e8dbbdb0a3c1093cc178b330c93c8ee95a68ff60"
+        },
+        {
+          "source": "tests/data/validation/c4_source_review/20261103/comparison.json",
+          "sha256": "68320873fcbdb1046fa53b96997f948f3466b3a92b080e94aade3237ef3f752c"
+        },
+        {
+          "source": "tests/data/validation/c4_source_review/20261103/janaf_c4_nodes.json",
+          "sha256": "2f8f4bb1d79ca3449047a174396f9c535543747438b6eab8dbb3b0695623e394"
+        },
+        {
+          "source": "tests/data/validation/c4_source_review/20261103/nasa-c4.txt",
+          "sha256": "51273a2d8f3f331c95724e10e182418c7cdef4c5a1c96f0d10eaa71e76067962"
+        },
+        {
+          "source": "tests/data/validation/c4_source_review/20261103/sources.json",
+          "sha256": "fb09f4e7202df133bcdc441b671c051ff32836a5775c44153e8be30b3511307a"
+        },
+        {
+          "source": "tests/data/validation/ch2o_candidate/20261105/candidate.json",
+          "sha256": "89f9657071dc4873ba06162647a675a2940354dd776f7b8e4570d01d5a42ff2f"
+        },
+        {
+          "source": "tests/data/validation/cs2_candidate/20261105/candidate.json",
+          "sha256": "230e6b9fa208807c639056e6f7eaadc0a84d5d5965848cadb0907480ae6fecb8"
+        },
+        {
+          "source": "tests/data/validation/cs_candidate/20261105/candidate.json",
+          "sha256": "3549d19958a1a47c27bc03df668036c5d7c6d795ca854a4ac3b707e0e8e0a26f"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/ions.npz",
+          "sha256": "5b7f4bfe6aca3e5e69e7ec84afdcacf9585430c96efb15e9c2db82d485e9ff49"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/receipt.json",
+          "sha256": "08e9a07dc13b644e55a2a16a8dee6bd320ae4ba06e06c5011c4c37a817529385"
+        },
+        {
+          "source": "tests/data/validation/curated_default_adoption/20261102/ions.npz",
+          "sha256": "d69f27dd28510af63d9c7b6a1fef6f9235a1ea710a35d422fc4255f92998f749"
+        },
+        {
+          "source": "tests/data/validation/curated_fastchem4_comparison/20261106/inputs.json",
+          "sha256": "36e1559139f24fd7788ce1519e8e5a0f1da5dccbf39fcbb1429255d485f2a5bb"
+        },
+        {
+          "source": "tests/data/validation/gas_source_comparison/baseline-001/comparison.json",
+          "sha256": "eb84560b0e9ba99d70105f905174f2ff0ced8078a9e7a7755cf618e28647655c"
+        },
+        {
+          "source": "tests/data/validation/gas_source_comparison/baseline-001/inputs.json",
+          "sha256": "90380ae7d3f8b3c03be534f205139d9ddc050eae6d93cf44ae6fdfb4c4e33385"
+        },
+        {
+          "source": "tests/data/validation/h2o2_candidate/20261105/candidate.json",
+          "sha256": "812cb100f2b56cff881a2fd9328fd0812e0c7e29c2268ab2b3fd09eedb89a435"
+        },
+        {
+          "source": "tests/data/validation/n2o3_candidate/20261105/candidate.json",
+          "sha256": "851bfb62c07fe86051eba0520ed5dbc088f0baec7160ff4fd8c4ae8d14f5897f"
+        },
+        {
+          "source": "tests/data/validation/oh_source_review/20261105/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/O-011.txt",
+          "sha256": "862d4855c61c24c3b9968287dfe65a3bd371f362438e156cd702ce79bb8009a2"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/S-006.txt",
+          "sha256": "a85fdb5db4289f30ef7a39f951c1bc79b79e843c7522d4310ce1a27bcc89ce9a"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/comparison.json",
+          "sha256": "8c1b94fb7e5ac67cba990b378fe6a7c71df30442796cf7cd7ca95e1a95d17da2"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/nasa-s2o.txt",
+          "sha256": "a81474cd9255740d4314c4588a1d1a33086077af1e33182d628dfd6521fd7ec3"
+        },
+        {
+          "source": "tests/data/validation/s2o_source_investigation/20261102/sources.json",
+          "sha256": "d62ec24a5fd3e0ba77571ee3746e80ff892e7e2e77ea5f135b59898c36f838e5"
+        },
+        {
+          "source": "tests/data/validation/s4_source_review/20261105/README.rst",
+          "sha256": "563558c3164e20224d6cc2b57bef5ab5a683e6c9160df2e5bb278ecb5fcd036d"
+        },
+        {
+          "source": "tests/data/validation/s4_source_review/20261105/comparison.json",
+          "sha256": "d351181d91cef6c325c5ba9bd63a7d00f48958e533ffe9ad28465c849e0b6a78"
+        },
+        {
+          "source": "tests/data/validation/s4_source_review/20261105/inputs.json",
+          "sha256": "ece4ada2a9dcf781cb31e4d883858a1a7e768fb6999438777aa2de3ec8f7d53f"
+        },
+        {
+          "source": "tests/data/validation/s4_source_review/20261105/nasa-record.txt",
+          "sha256": "da9026cec495eb4290ab309df3fd3d3a0be419e103dbd4ec425a706851db2ef2"
+        },
+        {
+          "source": "tests/data/validation/s4_source_review/20261105/sources.json",
+          "sha256": "3ff7fe46448ebb4b2faa854313d290848afa8223b25c54a3b0d615aea2c42791"
+        },
+        {
+          "source": "tests/data/validation/s5_source_review/20261103/README.rst",
+          "sha256": "1b5256fb3a06c646a7b20a34346337d35713b5a1cc1d68b2df5d4868db011f6c"
+        },
+        {
+          "source": "tests/data/validation/s5_source_review/20261103/comparison.json",
+          "sha256": "6e03ca97691160c679aedde7ee167fcf8a2749c06927ad1d9f98865f4198e2fd"
+        },
+        {
+          "source": "tests/data/validation/s5_source_review/20261103/janaf_s5_nodes.json",
+          "sha256": "e11d3481f01aaebcc06021f644deb2c82bd5447ec54cebaae8c5a9ae3ce07459"
+        },
+        {
+          "source": "tests/data/validation/s5_source_review/20261103/nasa-s5.txt",
+          "sha256": "d2672ca97576a70aef3fd577397f1ad308d24e8a24082e54b67eaaf472770179"
+        },
+        {
+          "source": "tests/data/validation/s5_source_review/20261103/sources.json",
+          "sha256": "e003253ecb49148e3476e3b73f70926af3a0e3628e51781214f5b446ea69186d"
+        },
+        {
+          "source": "tests/data/validation/s6_source_review/20261105/README.rst",
+          "sha256": "847351ffec6df886dc57944289ff232443e3becb477fc50fa2277074419cd93f"
+        },
+        {
+          "source": "tests/data/validation/s6_source_review/20261105/comparison.json",
+          "sha256": "dabc64e0bca3b864747e5243c9065d987dae4ff77fa84f80da29fb428f2deadc"
+        },
+        {
+          "source": "tests/data/validation/s6_source_review/20261105/inputs.json",
+          "sha256": "eb6e882c225fcc66f4dc422af4eb45cd8033d76cb2ba0b49c909b242f6f9436e"
+        },
+        {
+          "source": "tests/data/validation/s6_source_review/20261105/nasa-record.txt",
+          "sha256": "8bd677b80e36c25434576e61e09d5ee8fd26dba35b4c8a485823ec19bc11bb31"
+        },
+        {
+          "source": "tests/data/validation/s6_source_review/20261105/sources.json",
+          "sha256": "ad76f54768d9b4d153e586018ea06b3af51643c918f4d8cbd6f12ec4d2743d05"
+        },
+        {
+          "source": "tests/data/validation/s8_source_review/20261105/README.rst",
+          "sha256": "5165a094ac33b3a55fbf3e52dd67aae869b43e755c6fc0b4201ba568532f9867"
+        },
+        {
+          "source": "tests/data/validation/s8_source_review/20261105/comparison.json",
+          "sha256": "d467b2071263bb777ba7718aaeb9f73996825bd14adc7f3c555b32a575c63a39"
+        },
+        {
+          "source": "tests/data/validation/s8_source_review/20261105/inputs.json",
+          "sha256": "5df729661795e8305f21cfe90b0d38e08ccf4c8ce489c9663b2567508684166f"
+        },
+        {
+          "source": "tests/data/validation/s8_source_review/20261105/nasa-record.txt",
+          "sha256": "7be5109ff757a3c059a06130d71487d6e4851ce61994ce9e41c1afae9a71224d"
+        },
+        {
+          "source": "tests/data/validation/s8_source_review/20261105/sources.json",
+          "sha256": "552d3d967e7cf5e8ba8ec20aa18824e4495986c344f2911196219daca7ea3af5"
+        },
+        {
+          "source": "tests/data/validation/so3_candidate/20261105/candidate.json",
+          "sha256": "de7993cd5dfdcedecbc2a9e2c80f7ae53ac1975e202c8087002a96115b03eea9"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/O-046.txt",
+          "sha256": "7dd56850c1ce8f2b74327202af8db7a6f4e4f50ee8635ef5982cbdf4aa21c122"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/README.rst",
+          "sha256": "a5350aeba8350b502263dccf5f89d20e78738a8940f9f50ba96c8445d34f7a33"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/Ti-006.txt",
+          "sha256": "66f195c514cbc4378faf2d5d7978015c92230777fb77e0947d7204672879b69d"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/comparison.json",
+          "sha256": "fdc50e31e39630e81c29d261e04e7b4855f3b86567f1e17a4e9f1fceb8d6c3f9"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/inputs.json",
+          "sha256": "59102c2a49eab9d6c0e3ae90cabd2499b5ff9b75a55b6a045ca54fedf6db2596"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/nasa-record.txt",
+          "sha256": "01471b6c054a9dc743e55c35f6b17f7f3a4e365304e0d0ee3edafd8449c09202"
+        },
+        {
+          "source": "tests/data/validation/tio2_source_review/20261106/sources.json",
+          "sha256": "00c3f9c06f04828c583f944d0cc9ffc392dcca85bfa2de6fdeb16b3d3aaa8ad5"
+        },
+        {
+          "source": "tests/data/validation/vo2_equilibrium_impact/20261102/inputs.json",
+          "sha256": "ace0f060563e36875ea4b651abdf0f6736b2cd84813e75fcb8813cd22835a05a"
+        }
+      ]
+    },
+    {
+      "id": "revalidation_links",
+      "kind": "implementation",
+      "summary": "Revalidation links.",
+      "scope": "Recorded file identity only; no fresh calculation or scientific support is inferred.",
+      "sources": [
+        "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "https://github.com/HajimeKawahara/exogibbs/tree/6f3c2b2475c2d977fca062ecee6c49d93618905b",
+        "inspection": "inspected",
+        "note": "Copy recorded artifact digests; ledger-file pins identify the immutable migration baseline. The saved-artifact selection retains the original numerical-data projection; historical Python pins are checked separately."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/vo2_equilibrium_impact/20261102/receipt.json",
+          "sha256": "03d87fb0adcabf8af8dc769f0f48ef690dffa12c04b2a1ed8f43a90d1f978869"
+        }
+      ]
+    }
+  ],
+  "limitations": [],
+  "subjects": [
+    {
+      "id": "current_checkout",
+      "implementation": {
+        "repository": "https://github.com/HajimeKawahara/exogibbs",
+        "revision": "6f3c2b2475c2d977fca062ecee6c49d93618905b",
+        "entry_points": [
+          "tools/curation/co_source_review.py"
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "offline_archive",
+      "scope": "Explicit frozen file identities; no numerical solver is executed."
+    }
+  ],
+  "assessments": []
+}
