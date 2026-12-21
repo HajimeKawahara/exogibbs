@@ -756,6 +756,14 @@ def _head_v2_best_residual_element_potential(
     hcond = jnp.asarray(
         setup.condensate_setup.hvector_func(float(T)), dtype=jnp.float64
     )[support]
+    return _best_residual_element_potential(
+        ag, ac, q, r, qtot, gamma, hcond, b, epsilon
+    )
+
+
+@jax.jit
+def _best_residual_element_potential(ag, ac, q, r, qtot, gamma, hcond, b, epsilon):
+    """Fit and score the five candidates together after host-side thermochemistry."""
     eta = jnp.ones_like(r)
     gas_matrix = ag.T
     gas_rhs = q + gamma - qtot
