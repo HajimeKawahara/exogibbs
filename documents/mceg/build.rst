@@ -11,23 +11,17 @@ The generated pages need only Sphinx's standard Graphviz extension; they do not
 import MCEG, MyST or scientific providers. The existing API documentation may
 still import this package.
 
-Install Graphviz (the ``dot`` executable), this package's documentation extras,
-and a checkout of MCEG containing the ``docs`` command and schema 0.4 Decision
-support (`PR #24 <https://github.com/HajimeKawahara/mceg/pull/24>`_). CI pins
-commit ``d9ed9d7d2f5641707c2dcbcd51404744536f166f``. With sibling checkouts
-and Python 3.10 or newer:
+Install Graphviz (the ``dot`` executable) and use Python 3.11 with the
+same MCEG revision and Pydantic version as the documentation job in CI.
 
 .. code-block:: bash
 
-   python -m pip install -c tools/mceg/constraints.txt -e '.[docs]' -e '../mceg'
+   python -m pip install -e '.[docs]' 'pydantic==2.14.1' \
+       'mceg @ git+https://github.com/HajimeKawahara/mceg.git@fdaba97a38b9acc2834b5ee67b8cb4a6ef622802'
    ./update_doc.sh --with-mceg
 
-The optional record checks and documentation build use
-``tools/mceg/constraints.txt`` to preserve the Pydantic serializer used by the
-archived Decision fingerprints. With Pydantic 2.7.3, boolean Context settings
-such as ``production_adoption: true`` serialize as ``1.0`` in those fingerprints;
-newer versions preserve ``true`` and therefore produce different hashes for the
-same records. Keep this constraint when running ``tests/model_contracts``.
+The ``digest_profile`` in ``mceg/docs.yaml`` preserves the serializer used
+for historical Decision fingerprints.
 
 With ``--with-mceg``, the update script first generates RST, then builds the existing HTML docs.
 To regenerate sources alone, without Sphinx or numerical execution:
@@ -76,40 +70,11 @@ without running numerical gallery examples:
 
    ./update_doc.sh -D plot_gallery=0
 
-Refresh the package graph snapshot
-----------------------------------
+Archived package graph
+-----------------------
 
-The :doc:`package_graph` embeds ``documents/_static/package-graph.html``,
-a self-contained MCEG Viewer export. Sphinx copies this checked-in snapshot
-with the other static assets, so ordinary documentation builds need neither
-Node.js nor a running viewer. Rebuild the snapshot when the bundled catalog
-or its contracts change; the offline evidence tests check their hashes.
-
-The snapshot uses the ExoGibbs v0.8.0 wheel. Standalone HTML export requires
-MCEG Viewer with **Save as HTML**, introduced in MCEG revision
-``e997ace64439a3e111136a84bff520150cf9b371``.
-To refresh it, use an environment containing the intended ExoGibbs release
-and MCEG with its ``graph`` command, then export the complete package catalog::
-
-   mkdir -p results
-   python -m mceg graph --package exogibbs > results/package-graph.json
-
-From the selected MCEG checkout, build and open its viewer::
-
-   cd viewer
-   npm ci
-   npm run build
-   npm run preview
-
-Open ``package-graph.json`` in the viewer, select English, and choose
-**Save as HTML**. Replace ``documents/_static/package-graph.html`` with the
-downloaded file. Keep the Viewer license in
-``documents/_static/package-graph-LICENSE.txt`` and retain the export's
-embedded notices when updating the viewer.
-The graph includes every record in the loaded export, regardless of the
-current search or filters. It does not embed linked papers.
-
-Run the offline snapshot checks and rebuild the manual::
-
-   pytest tests/model_evidence/package_graph_test.py
-   ./update_doc.sh -D plot_gallery=0 -W --keep-going
+The :doc:`package_graph` embeds the self-contained MCEG Viewer export from
+v0.8.0. Sphinx copies the HTML and its license with the static assets. The
+snapshot remains tied to the last release that shipped a package catalog.
+The current catalog is generated from the repository records as described
+above.

@@ -1,10 +1,9 @@
-Package graph
-=============
+Archived v0.8.0 package graph
+==============================
 
-Explore the model contracts, evidence, assessments and follow-ups bundled
-with ExoGibbs. This saved snapshot includes the package catalog's historical
-and current datasets. The :doc:`repository catalog <_generated/catalog>`
-also includes source investigations that are not bundled with the package.
+This interactive snapshot preserves the catalog distributed with ExoGibbs
+v0.8.0. It predates curated gas v3. For the current models and their
+evidence, follow the :doc:`inspection guide <optional_inspection>`.
 
 .. only:: html
 
