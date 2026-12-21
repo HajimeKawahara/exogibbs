@@ -37,6 +37,7 @@ from exogibbs.equilibrium.condensate.support_geometry import (
 
 _INITIALIZER_CAPACITY_FRACTION = float(np.sqrt(np.finfo(np.float64).eps))
 _REDUCED_SUPPORT_NODE_LIMIT = 32
+_DENSE_PROGRESS_WINDOW = 20
 _ACTIVE_SET_CLOSURE_WORK_MULTIPLIER = 8
 _FINITE_BARRIER_HOMOTOPY_CENTRALITY_TOLERANCE = 1.0e-4
 _FINITE_BARRIER_HOMOTOPY_RESIDUAL_TOLERANCE = 1.0e-8
@@ -4821,6 +4822,10 @@ def _normalized_linear_unit_restart_eligibility(
     return True, "finite_function_evaluation_limit"
 
 
+class _DenseStagnation(Exception):
+    """The dense fallback made insufficient progress far from a root."""
+
+
 def _solve_dense_support_once(
     *,
     gas_formula_matrix: np.ndarray,
@@ -4870,7 +4875,12 @@ def _solve_dense_support_once(
         lambda_ = values[u_start + len(current_support) + 1 :]
         return q, amount_scales * u, qtot, lambda_
 
+    evaluations = 0
+    checkpoint = np.inf
+    last_progress = 0
+
     def residual(values: np.ndarray) -> np.ndarray:
+        nonlocal evaluations, checkpoint, last_progress
         q, amounts, qtot, lambda_ = unpack(values)
         with np.errstate(
             over="ignore",
@@ -4892,6 +4902,15 @@ def _solve_dense_support_once(
                     ),
                 ]
             )
+        # Keep the full budget near a root. Far away, require the scaled
+        # residual norm to halve at least once per window of evaluations.
+        evaluations += 1
+        norm = np.linalg.norm(result)
+        if norm <= 1.0 or norm <= 0.5 * checkpoint:
+            checkpoint = norm
+            last_progress = evaluations
+        elif checkpoint > 1.0 and evaluations - last_progress >= _DENSE_PROGRESS_WINDOW:
+            raise _DenseStagnation("Dense residual failed to halve.")
         return result
 
     def jacobian(values: np.ndarray) -> np.ndarray:
@@ -4974,15 +4993,14 @@ def _solve_dense_support_once(
             gtol=1.0e-13,
             max_nfev=call_evaluation_limit,
         )
-    except (FloatingPointError, OverflowError, ValueError) as error:
-        conservative_evaluations = 0
+    except (_DenseStagnation, FloatingPointError, OverflowError, ValueError) as error:
+        stalled = isinstance(error, _DenseStagnation)
+        last_nfev = evaluations if stalled else call_evaluation_limit
         if function_evaluation_budget is not None:
-            function_evaluation_budget.consume(call_evaluation_limit)
-            conservative_evaluations = call_evaluation_limit
+            function_evaluation_budget.consume(last_nfev)
         last_optimizer_success = False
         last_optimizer_status = None
         last_optimizer_message = f"{type(error).__name__}: {error}"
-        last_nfev = conservative_evaluations
         return FixedSupportAttempt(
             support_indices=current_support,
             state=None,
@@ -4996,10 +5014,10 @@ def _solve_dense_support_once(
                 "optimizer_status": last_optimizer_status,
                 "optimizer_message": last_optimizer_message,
                 "function_evaluations": last_nfev,
-                "function_evaluations_conservative": bool(
-                    function_evaluation_budget is not None
+                "function_evaluations_conservative": not stalled,
+                "failure_reason": (
+                    "dense_stagnation" if stalled else "linear_amount_solver_exception"
                 ),
-                "failure_reason": "linear_amount_solver_exception",
             },
         )
     if function_evaluation_budget is not None:
