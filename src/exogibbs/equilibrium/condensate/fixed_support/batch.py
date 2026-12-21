@@ -546,7 +546,19 @@ def _compiled_solver_factory(
             final_kkt_norms=norms,
         )
 
-    return jax.jit(jax.vmap(solve_one))
+    @jax.jit
+    def solve_batch(problems, states):
+        # Keep conditional branches lazy for single layers, including rainout.
+        if problems.gas_formula_matrix.shape[0] == 1:
+            problem, state = jax.tree_util.tree_map(
+                lambda x: x[0], (problems, states)
+            )
+            return jax.tree_util.tree_map(
+                lambda x: x[None], solve_one(problem, state)
+            )
+        return jax.vmap(solve_one)(problems, states)
+
+    return solve_batch
 
 
 def _block_until_ready(tree) -> None:
