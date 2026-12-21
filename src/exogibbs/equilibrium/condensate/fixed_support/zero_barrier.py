@@ -4394,21 +4394,16 @@ def _gas_elemental_capacities(
         raise ValueError(
             "monotone_constraint_row_mask must have one value per element."
         )
-    capacities = np.zeros(gas_formula_matrix.shape[1], dtype=np.float64)
-    for index, column in enumerate(gas_formula_matrix.T):
-        consuming = monotone_rows & (column > 0.0)
-        if not np.any(consuming):
-            continue
-        inventories = target_inventory[consuming]
-        if np.any(inventories <= 0.0):
-            continue
-        candidates = inventories / column[consuming]
-        positive = candidates[
-            np.isfinite(candidates) & (candidates > 0.0)
-        ]
-        if positive.size == candidates.size:
-            capacities[index] = float(np.min(positive))
-    return capacities
+    consuming = monotone_rows[:, None] & (gas_formula_matrix > 0.0)
+    limits = np.full(gas_formula_matrix.shape, np.inf, dtype=np.float64)
+    with np.errstate(over="ignore", invalid="ignore"):
+        np.divide(
+            target_inventory[:, None], gas_formula_matrix, out=limits, where=consuming
+        )
+    # A single invalid bound disqualifies the species, even if others are finite.
+    valid = np.isfinite(limits) & (limits > 0.0)
+    eligible = consuming.any(axis=0) & np.all(~consuming | valid, axis=0)
+    return np.where(eligible, limits.min(axis=0, initial=np.inf), 0.0)
 
 
 def _pivot_rank_one_support_addition(
