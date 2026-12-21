@@ -735,18 +735,20 @@ def test_full_support_permutation_preserves_layer_order(fixed_shape):
     assert bucket.rho_init[:, :2] == pytest.approx(expected)
 
 
-def test_single_layer_matches_first_row_of_batched_solve():
+def test_distinct_layers_match_individual_solves():
     config = _config()
-    bucket = _bucket()
+    bucket = replace(_bucket(), hvector_cond_active=jnp.array([[0.5], [2.0]]))
     problems = _prepared_problem_batch(
         bucket, jnp.ones((1, 1)), budget_relative_floor=1.e-6
     )
     states = _prepared_original_state_batch(bucket, problems, config)
     solve = _compiled_solver_factory(config, False)
     batch = solve(problems, states)
-    single = solve(*jax.tree_util.tree_map(lambda x: x[:1], (problems, states)))
-    for actual, expected in zip(
-        jax.tree_util.tree_leaves(single), jax.tree_util.tree_leaves(batch)
-    ):
-        assert actual.shape == expected[:1].shape
-        assert jnp.allclose(actual, expected[:1], rtol=1.e-10, atol=1.e-12)
+    for index in range(2):
+        row = slice(index, index + 1)
+        single = solve(*jax.tree_util.tree_map(lambda x: x[row], (problems, states)))
+        for actual, expected in zip(
+            jax.tree_util.tree_leaves(single), jax.tree_util.tree_leaves(batch)
+        ):
+            assert actual.shape == expected[row].shape
+            assert jnp.allclose(actual, expected[row], rtol=1.e-10, atol=1.e-12)
