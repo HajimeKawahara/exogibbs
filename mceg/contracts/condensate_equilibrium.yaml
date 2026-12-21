@@ -5,7 +5,7 @@ model:
   description: Phase selection proposes a support. The full zero-barrier system determines acceptance.
   implementation: &implementation
     repository: https://github.com/HajimeKawahara/exogibbs
-    revision: 5e48dcd00c1736e2d31a38805908b6fbafdf0913
+    revision: 9eb9f51ce20643f826b264e937f062cf9b21df18
     entry_points:
     - exogibbs.api.condensate.solve
     - src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py:zero_barrier_residuals
@@ -59,22 +59,23 @@ evidence:
   summary: >-
     The two tables passed all 14 cold starts each. The suite also checked the analytic
     pressure derivative from unit scale to 1e-20, support order, single-layer batching,
-    trace Mg, the finite-barrier filter and dense fallback termination.
+    trace Mg, the finite-barrier filter, dense fallback termination, gas scan reuse,
+    independent layer results, element-potential fitting and gas capacity bounds.
   scope: Numerical checks at the recorded inputs only. The receipt reports the largest scaled residual per table and row type.
   sources:
   - tests/data/validation/condensate_equilibrium/receipt.json
-  - mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json
-  - mceg/trials/43f89fb1d9d04f32a54fde63bff59028/finish.json
+  - mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json
+  - mceg/trials/c3471bd92e4749f1b6aef5624de9d973/finish.json
   - mceg/products/condensate_equilibrium.json
   artifacts:
   - source: tests/data/validation/condensate_equilibrium/receipt.json
-    sha256: 08dd93dc4af5513bbecb876cb4681cf901ad4d4154b5dfd8c6378cfdd15ec300
-  - source: mceg/trials/43f89fb1d9d04f32a54fde63bff59028/start.json
-    sha256: f688a7b765f2cf6f61a03cc3787bea2471a48991b8012b84e6cf3acfea6d2f65
-  - source: mceg/trials/43f89fb1d9d04f32a54fde63bff59028/finish.json
-    sha256: d36aa5548216580723a7215cf2dd3397d620a47675b17bb5216f835eddcdca43
+    sha256: 9acc72fabcaf1de2db43b4f17b83658b223682dee100d26e1ace395b84450f4c
+  - source: mceg/trials/c3471bd92e4749f1b6aef5624de9d973/start.json
+    sha256: 4a36a6575daefff5836c01f5d3fc0addeb5a725e0139761cbdb69d881c63f87f
+  - source: mceg/trials/c3471bd92e4749f1b6aef5624de9d973/finish.json
+    sha256: b725578b650de1233710a094091f42735db839a50f9a45e1969ac9c832cf2cb8
   - source: mceg/products/condensate_equilibrium.json
-    sha256: 24e842de462e6c26b753ccfdb6b83bda7197f2c422407d1961559ed83167f548
+    sha256: e7467b923e2904809bf6039f58caa0c276987ac4f81c71b5bc867669454ec34b
   provenance:
     role: primary
     location: The trial start, finish and receipt identify the exact test selection, inputs and observed residuals.
@@ -95,11 +96,12 @@ subjects:
   implementation: *implementation
   selected_files:
     src/exogibbs/equilibrium/condensate/fixed_support/autodiff.py: b02ed387d7ec0e06c16ab6f6151a22b64550aaeb5a742edb27463b026ca627cf
-    src/exogibbs/equilibrium/condensate/fixed_support/batch.py: 2aea89cfed8106d92a19ddbb1db3193cae1d901787d97b7e7ea71194526aea7b
-    src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py: 60e2c4112f543a5c3ac5657d502f8215b717fcc4749643f3cd6b1ab3f002760c
-    src/exogibbs/equilibrium/condensate/lifecycle.py: fa4b3addd9977d37bdaa25e70c7cdeccebf988b2c24bdf96fad06310fe579485
+    src/exogibbs/equilibrium/condensate/fixed_support/batch.py: 16d415f2bb0a7c382bbf04175b18731fc97af2af8e44be9a9dd6aa06eded2cdd
+    src/exogibbs/equilibrium/condensate/fixed_support/zero_barrier.py: 688d4c36072a9bc6cb164d2de2341425564ff175bd81da9b9b69e50b04fc2bd2
+    src/exogibbs/equilibrium/condensate/lifecycle.py: c21bf62ea02eff6731d7e58e0188e2ed56c78d1b5c4e501022b009facf90b7cb
     src/exogibbs/equilibrium/condensate/policy.py: 81015e7daf7f93ec8199a974f84df3e0fb61c41da1310b2459faf71a7a0235d9
     src/exogibbs/equilibrium/gas/kernel/solver.py: b27dc40e2da0a8153d62bc07429c95221f4f567803dfa653a59f05274485e76e
+    src/exogibbs/equilibrium/gas/profile.py: 030aee5e3ecbfdabe7cb8e724c235b565e38d82c5f56c05cf353214155fbcf9f
 contexts:
 - id: cpu
   scope: Double precision on CPU with one BLAS thread. The trial records the command and selected inputs.

@@ -1,6 +1,8 @@
 """Profile scheduling for gas-only equilibrium."""
 
-from typing import Callable, Dict, Literal, Mapping, Optional, Tuple, Union
+from collections import OrderedDict
+from numbers import Real
+from typing import Callable, Literal, Mapping, Optional, Tuple, Union
 
 import jax
 import jax.numpy as jnp
@@ -30,10 +32,7 @@ ProfileMethod = Literal[
     "scan_hot_from_bottom",
 ]
 
-_PROFILE_SCAN_BODY_CACHE: Dict[
-    Tuple[int, int, float, int, int, int, bool],
-    Callable,
-] = {}
+_PROFILE_SCAN_BODY_CACHE: OrderedDict[tuple, Callable] = OrderedDict()
 
 
 def resolve_profile_method(
@@ -51,30 +50,33 @@ def resolve_profile_method(
 
 def _get_profile_scan_body(
     setup: ChemicalSetup,
-    b: Array,
     reference_pressure: float,
     options: EquilibriumOptions,
     initializer: Optional[EquilibriumInitializer],
     lnphi_func: Optional[LogFugacityCoefficientFunction],
     return_diagnostics: bool,
 ) -> Callable:
+    # Never retain array-valued tolerances or tracers in the static cache.
+    cacheable = isinstance(options.epsilon_crit, Real) and isinstance(
+        options.max_iter, int
+    )
     key = (
         id(setup),
-        id(b),
         float(reference_pressure),
-        id(options),
+        options,
         id(initializer or DEFAULT_INITIALIZER),
         id(lnphi_func),
         return_diagnostics,
     )
-    cached = _PROFILE_SCAN_BODY_CACHE.get(key)
+    cached = _PROFILE_SCAN_BODY_CACHE.get(key) if cacheable else None
     if cached is not None:
+        _PROFILE_SCAN_BODY_CACHE.move_to_end(key)
         return cached
 
     species_count = int(setup.formula_matrix.shape[1])
 
     def resolve_scheduled_init(carry, temperature, pressure, use_seed):
-        ln_nk_previous, ln_ntot_previous = carry
+        ln_nk_previous, ln_ntot_previous, b = carry
         scheduled_init = resolve_initial_guess(
             initializer,
             EquilibriumInitRequest(
@@ -104,6 +106,8 @@ def _get_profile_scan_body(
         )
 
     def scan_body(carry, tp_pair):
+        # Keep abundances dynamic so the same scan works for different inventories.
+        _, _, b = carry
         temperature, pressure, use_seed = tp_pair
         solver_init = resolve_scheduled_init(
             carry,
@@ -124,9 +128,12 @@ def _get_profile_scan_body(
         )
         result = output[0] if return_diagnostics else output
         next_total = jnp.log(jnp.clip(result.ntot, 1.0e-300))
-        return (result.ln_n, next_total), output
+        return (result.ln_n, next_total, b), output
 
-    _PROFILE_SCAN_BODY_CACHE[key] = scan_body
+    if cacheable:
+        _PROFILE_SCAN_BODY_CACHE[key] = scan_body
+        if len(_PROFILE_SCAN_BODY_CACHE) > 32:
+            _PROFILE_SCAN_BODY_CACHE.popitem(last=False)
     return scan_body
 
 
@@ -216,7 +223,6 @@ def equilibrium_profile(
     ln_nk_init, ln_ntot_init = prepare_init(first_init, b, species_count)
     scan_body = _get_profile_scan_body(
         setup,
-        b,
         Pref,
         active_options,
         initializer,
@@ -224,18 +230,15 @@ def equilibrium_profile(
         return_diagnostics,
     )
     use_seed = jnp.arange(temperatures_input.shape[0]) == 0
+    _, output = lax.scan(
+        scan_body,
+        (ln_nk_init, ln_ntot_init, b),
+        (temperatures_input, pressures_input, use_seed),
+    )
     if return_diagnostics:
-        _, (result_sequence, diagnostic_sequence) = lax.scan(
-            scan_body,
-            (ln_nk_init, ln_ntot_init),
-            (temperatures_input, pressures_input, use_seed),
-        )
+        result_sequence, diagnostic_sequence = output
     else:
-        _, result_sequence = lax.scan(
-            scan_body,
-            (ln_nk_init, ln_ntot_init),
-            (temperatures_input, pressures_input, use_seed),
-        )
+        result_sequence = output
         diagnostic_sequence = None
 
     if method == "scan_hot_from_bottom":

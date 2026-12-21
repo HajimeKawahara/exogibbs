@@ -333,6 +333,22 @@ def test_head_v2_element_potential_uses_fugacity_corrected_gamma() -> None:
     )
 
 
+def test_element_potential_fits_active_support_and_current_pressure() -> None:
+    setup = _fake_setup()
+    gas = jnp.asarray([0.4, 0.6])
+    for pressure in (1.0, 2.0):
+        potential = _lifecycle._head_v2_best_residual_element_potential(
+            setup=setup, T=900.0, P=pressure, Pref=1.0,
+            b=gas + jnp.array([0.1, 0.0]),
+            support_indices=(0,), support_amounts=(0.1,),
+            gas_ln_n=jnp.log(gas), total_gas_log_amount=jnp.asarray(0.0),
+            epsilon=math.log(0.1),
+        )
+        # H has both a gas target and a solid target of -1. O is gas only.
+        expected = [(math.log(0.4 * pressure) - 1.0) / 2, math.log(0.6 * pressure)]
+        np.testing.assert_allclose(potential, expected, atol=1.e-10)
+
+
 def test_amount_gauge_scale_and_initializer_normalization() -> None:
     setup = SimpleNamespace(elements=("H", "O", "e-"))
     scale = _lifecycle._inventory_amount_gauge_scale(

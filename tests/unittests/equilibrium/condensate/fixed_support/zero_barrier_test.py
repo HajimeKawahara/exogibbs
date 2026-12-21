@@ -701,6 +701,16 @@ def test_normalized_linear_domain_accepts_signed_exact_zero_row() -> None:
     assert result == (True, "eligible")
 
 
+@pytest.mark.parametrize("invalid", [0.0, -1.0, np.inf, np.nan])
+def test_gas_capacities_require_valid_limits_for_every_consumed_element(invalid):
+    # The columns consume no elements, two valid elements, and one invalid element.
+    formula = np.asarray([[0., 8., 1.], [0., 1., 0.], [0., 0., 1.]])
+    capacities = zero_barrier._gas_elemental_capacities(
+        formula, np.asarray([4.0, 1.0, invalid]), np.ones(3, dtype=bool)
+    )
+    np.testing.assert_array_equal(capacities, [0.0, 0.5, 0.0])
+
+
 def test_gas_capacities_ignore_signed_constraint_rows() -> None:
     target = np.asarray([1.0, 0.0])
     formula = np.asarray([[1.0, 1.0], [1.0, -1.0]])

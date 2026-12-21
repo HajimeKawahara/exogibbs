@@ -556,7 +556,13 @@ def _compiled_solver_factory(
             return jax.tree_util.tree_map(
                 lambda x: x[None], solve_one(problem, state)
             )
-        return jax.vmap(solve_one)(problems, states)
+        # On CPU, keep each layer's stopping conditions and branches lazy.
+        return jax.lax.platform_dependent(
+            problems,
+            states,
+            cpu=lambda p, s: jax.lax.map(lambda pair: solve_one(*pair), (p, s)),
+            default=jax.vmap(solve_one),
+        )
 
     return solve_batch
 

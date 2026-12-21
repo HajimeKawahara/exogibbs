@@ -7,9 +7,9 @@ retain their original paths and hashes; the curation guide explains their
 separate verification at the recorded Git revision.
 
 The [condensate equilibrium contract](contracts/condensate_equilibrium.yaml)
-uses schema 0.6. The [trial](trials/43f89fb1d9d04f32a54fde63bff59028/start.json)
-pins 27 inputs and records the command that generated the
-[receipt](../tests/data/validation/condensate_equilibrium/receipt.json) for 122 regressions,
+uses schema 0.6. The [trial](trials/c3471bd92e4749f1b6aef5624de9d973/start.json)
+pins 31 inputs and records the command that generated the
+[receipt](../tests/data/validation/condensate_equilibrium/receipt.json) for 335 regressions,
 including 28 FastChem4 cold starts. The charge correction applies to
 monovalent ions with neutral condensates. Physical accuracy remains open.
 
