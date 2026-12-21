@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from exogibbs.equilibrium.condensate.fixed_support.filter import (
+    accept_to_current,
     add_margin_adjusted_entry,
     empty_filter,
     reset_from_sequential_rejection_history,
@@ -33,6 +34,7 @@ from exogibbs.equilibrium.condensate.fixed_support.types import (
     TerminalStatus,
     TrialRejectionReason,
 )
+from exogibbs.equilibrium.condensate.policy import fixed_support_v2_production_policy
 
 jax.config.update("jax_enable_x64", True)
 
@@ -257,3 +259,18 @@ def test_normal_step_selects_first_acceptable_current_origin_trial():
     )
     assert int(compiled.selection.selected_index) == first
     assert float(compiled.selection.selected_alpha) == pytest.approx(float(alpha))
+
+
+def test_gibbs_decrease_cannot_buy_unbounded_constraint_violation():
+    # First trial would raise the condensed amount to 275 times its capacity.
+    acceptable, _, _, within_limit = accept_to_current(
+        trial_phi=jnp.array([-36632., -120.]),
+        trial_theta=jnp.array([274., 1.1]),
+        alphas=jnp.array([1. / 128, 1. / 4096]),
+        linearized_objective_change=jnp.array([-620., -19.]),
+        current_phi=-107.,
+        current_theta=0.8,
+        initial_theta=0.8,
+        config=fixed_support_v2_production_policy().solver_config.filter,
+    )
+    np.testing.assert_array_equal(acceptable & within_limit, [False, True])
