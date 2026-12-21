@@ -471,6 +471,7 @@ def _solver_log_state_from_condensate_init(
     return PreparedFixedSupportV2LayerState(
         ln_nk=gas_ln_n,
         ln_mk=jnp.log(jnp.maximum(support_amounts, 1.0e-300)),
+        in_support_order=True,
         ln_ntot=jnp.log(jnp.asarray(gas_ntot, dtype=jnp.float64)),
         element_potential=element_potential,
         rho=rho,
@@ -936,6 +937,7 @@ def _head_v2_prepared_buckets(
         PreparedFixedSupportV2LayerState(
             ln_nk=state.gas_ln_n,
             ln_mk=state.condensate_log_amounts,
+            in_support_order=True,
             ln_ntot=state.total_gas_log_amount,
             element_potential=state.element_potential,
         )

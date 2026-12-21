@@ -120,6 +120,8 @@ class PreparedFixedSupportV2LayerState:
     element_potential: Any | None = None
     rho: Any | None = None
     barrier_epsilon: Any | None = None
+    # Full support can be a permutation of the catalog. Length alone is ambiguous.
+    in_support_order: bool = False
 
 
 def _pad_leading_axis(values, capacity: int):
@@ -139,10 +141,13 @@ def _support_ordered_values(
     *,
     catalog_count: int,
     name: str,
+    in_support_order: bool,
 ):
     values = jnp.asarray(values, dtype=jnp.float64)
     if values.ndim != 1:
         raise ValueError(f"{name} must be one-dimensional.")
+    if in_support_order and values.shape[0] == support_array.shape[0]:
+        return values
     if values.shape[0] == catalog_count:
         return values[support_array]
     if values.shape[0] != support_array.shape[0]:
@@ -218,6 +223,7 @@ def _prepare_fixed_shape_bucket(
             support_array,
             catalog_count=catalog_count,
             name="ln_mk",
+            in_support_order=state.in_support_order,
         )
         ln_mk = jnp.zeros(
             (fixed_shape.support_capacity,), dtype=jnp.float64
@@ -251,6 +257,7 @@ def _prepare_fixed_shape_bucket(
                 support_array,
                 catalog_count=catalog_count,
                 name="rho",
+                in_support_order=state.in_support_order,
             )
             rho_rows.append(
                 jnp.zeros(
@@ -429,20 +436,18 @@ def prepare_fixed_support_v2_buckets(
         for layer_index in layer_indices:
             state = init_states[layer_index]
             ln_nk = jnp.asarray(state.ln_nk, dtype=jnp.float64)
-            ln_mk = jnp.asarray(state.ln_mk, dtype=jnp.float64)
             ln_ntot = jnp.asarray(state.ln_ntot, dtype=jnp.float64)
             if ln_nk.ndim != 1:
                 raise ValueError("ln_nk must be one-dimensional.")
             if ln_ntot.ndim != 0:
                 raise ValueError("ln_ntot must be scalar.")
-            if ln_mk.ndim != 1:
-                raise ValueError("ln_mk must be one-dimensional.")
-            if ln_mk.shape[0] == formula_matrix_cond.shape[1]:
-                ln_mk = ln_mk[support_array]
-            elif ln_mk.shape[0] != support_array.shape[0]:
-                raise ValueError(
-                    "ln_mk must have full condensate length or support length."
-                )
+            ln_mk = _support_ordered_values(
+                state.ln_mk,
+                support_array,
+                catalog_count=formula_matrix_cond.shape[1],
+                name="ln_mk",
+                in_support_order=state.in_support_order,
+            )
             ln_nk_init.append(ln_nk)
             ln_mk_init.append(ln_mk)
             ln_ntot_init.append(ln_ntot)
@@ -465,15 +470,13 @@ def prepare_fixed_support_v2_buckets(
             if state.rho is None:
                 have_rho = False
             else:
-                rho = jnp.asarray(state.rho, dtype=jnp.float64)
-                if rho.ndim != 1:
-                    raise ValueError("rho must be one-dimensional.")
-                if rho.shape[0] == formula_matrix_cond.shape[1]:
-                    rho = rho[support_array]
-                elif rho.shape[0] != support_array.shape[0]:
-                    raise ValueError(
-                        "rho must have full condensate length or support length."
-                    )
+                rho = _support_ordered_values(
+                    state.rho,
+                    support_array,
+                    catalog_count=formula_matrix_cond.shape[1],
+                    name="rho",
+                    in_support_order=state.in_support_order,
+                )
                 rho_init.append(rho)
 
             if state.barrier_epsilon is None:
