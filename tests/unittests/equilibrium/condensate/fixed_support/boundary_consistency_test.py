@@ -313,20 +313,22 @@ def test_zero_budget_cannot_hide_forbidden_gas_or_net_charge(
     assert audit["budget_scaled_max_abs"] == pytest.approx(expected_error)
 
 
-def test_neutral_dual_seed_is_refined_with_all_charged_species():
+def test_neutral_dual_seed_is_refined_with_all_charged_species() -> None:
     # A, A+, electron, B. Neutral equilibrium predicts x_A = 1/4.
     # Restoring the ions changes the gas total and the amount of solid A.
     ag = np.array([[1., 1., 0., 0.], [0., 0., 0., 1.], [0., -1., 1., 0.]])
+    source = -np.log([0.25, 0.2, 0.05, 0.5])
+    potential = np.array([0.5, 0., 0.])
     result = zero_barrier.polish_zero_barrier_active_support(
         gas_formula_matrix=ag,
         condensate_formula_matrix_full=np.array([[1.], [0.], [0.]]),
         target_inventory=np.array([0.95, 0.5, 0.]),
-        gas_standard_source=-np.log([0.25, 0.20, 0.05, 0.5]),
+        gas_standard_source=source,
         condensate_standard_source_full=np.zeros(1),
-        gas_log_amounts_init=np.log([0.4, 0.05, 0.05, 0.5]),
+        gas_log_amounts_init=ag.T @ potential - source,
         condensate_amounts_init=np.zeros(1),
         total_gas_log_amount_init=0.,
-        element_potential_init=np.array([0.5, 0., 0.]),
+        element_potential_init=potential,
         support_indices=(),
     )
     oracle = result.report["zero_barrier_dual_support_oracle"]

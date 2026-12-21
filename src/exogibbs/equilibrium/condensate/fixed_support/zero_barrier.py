@@ -229,12 +229,23 @@ def _select_support_with_zero_barrier_dual(
         else np.zeros(ag_full.shape[1], dtype=bool)
     )
     if charge_row is not None:
-        # A closed, small support can go straight to the signed solve.
-        # Preserve its current face, especially for trace inventories.
+        # Only project a stationary gas seed. A failed interior-point
+        # step can leave incompatible potentials on a trace-element face.
+        mismatch = (
+            q_initial_full + gamma_full - total_gas_log_amount_init
+            - ag_full.T @ lambda_initial_full
+        )
+        if np.max(np.abs(mismatch)) > stationarity_tolerance:
+            base_report["skip_reason"] = "nonstationary_signed_gas_seed"
+            return failed("ineligible_initializer")
+        # Preserve a small face with no unstable inactive phase. Projecting
+        # it can discard trace condensates before the signed solve.
+        occupied = amounts_initial_full > 0.0
         driving = hcond_full - ac_full.T @ lambda_initial_full
-        occupied = amounts_initial_full > 0
-        if (np.count_nonzero(occupied) <= np.count_nonzero(positive_rows)
-                and np.all(driving[valid_mask & ~occupied] >= -support_closure_tolerance)):
+        if (
+            np.count_nonzero(occupied) <= np.count_nonzero(positive_rows)
+            and np.all(driving[valid_mask & ~occupied] >= -support_closure_tolerance)
+        ):
             base_report["skip_reason"] = "signed_support_already_closed"
             return failed("initializer_not_needed")
         # Propose phases using only neutral species. The full signed
@@ -309,8 +320,11 @@ def _select_support_with_zero_barrier_dual(
     initial_shift = 0.0
     # For a neutral projection, keep the gas potential near its pressure
     # boundary. A uniform shift can suppress every gas by hundreds of decades.
-    if (charge_row is None and np.all(gas_atoms > 0.0)
-            and np.all(condensate_atoms > 0.0)):
+    if (
+        charge_row is None
+        and np.all(gas_atoms > 0.0)
+        and np.all(condensate_atoms > 0.0)
+    ):
         initial_shift = max(
             0.0,
             float(logsumexp(ag.T @ lambda_reference - gamma) / np.min(gas_atoms)),
@@ -1380,8 +1394,12 @@ def _monovalent_charge_row(ag, ac, target):
         return None
     row = int(rows[0])
     z = ag[row]
-    if (target[row] != 0 or np.any(ac[row] != 0)
-            or not np.all((z == 0) | (np.abs(z) == 1)) or not np.any(z > 0)):
+    if (
+        target[row] != 0
+        or np.any(ac[row] != 0)
+        or not np.all((z == 0) | (np.abs(z) == 1))
+        or not np.any(z > 0)
+    ):
         return None
     return row
 
@@ -1754,10 +1772,11 @@ def _solve_normalized_support_once(
     support_indices: Sequence[int],
     budget_scale: np.ndarray,
     max_function_evaluations: int,
+    budget_tolerance: float = 1.0e-8,
     variable_scaling: str = "initializer_relative",
     function_evaluation_budget: _FunctionEvaluationBudget | None = None,
 ) -> FixedSupportAttempt:
-    """Solve the requested support once in normalized linear coordinates."""
+    """Solve the requested support in normalized linear coordinates."""
 
     ag = gas_formula_matrix
     ac_full = condensate_formula_matrix_full
@@ -1905,18 +1924,43 @@ def _solve_normalized_support_once(
     variable_scale = _normalized_linear_variable_scale(
         x0, variable_scaling
     )
-    try:
-        optimization = _least_squares_with_scipy_overflow_guard(
+
+    def optimize(initial, limit):
+        return _least_squares_with_scipy_overflow_guard(
             residual,
-            x0,
+            initial,
             jac=jacobian,
             method="trf",
             x_scale=variable_scale,
             ftol=1.0e-13,
             xtol=1.0e-13,
             gtol=1.0e-13,
-            max_nfev=call_evaluation_limit,
+            max_nfev=limit,
         )
+
+    try:
+        optimization = optimize(x0, call_evaluation_limit)
+        evaluations = int(optimization.nfev)
+        remaining = call_evaluation_limit - evaluations
+        row = _monovalent_charge_row(ag, ac_full, target)
+        if row is not None and optimization.success and remaining > 0:
+            # Correcting trace charge can move a trace element off budget.
+            # Refine on this same face before authorizing any phase drop.
+            lam, qtot, _, _, _, log_x, _, gas = gas_state(optimization.x)
+            q, lam = _balance_charge(ag, ac_full, target, qtot + log_x, lam)
+            with np.errstate(over="ignore", invalid="ignore"):
+                balanced = np.exp(q)
+                change = budget_scale * (ag @ (balanced - gas))
+            if np.max(np.abs(change)) > budget_tolerance:
+                budget_scale = budget_scale.copy()
+                ions = np.abs(ag[row]) @ balanced
+                budget_scale[row] = max(
+                    budget_scale[row], 1.0 / max(ions, 1.0e-300)
+                )
+                restart = optimization.x.copy()
+                restart[:element_count] = lam
+                optimization = optimize(restart, remaining)
+                evaluations += int(optimization.nfev)
     except (FloatingPointError, OverflowError, ValueError) as error:
         conservative_evaluations = 0
         if function_evaluation_budget is not None:
@@ -1941,7 +1985,7 @@ def _solve_normalized_support_once(
             },
         )
     if function_evaluation_budget is not None:
-        function_evaluation_budget.consume(int(optimization.nfev))
+        function_evaluation_budget.consume(evaluations)
     (
         lambda_,
         qtot,
@@ -1962,7 +2006,7 @@ def _solve_normalized_support_once(
         optimizer_success=bool(optimization.success),
         optimizer_status=int(optimization.status),
         optimizer_message=str(optimization.message),
-        function_evaluations=int(optimization.nfev),
+        function_evaluations=evaluations,
         amount_scales=amount_scales,
         report={
             "support_indices": current_support,
@@ -1970,7 +2014,7 @@ def _solve_normalized_support_once(
             "optimizer_success": bool(optimization.success),
             "optimizer_status": int(optimization.status),
             "optimizer_message": str(optimization.message),
-            "function_evaluations": int(optimization.nfev),
+            "function_evaluations": evaluations,
             "cost": float(optimization.cost),
             "optimality": float(optimization.optimality),
             "reduced_variable_count": int(optimization.x.size),
@@ -2047,6 +2091,7 @@ def _solve_normalized_gas_reduced_linear_support(
             support_indices=current_support,
             budget_scale=budget_scale,
             max_function_evaluations=max_function_evaluations,
+            budget_tolerance=budget_tolerance,
             variable_scaling=variable_scaling,
             function_evaluation_budget=function_evaluation_budget,
         )
