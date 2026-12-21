@@ -15,7 +15,7 @@ from ._phosphorus_test_data import synthetic_data
 
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDY = runpy.run_path(str(ROOT / "mceg/reviews/phosphorus_cold_20261030.py"))
+STUDY = runpy.run_path(str(ROOT / "tools/curation/phosphorus_cold_20261030.py"))
 
 
 @pytest.fixture

@@ -1,6 +1,69 @@
 Release notes
 =============
 
+v0.9.0
+------
+
+**Repeated equilibrium calculations are faster, and the default curated gas
+data have changed.** If you compare new runs with v0.8.0, choose the gas
+dataset explicitly before comparing abundances.
+
+Which gas data should I use?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The default ``exogibbs.presets.curated.chemsetup`` now uses
+``curated-gas-v3``. To keep the thermochemistry used by v0.8.0, change the
+import in your existing script.
+
+.. code-block:: python
+
+   from exogibbs.presets.curated_v2 import chemsetup
+
+   chem = chemsetup()
+
+Use ``curated_v3`` to pin the new data. Both versions cover **1500–4000 K**
+with a 1 bar standard pressure and the same species and elemental budgets.
+For an exact replay of an old run, also keep the original solver version
+and numerical environment.
+
+Gas v3 updates formation energies for CS, CS2, SO3, CH2O and H2O2. It also
+replaces the temperature-dependent model for N2O3, whose high-temperature
+accuracy remains uncertain. In the solar composition example at 1500 K
+and 1 bar with ions, the CH2O mole fraction falls from 3.49 × 10⁻¹⁰ to
+2.08 × 10⁻¹⁰. See the :doc:`comparison and data sources <mceg/curated_gas_v3_adoption>`.
+
+Where do calculations run faster?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Gas profiles can reuse compiled calculations when you vary elemental
+abundances. For profiles with condensates, each CPU layer can stop as soon
+as it converges. Accelerators keep processing layers in parallel.
+
+In the 13-layer L dwarf benchmark, the median time per repeat fell from
+8.55 s to 0.62 s on the CPU and from 1.72 s to 1.36 s on an NVIDIA A100.
+These measurements compare the solver immediately before and after the
+`performance update <https://github.com/HajimeKawahara/exogibbs/pull/436>`_
+over ten forward evaluations after warm-up. A full retrieval also includes
+spectra, derivatives and sampling.
+
+What changed for trace species?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The condensate solver checks scarce elements and charge balance more
+carefully, including when an element is absent. The charge correction covers
+singly charged ions with neutral condensates. If a positive gas amount is too
+small to represent in floating point, the :doc:`independent audit <condensate_audit>`
+can now use its natural logarithm through ``gas_log_amounts_mol``.
+
+Where are the model records?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The installed package still includes the numerical datasets. The
+``exogibbs.provenance`` module has been removed. To inspect source choices
+and validation evidence, use the :doc:`inspection guide <mceg/optional_inspection>`
+with the ``mceg/`` directory from the matching Git revision. Calculations
+continue to work without MCEG.
+
 v0.8.0
 ------
 

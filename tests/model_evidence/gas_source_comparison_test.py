@@ -14,7 +14,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "mceg/reviews/gas_source_comparison.py"
+SCRIPT = ROOT / "tools/curation/gas_source_comparison.py"
 BASELINE = ROOT / "tests/data/validation/gas_source_comparison/baseline-001"
 
 
@@ -164,6 +164,19 @@ def test_selected_input_hash_rejects_drift(study, inputs, tmp_path):
     path.write_text(json.dumps(changed))
     with pytest.raises(ValueError, match="(?i)hash|sha256"):
         study["load_inputs"](path)
+
+
+def test_candidate_comparison_preserves_values_and_material_data_pins(study):
+    model = {"energy": 1.0, "source_sha256": {"data.json": "original", "old.py": "old"}}
+    rebuilt = {"energy": 1.0, "source_sha256": {"data.json": "original", "new.py": "new"}}
+    project = study["candidate_data"]
+    assert project(model) == project(rebuilt)
+    rebuilt["source_sha256"]["data.json"] = "changed"
+    assert project(model) != project(rebuilt)
+    rebuilt["source_sha256"]["data.json"] = "original"
+    rebuilt["energy"] = 2.0
+    assert project(model) != project(rebuilt)
+    assert "old.py" in model["source_sha256"]
 
 
 def test_identical_composition_does_not_allow_hnc_to_replace_hcn(study, inputs):

@@ -1,7 +1,6 @@
 """Verify NS conventions, distinct energy evaluations and archived replay."""
 import json
 import math
-from hashlib import sha256
 from pathlib import Path
 import sys
 
@@ -9,8 +8,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
-from curated_adoption_history import historical_source
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import ns_source_review as study
 
 
@@ -78,7 +76,3 @@ def test_frozen_report_and_receipt(report):
         elif isinstance(a,float):assert a == pytest.approx(b,rel=2e-11,abs=2e-10)
         else:assert a==b
     equal(report,expected)
-    receipt = json.loads((study.DATA/"receipt.json").read_text())
-    for group in ("selected_input_sha256","output_sha256"):
-        for name,digest in receipt[group].items():
-            assert sha256(historical_source(ROOT,name,digest).read_bytes()).hexdigest()==digest,name

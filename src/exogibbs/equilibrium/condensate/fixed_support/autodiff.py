@@ -128,18 +128,20 @@ def zero_barrier_residual_vector(
     )
 
 
-def _scaled_residual_norm(residual, target_inventory, total_gas_log_amount):
+def _scaled_residual_norm(residual, target_inventory, state, ag, ac):
     dtype = jnp.asarray(residual.gas_stationarity).dtype
     target = jnp.asarray(target_inventory, dtype=dtype)
-    target_magnitude = jnp.abs(target)
-    budget_scale = 1.0 / jnp.where(
-        target_magnitude > 0.0,
-        target_magnitude,
-        jnp.ones_like(target_magnitude),
-    )
     tiny = jnp.asarray(jnp.finfo(dtype).tiny, dtype=dtype)
-    total_scale = 1.0 / jnp.maximum(
-        jnp.exp(jnp.asarray(total_gas_log_amount, dtype=dtype)), tiny
+    total = jnp.exp(state.total_gas_log_amount)
+    # For neutrality the target vanishes, but both signs can be abundant.
+    # A one-sided zero row instead limits species relative to the gas.
+    signed = jnp.any(ag < 0, axis=1) | jnp.any(ac < 0, axis=1)
+    contributions = (
+        jnp.abs(ag) @ jnp.exp(state.gas_log_amounts)
+        + jnp.abs(ac) @ state.condensate_amounts
+    )
+    denominator = jnp.where(
+        target != 0, jnp.abs(target), jnp.where(signed, contributions, total)
     )
 
     def max_abs(value):
@@ -150,8 +152,8 @@ def _scaled_residual_norm(residual, target_inventory, total_gas_log_amount):
             [
                 max_abs(residual.gas_stationarity),
                 max_abs(residual.condensate_stationarity),
-                max_abs(budget_scale * residual.budget),
-                jnp.abs(total_scale * residual.total_density),
+                max_abs(residual.budget / jnp.maximum(denominator, tiny)),
+                jnp.abs(residual.total_density) / jnp.maximum(total, tiny),
             ],
             dtype=dtype,
         )
@@ -295,7 +297,9 @@ def _zero_barrier_solve_core(
     initial_norm = _scaled_residual_norm(
         initial_residual,
         target_inventory,
-        initial_state.total_gas_log_amount,
+        initial_state,
+        gas_formula_matrix,
+        condensate_formula_matrix,
     )
     initial = _NewtonCarry(
         state=initial_state,
@@ -350,7 +354,9 @@ def _zero_barrier_solve_core(
             norm = _scaled_residual_norm(
                 residual,
                 target_inventory,
-                candidate.total_gas_log_amount,
+                candidate,
+                gas_formula_matrix,
+                condensate_formula_matrix,
             )
             values = jnp.concatenate(
                 [

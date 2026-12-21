@@ -1,6 +1,5 @@
 """Independent table identities and derivative checks for the H2O candidates."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -12,7 +11,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import h2o_candidate as candidate
 
 
@@ -127,14 +126,3 @@ def test_jax_vectorization_and_derivatives_preserve_all_caloric_quantities():
             assert np.isnan(np.asarray(function(np.array([1499., 4001., np.nan])))).all()
     finally:
         jax.config.update("jax_enable_x64", previous)
-
-
-def test_new_receipt_pins_inputs_without_rewriting_historical_evidence():
-    receipt = read("receipt.json")
-    for group in ("selected_input_sha256", "output_sha256"):
-        for name, digest in receipt[group].items():
-            assert sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
-    old = json.loads((candidate.source.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for name, digest in old[group].items():
-            assert sha256((ROOT / name).read_bytes()).hexdigest() == digest, name

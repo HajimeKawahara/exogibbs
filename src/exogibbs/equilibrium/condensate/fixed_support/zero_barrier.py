@@ -37,6 +37,7 @@ from exogibbs.equilibrium.condensate.support_geometry import (
 
 _INITIALIZER_CAPACITY_FRACTION = float(np.sqrt(np.finfo(np.float64).eps))
 _REDUCED_SUPPORT_NODE_LIMIT = 32
+_DENSE_PROGRESS_WINDOW = 20
 _ACTIVE_SET_CLOSURE_WORK_MULTIPLIER = 8
 _FINITE_BARRIER_HOMOTOPY_CENTRALITY_TOLERANCE = 1.0e-4
 _FINITE_BARRIER_HOMOTOPY_RESIDUAL_TOLERANCE = 1.0e-8
@@ -208,9 +209,10 @@ def _select_support_with_zero_barrier_dual(
     if not enabled:
         base_report["skip_reason"] = "disabled_after_first_active_set_pass"
         return failed("disabled")
+    charge_row = _monovalent_charge_row(ag_full, ac_full, target_full)
     if (
         np.any(target_full < 0.0)
-        or np.any(ag_full < 0.0)
+        or (charge_row is None and np.any(ag_full < 0.0))
         or np.any(ac_full < 0.0)
     ):
         base_report["skip_reason"] = "nonnegative_structure_required"
@@ -226,6 +228,30 @@ def _select_support_with_zero_barrier_dual(
         if np.any(zero_rows)
         else np.zeros(ag_full.shape[1], dtype=bool)
     )
+    if charge_row is not None:
+        # Only project a stationary gas seed. A failed interior-point
+        # step can leave incompatible potentials on a trace-element face.
+        mismatch = (
+            q_initial_full + gamma_full - total_gas_log_amount_init
+            - ag_full.T @ lambda_initial_full
+        )
+        if np.max(np.abs(mismatch)) > stationarity_tolerance:
+            base_report["skip_reason"] = "nonstationary_signed_gas_seed"
+            return failed("ineligible_initializer")
+        # Preserve a small face with no unstable inactive phase. Projecting
+        # it can discard trace condensates before the signed solve.
+        occupied = amounts_initial_full > 0.0
+        driving = hcond_full - ac_full.T @ lambda_initial_full
+        if (
+            np.count_nonzero(occupied) <= np.count_nonzero(positive_rows)
+            and np.all(driving[valid_mask & ~occupied] >= -support_closure_tolerance)
+        ):
+            base_report["skip_reason"] = "signed_support_already_closed"
+            return failed("initializer_not_needed")
+        # Propose phases using only neutral species. The full signed
+        # system is always restored before solving and certifying the root.
+        suppressed_gases |= ag_full[charge_row] != 0
+        base_report["neutral_gas_initializer"] = True
     retained_gases = ~suppressed_gases
     selectable_condensates = valid_mask & (
         ~np.any(ac_full[zero_rows] > 0.0, axis=0)
@@ -292,7 +318,13 @@ def _select_support_with_zero_barrier_dual(
     # The same direction makes every condensate inequality feasible.
     gas_atoms, condensate_atoms = ag.sum(axis=0), ac.sum(axis=0)
     initial_shift = 0.0
-    if np.all(gas_atoms > 0.0) and np.all(condensate_atoms > 0.0):
+    # For a neutral projection, keep the gas potential near its pressure
+    # boundary. A uniform shift can suppress every gas by hundreds of decades.
+    if (
+        charge_row is None
+        and np.all(gas_atoms > 0.0)
+        and np.all(condensate_atoms > 0.0)
+    ):
         initial_shift = max(
             0.0,
             float(logsumexp(ag.T @ lambda_reference - gamma) / np.min(gas_atoms)),
@@ -543,6 +575,13 @@ def _select_support_with_zero_barrier_dual(
     )
     lambda_selected = lambda_initial_full.copy()
     lambda_selected[positive_rows] = potential
+    if charge_row is not None:
+        lambda_selected[charge_row] = 0.0
+        q_selected, lambda_selected = _balance_charge(
+            ag_full, ac_full, target_full,
+            total_gas_log_amount_init + ag_full.T @ lambda_selected - gamma_full,
+            lambda_selected,
+        )
     base_report["applied"] = True
     return {
         "applied": True,
@@ -1348,6 +1387,35 @@ def _build_alternative_basic_support_candidates(
     return tuple(candidates), report
 
 
+def _monovalent_charge_row(ag, ac, target):
+    """Recognize one neutral, signed, unit-charge row with uncharged solids."""
+    rows = np.flatnonzero(np.any(ag < 0., axis=1))
+    if rows.size != 1:
+        return None
+    row = int(rows[0])
+    z = ag[row]
+    if (
+        target[row] != 0
+        or np.any(ac[row] != 0)
+        or not np.all((z == 0) | (np.abs(z) == 1))
+        or not np.any(z > 0)
+    ):
+        return None
+    return row
+
+
+def _balance_charge(ag, ac, target, q, potential):
+    """Solve neutrality analytically while preserving gas stationarity."""
+    row = _monovalent_charge_row(ag, ac, target)
+    if row is None:
+        return q, potential
+    z = ag[row]
+    shift = 0.5 * (logsumexp(q[z < 0]) - logsumexp(q[z > 0]))
+    adjusted = potential.copy()
+    adjusted[row] += shift
+    return q + z * shift, adjusted
+
+
 def _audit_zero_barrier_state(
     *,
     gas_formula_matrix: np.ndarray,
@@ -1441,6 +1509,35 @@ def _audit_zero_barrier_state(
                 budget_amount_scale,
             )
         )
+        # Preserve the absolute zero-row bound and also check what the
+        # returned composition means when the entire gas is a trace.
+        if np.any(~nonzero_target):
+            monotone = _monotone_formula_row_mask(
+                gas_formula_matrix, condensate_formula_matrix_full
+            )
+            absent = ~nonzero_target & monotone
+            excluded = np.any(gas_formula_matrix[absent] > 0, axis=0)
+            if np.any(excluded):
+                excluded_fraction = np.sum(np.exp(q[excluded] - qtot))
+                budget_residual_scaled[absent] = np.maximum(
+                    np.abs(budget_residual_scaled[absent]), excluded_fraction
+                )
+            if np.any(condensate_formula_matrix_full[absent][:, support_mask] > 0):
+                support_consistent = False
+
+            # Opposite charges must cancel even below the absolute floor.
+            signed = ~nonzero_target & ~monotone
+            if np.any(signed):
+                magnitude = (
+                    np.abs(gas_formula_matrix[signed]) @ gas
+                    + np.abs(condensate_formula_matrix_full[signed]) @ np.abs(amounts)
+                )
+                budget_residual_scaled[signed] = np.maximum(
+                    np.abs(budget_residual_scaled[signed]),
+                    np.abs(budget_residual[signed]) / np.maximum(
+                        magnitude, np.finfo(np.float64).tiny
+                    ),
+                )
     active_driving = full_driving[support_mask]
     active_amounts = amounts[support_mask]
     finite = bool(
@@ -1675,10 +1772,11 @@ def _solve_normalized_support_once(
     support_indices: Sequence[int],
     budget_scale: np.ndarray,
     max_function_evaluations: int,
+    budget_tolerance: float = 1.0e-8,
     variable_scaling: str = "initializer_relative",
     function_evaluation_budget: _FunctionEvaluationBudget | None = None,
 ) -> FixedSupportAttempt:
-    """Solve the requested support once in normalized linear coordinates."""
+    """Solve the requested support in normalized linear coordinates."""
 
     ag = gas_formula_matrix
     ac_full = condensate_formula_matrix_full
@@ -1826,18 +1924,43 @@ def _solve_normalized_support_once(
     variable_scale = _normalized_linear_variable_scale(
         x0, variable_scaling
     )
-    try:
-        optimization = _least_squares_with_scipy_overflow_guard(
+
+    def optimize(initial, limit):
+        return _least_squares_with_scipy_overflow_guard(
             residual,
-            x0,
+            initial,
             jac=jacobian,
             method="trf",
             x_scale=variable_scale,
             ftol=1.0e-13,
             xtol=1.0e-13,
             gtol=1.0e-13,
-            max_nfev=call_evaluation_limit,
+            max_nfev=limit,
         )
+
+    try:
+        optimization = optimize(x0, call_evaluation_limit)
+        evaluations = int(optimization.nfev)
+        remaining = call_evaluation_limit - evaluations
+        row = _monovalent_charge_row(ag, ac_full, target)
+        if row is not None and optimization.success and remaining > 0:
+            # Correcting trace charge can move a trace element off budget.
+            # Refine on this same face before authorizing any phase drop.
+            lam, qtot, _, _, _, log_x, _, gas = gas_state(optimization.x)
+            q, lam = _balance_charge(ag, ac_full, target, qtot + log_x, lam)
+            with np.errstate(over="ignore", invalid="ignore"):
+                balanced = np.exp(q)
+                change = budget_scale * (ag @ (balanced - gas))
+            if np.max(np.abs(change)) > budget_tolerance:
+                budget_scale = budget_scale.copy()
+                ions = np.abs(ag[row]) @ balanced
+                budget_scale[row] = max(
+                    budget_scale[row], 1.0 / max(ions, 1.0e-300)
+                )
+                restart = optimization.x.copy()
+                restart[:element_count] = lam
+                optimization = optimize(restart, remaining)
+                evaluations += int(optimization.nfev)
     except (FloatingPointError, OverflowError, ValueError) as error:
         conservative_evaluations = 0
         if function_evaluation_budget is not None:
@@ -1862,7 +1985,7 @@ def _solve_normalized_support_once(
             },
         )
     if function_evaluation_budget is not None:
-        function_evaluation_budget.consume(int(optimization.nfev))
+        function_evaluation_budget.consume(evaluations)
     (
         lambda_,
         qtot,
@@ -1883,7 +2006,7 @@ def _solve_normalized_support_once(
         optimizer_success=bool(optimization.success),
         optimizer_status=int(optimization.status),
         optimizer_message=str(optimization.message),
-        function_evaluations=int(optimization.nfev),
+        function_evaluations=evaluations,
         amount_scales=amount_scales,
         report={
             "support_indices": current_support,
@@ -1891,7 +2014,7 @@ def _solve_normalized_support_once(
             "optimizer_success": bool(optimization.success),
             "optimizer_status": int(optimization.status),
             "optimizer_message": str(optimization.message),
-            "function_evaluations": int(optimization.nfev),
+            "function_evaluations": evaluations,
             "cost": float(optimization.cost),
             "optimality": float(optimization.optimality),
             "reduced_variable_count": int(optimization.x.size),
@@ -1968,6 +2091,7 @@ def _solve_normalized_gas_reduced_linear_support(
             support_indices=current_support,
             budget_scale=budget_scale,
             max_function_evaluations=max_function_evaluations,
+            budget_tolerance=budget_tolerance,
             variable_scaling=variable_scaling,
             function_evaluation_budget=function_evaluation_budget,
         )
@@ -1978,7 +2102,9 @@ def _solve_normalized_gas_reduced_linear_support(
         q = attempt.state.gas_log_amounts
         full_m = attempt.state.condensate_amounts
         qtot = attempt.state.total_gas_log_amount
-        lambda_ = attempt.state.element_potential
+        q, lambda_ = _balance_charge(
+            ag, ac_full, target, q, attempt.state.element_potential,
+        )
         active_amounts = full_m[active]
         amount_scales = attempt.amount_scales
         assessment = _audit_zero_barrier_state(
@@ -3286,7 +3412,9 @@ def _solve_reduced_log_domain_active_support(
         q = attempt.state.gas_log_amounts
         full_m = attempt.state.condensate_amounts
         qtot = attempt.state.total_gas_log_amount
-        lambda_ = attempt.state.element_potential
+        q, lambda_ = _balance_charge(
+            ag, ac_full, target, q, attempt.state.element_potential,
+        )
         v = attempt.phase_coordinates
         lower_bound_support_indices = attempt.lower_bound_support_indices
         at_lower_bound = np.asarray(
@@ -4266,21 +4394,16 @@ def _gas_elemental_capacities(
         raise ValueError(
             "monotone_constraint_row_mask must have one value per element."
         )
-    capacities = np.zeros(gas_formula_matrix.shape[1], dtype=np.float64)
-    for index, column in enumerate(gas_formula_matrix.T):
-        consuming = monotone_rows & (column > 0.0)
-        if not np.any(consuming):
-            continue
-        inventories = target_inventory[consuming]
-        if np.any(inventories <= 0.0):
-            continue
-        candidates = inventories / column[consuming]
-        positive = candidates[
-            np.isfinite(candidates) & (candidates > 0.0)
-        ]
-        if positive.size == candidates.size:
-            capacities[index] = float(np.min(positive))
-    return capacities
+    consuming = monotone_rows[:, None] & (gas_formula_matrix > 0.0)
+    limits = np.full(gas_formula_matrix.shape, np.inf, dtype=np.float64)
+    with np.errstate(over="ignore", invalid="ignore"):
+        np.divide(
+            target_inventory[:, None], gas_formula_matrix, out=limits, where=consuming
+        )
+    # A single invalid bound disqualifies the species, even if others are finite.
+    valid = np.isfinite(limits) & (limits > 0.0)
+    eligible = consuming.any(axis=0) & np.all(~consuming | valid, axis=0)
+    return np.where(eligible, limits.min(axis=0, initial=np.inf), 0.0)
 
 
 def _pivot_rank_one_support_addition(
@@ -4739,6 +4862,10 @@ def _normalized_linear_unit_restart_eligibility(
     return True, "finite_function_evaluation_limit"
 
 
+class _DenseStagnation(Exception):
+    """The dense fallback made insufficient progress far from a root."""
+
+
 def _solve_dense_support_once(
     *,
     gas_formula_matrix: np.ndarray,
@@ -4788,7 +4915,12 @@ def _solve_dense_support_once(
         lambda_ = values[u_start + len(current_support) + 1 :]
         return q, amount_scales * u, qtot, lambda_
 
+    evaluations = 0
+    checkpoint = np.inf
+    last_progress = 0
+
     def residual(values: np.ndarray) -> np.ndarray:
+        nonlocal evaluations, checkpoint, last_progress
         q, amounts, qtot, lambda_ = unpack(values)
         with np.errstate(
             over="ignore",
@@ -4810,6 +4942,15 @@ def _solve_dense_support_once(
                     ),
                 ]
             )
+        # Keep the full budget near a root. Far away, require the scaled
+        # residual norm to halve at least once per window of evaluations.
+        evaluations += 1
+        norm = np.linalg.norm(result)
+        if norm <= 1.0 or norm <= 0.5 * checkpoint:
+            checkpoint = norm
+            last_progress = evaluations
+        elif checkpoint > 1.0 and evaluations - last_progress >= _DENSE_PROGRESS_WINDOW:
+            raise _DenseStagnation("Dense residual failed to halve.")
         return result
 
     def jacobian(values: np.ndarray) -> np.ndarray:
@@ -4892,15 +5033,14 @@ def _solve_dense_support_once(
             gtol=1.0e-13,
             max_nfev=call_evaluation_limit,
         )
-    except (FloatingPointError, OverflowError, ValueError) as error:
-        conservative_evaluations = 0
+    except (_DenseStagnation, FloatingPointError, OverflowError, ValueError) as error:
+        stalled = isinstance(error, _DenseStagnation)
+        last_nfev = evaluations if stalled else call_evaluation_limit
         if function_evaluation_budget is not None:
-            function_evaluation_budget.consume(call_evaluation_limit)
-            conservative_evaluations = call_evaluation_limit
+            function_evaluation_budget.consume(last_nfev)
         last_optimizer_success = False
         last_optimizer_status = None
         last_optimizer_message = f"{type(error).__name__}: {error}"
-        last_nfev = conservative_evaluations
         return FixedSupportAttempt(
             support_indices=current_support,
             state=None,
@@ -4914,10 +5054,10 @@ def _solve_dense_support_once(
                 "optimizer_status": last_optimizer_status,
                 "optimizer_message": last_optimizer_message,
                 "function_evaluations": last_nfev,
-                "function_evaluations_conservative": bool(
-                    function_evaluation_budget is not None
+                "function_evaluations_conservative": not stalled,
+                "failure_reason": (
+                    "dense_stagnation" if stalled else "linear_amount_solver_exception"
                 ),
-                "failure_reason": "linear_amount_solver_exception",
             },
         )
     if function_evaluation_budget is not None:
@@ -6344,7 +6484,9 @@ def _run_zero_barrier_support_stage(
         q = attempt.state.gas_log_amounts
         candidate_full_m = attempt.state.condensate_amounts
         qtot = attempt.state.total_gas_log_amount
-        lambda_ = attempt.state.element_potential
+        q, lambda_ = _balance_charge(
+            ag, ac_full, target, q, attempt.state.element_potential,
+        )
         active_amounts = candidate_full_m[active]
         amount_scales = attempt.amount_scales
         candidate_assessment = _audit_zero_barrier_state(

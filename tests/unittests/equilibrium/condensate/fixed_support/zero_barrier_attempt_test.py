@@ -171,3 +171,41 @@ def test_variable_scaling_retry_preserves_the_requested_support(
     assert budget.used == 2
     np.testing.assert_array_equal(scales[0][:2], np.asarray([4.0, 9.0]))
     np.testing.assert_array_equal(scales[1], np.ones_like(scales[1]))
+
+
+def test_stalled_dense_attempt_releases_remaining_budget(monkeypatch):
+    def stalled(residual, initial, **kwargs):
+        for _ in range(kwargs["max_nfev"]):
+            residual(initial)
+        raise AssertionError("A stalled solve used the entire budget.")
+
+    monkeypatch.setattr(zero_barrier, "_least_squares_with_scipy_overflow_guard", stalled)
+    arguments = _attempt_arguments("dense")
+    arguments.update(gas_standard_source=np.full(2, 100.), max_function_evaluations=400)
+    budget = zero_barrier._FunctionEvaluationBudget(400)
+    attempt = zero_barrier._solve_dense_support_once(
+        **arguments, function_evaluation_budget=budget
+    )
+    assert attempt.state is None
+    assert not attempt.optimizer_success
+    assert attempt.report["failure_reason"] == "dense_stagnation"
+    assert attempt.function_evaluations == budget.used
+    assert budget.used == 1 + zero_barrier._DENSE_PROGRESS_WINDOW
+    assert budget.remaining > 0
+
+
+def test_small_dense_residual_retains_full_budget(monkeypatch):
+    def slow(residual, initial, **kwargs):
+        for _ in range(kwargs["max_nfev"]):
+            residual(initial)
+        return OptimizeResult(
+            x=initial, success=False, status=0, message="limit",
+            nfev=kwargs["max_nfev"], cost=0., optimality=0.,
+        )
+
+    monkeypatch.setattr(zero_barrier, "_least_squares_with_scipy_overflow_guard", slow)
+    arguments = _attempt_arguments("dense")
+    arguments.update(gas_standard_source=np.full(2, 0.7), max_function_evaluations=50)
+    attempt = zero_barrier._solve_dense_support_once(**arguments)
+    assert attempt.function_evaluations == 50
+    assert attempt.state is not None

@@ -1,0 +1,432 @@
+{
+  "schema_version": "0.2",
+  "model": {
+    "id": "exogibbs.archive_integrity",
+    "name": "Archived verification selections",
+    "description": "Explicit selections for optional offline record verification.",
+    "implementation": {
+      "repository": "https://github.com/HajimeKawahara/exogibbs",
+      "revision": "cc6b8e654a0246b1b41e125e60d29e1cae8c74ae",
+      "entry_points": [
+        "mceg/reviews/hno_source_review.py"
+      ]
+    }
+  },
+  "assumptions": [],
+  "domains": [
+    {
+      "kind": "scientific_applicability",
+      "status": "unknown",
+      "conditions": [],
+      "description": "This selection verifies archived bytes only.",
+      "evidence": [
+        "hno_revalidation"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "archive_identity",
+      "revision": "1",
+      "kind": "theoretical",
+      "statement": "The selected archived files retain their recorded identities.",
+      "scope": "File identity only; scientific validity is outside this selection."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "relocated_sources",
+      "kind": "implementation",
+      "summary": "The 21 source snapshots relocated by PR #431.",
+      "scope": "Archived byte identity only; no scientific support or fresh execution is inferred.",
+      "sources": [
+        "https://github.com/HajimeKawahara/exogibbs/pull/431"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "https://github.com/HajimeKawahara/exogibbs/pull/431",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the archived records and unchanged source snapshots."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/condensate_audit_history/20261120/source/mceg/reviews/curated_adoption_history.py",
+          "sha256": "098671c5edcef7f0f8e072f52b1dacaf1f3489cd098b87c9c80cad00f37c37ff"
+        },
+        {
+          "source": "tests/data/validation/curated_co2_adoption/20261104/source/mceg/reviews/curated_tio_adoption.py",
+          "sha256": "ffa5f13e38082efc7d295a001c7ec7ce742d458d79ae08fda16bf349dcfe03c1"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/source/mceg/reviews/cos_candidate.py",
+          "sha256": "eb22e975335db2020c5bcc30cc0e68a3d9d477fcb6dad4015caf627649e933c8"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/source/mceg/reviews/cos_equilibrium_impact.py",
+          "sha256": "3581291576aaa1f5726061d8d074d0e884e030cc4641f46f46776b0f06b65434"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/source/mceg/reviews/cos_source_review.py",
+          "sha256": "33a5a3f77fd021668e2587c7b59d1b72bb45b8f9c40b57c3e7d0f5920ca6a1f5"
+        },
+        {
+          "source": "tests/data/validation/curated_cos_adoption/20261105/source/mceg/reviews/curated_ho2_adoption.py",
+          "sha256": "761f9d73094a5fd7d52b7ad736696da553f2be1c7e188295d7d6e8290338b603"
+        },
+        {
+          "source": "tests/data/validation/curated_default_adoption/20261102/source/mceg/reviews/c2h_equilibrium_impact.py",
+          "sha256": "5f8904ba945f03e467695b401d47527d7a11faad325d0c66e600e970fdc71657"
+        },
+        {
+          "source": "tests/data/validation/curated_default_adoption/20261102/source/mceg/reviews/fastchem_hcn_20261028.py",
+          "sha256": "996b36aa6cfffab5a1640ac5d2467f076a62c11f443262847f5f32b33ae7a861"
+        },
+        {
+          "source": "tests/data/validation/curated_default_adoption/20261102/source/mceg/reviews/gas_source_comparison.py",
+          "sha256": "f40856bcda0b1602b09350bb01035b9ec98ba105551ea3f786a09467b6c17914"
+        },
+        {
+          "source": "tests/data/validation/curated_gas_v2_adoption/20261106/source/mceg/build_catalog.py",
+          "sha256": "856a9bdf61bc7ea0ecdd857b7c939b151efb79e9d98b676294e5cc2f1f4bc20c"
+        },
+        {
+          "source": "tests/data/validation/curated_gas_v3_adoption/20261203/source/mceg/reviews/cs2_source_review.py",
+          "sha256": "6318396df1c1936405f8c5e0d14266438199dc36c0e793160e37171dd4af89a1"
+        },
+        {
+          "source": "tests/data/validation/curated_h2o_adoption/20261104/source/mceg/reviews/curated_co2_adoption.py",
+          "sha256": "1de5eabcc17512354eb779a76bdf0e89440c96006e5da969ebc5da5f497b0d1a"
+        },
+        {
+          "source": "tests/data/validation/curated_ho2_adoption/20261105/source/mceg/reviews/curated_kh_adoption.py",
+          "sha256": "a1577a28ee3e686021b0f340fdce88f67afce7d8eb452fdf77d80b52ad448fd2"
+        },
+        {
+          "source": "tests/data/validation/curated_oh_adoption/20261105/source/mceg/reviews/curated_h2o_adoption.py",
+          "sha256": "2baa9b0abc350fd6629701583ca2e85ebab6c3dcabd14aa85f5cfb86f89b62d6"
+        },
+        {
+          "source": "tests/data/validation/curated_tio2_adoption/20261106/source/mceg/reviews/curated_cos_adoption.py",
+          "sha256": "0568ceeeacfa32dff7c15c3b3f2872af44d4f52a98ef4435085fb23abd0b5229"
+        },
+        {
+          "source": "tests/data/validation/curated_tio_adoption/20261103/source/mceg/reviews/alh_equilibrium_impact.py",
+          "sha256": "5fdf37d96965a3633cf539f213fc791a6a1e8e0cffa76983838cbea1b7172599"
+        },
+        {
+          "source": "tests/data/validation/curated_tio_adoption/20261103/source/mceg/reviews/c3_equilibrium_impact.py",
+          "sha256": "c5d8590ec79e2c0f67ac9a8fce56636fb1ce6ca63ee6bc4bfd355e339f82f6f2"
+        },
+        {
+          "source": "tests/data/validation/curated_tio_adoption/20261103/source/mceg/reviews/curated_default_adoption.py",
+          "sha256": "559c926cc993a372a2a00c45ea7ebd0ab6cf844ebb848115e6514bf7583eaeae"
+        },
+        {
+          "source": "tests/data/validation/curated_tio_adoption/20261103/source/mceg/reviews/ph2_equilibrium_impact.py",
+          "sha256": "8bf7f965a616581a72a1b27f10f72f6950b711741b9228313e09f8928a84bf1d"
+        },
+        {
+          "source": "tests/data/validation/curated_tio_adoption/20261103/source/mceg/reviews/tio_equilibrium_impact.py",
+          "sha256": "6f8db1d1551a53bf67e1f25385cd544775151272c703d9a620897a53ffefe477"
+        },
+        {
+          "source": "tests/data/validation/vo2_equilibrium_impact/revalidation-20261106/source/mceg/reviews/vo2_equilibrium_impact.py",
+          "sha256": "2ce7117e5f0c5aee203f663530d2ad5fe1b1909b577596495e11fba5d60485be"
+        }
+      ]
+    },
+    {
+      "id": "candidate_receipts",
+      "kind": "implementation",
+      "summary": "Original S8 and C2N2 execution receipts.",
+      "scope": "Archived byte identity only; no scientific support or fresh execution is inferred.",
+      "sources": [
+        "tests/data/validation/s8_candidate/20261105/receipt.json",
+        "tests/data/validation/c2n2_candidate/20261106/receipt.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/s8_candidate/20261105/receipt.json, tests/data/validation/c2n2_candidate/20261106/receipt.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the archived records and unchanged source snapshots."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/s8_candidate/20261105/receipt.json",
+          "sha256": "31c54974d6f6d96a450ad27ae9e8f550b70bbb639fcfe7594b5b678a09e547d8"
+        },
+        {
+          "source": "tests/data/validation/c2n2_candidate/20261106/receipt.json",
+          "sha256": "9b701db2bcd968ede9bc63ce00346444740d1581dd8161571fb90e80086b60de"
+        }
+      ]
+    },
+    {
+      "id": "hno_revalidation",
+      "kind": "implementation",
+      "summary": "Original HNO receipt and later CI revalidation; the original receipt SHA is retained.",
+      "scope": "Archived byte identity only; no scientific support or fresh execution is inferred.",
+      "sources": [
+        "tests/data/validation/hno_source_review/20261106/receipt.json",
+        "tests/data/validation/hno_source_review/ci-revalidation-20261106/revalidation.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/hno_source_review/20261106/receipt.json, tests/data/validation/hno_source_review/ci-revalidation-20261106/revalidation.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the archived records and unchanged source snapshots."
+      },
+      "artifacts": [
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/receipt.json",
+          "sha256": "6673d3cf2c6f5d2ae4a3c59ea30aacacbba5214c8bcb0ee31ba8909451674e4b"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/ci-revalidation-20261106/revalidation.json",
+          "sha256": "f057ed1526bf6dd16285f297327800ad28890d0f92d86d4d53eaa78b2b3dc247"
+        }
+      ]
+    },
+    {
+      "id": "hno_execution",
+      "kind": "implementation",
+      "summary": "HNO receipt inputs, output, and revalidated test revision at cc6b8e654a0246b1b41e125e60d29e1cae8c74ae.",
+      "scope": "Archived byte identity only; no scientific support or fresh execution is inferred.",
+      "sources": [
+        "tests/data/validation/hno_source_review/20261106/receipt.json",
+        "tests/data/validation/hno_source_review/ci-revalidation-20261106/revalidation.json"
+      ],
+      "provenance": {
+        "role": "primary",
+        "location": "tests/data/validation/hno_source_review/20261106/receipt.json, tests/data/validation/hno_source_review/ci-revalidation-20261106/revalidation.json",
+        "inspection": "inspected",
+        "note": "Pins transcribed from the archived records and unchanged source snapshots.",
+        "derived_from": [
+          {
+            "evidence": "hno_revalidation",
+            "comparison": "consistent",
+            "note": "Input/output pins and original/revalidated test identities transcribed without changing any recorded digest."
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "source": "documents/mceg/hno_source_review.rst",
+          "sha256": "e4c8ea52c25f9a46541fbfde083ca2835a29d3014dd9ba0f43af9107172f28c7"
+        },
+        {
+          "source": "examples/comparisons/audit_atomic_ions.py",
+          "sha256": "190308927737117b9f503e3e80b626ef7d9fbe658e0a9cd9096f893fd800f468"
+        },
+        {
+          "source": "mceg/reviews/c2h_source_review.py",
+          "sha256": "099e7f24c8fa76c645dde486f3165e70cfa2420b733a191b87c006d5065f9ca4"
+        },
+        {
+          "source": "mceg/reviews/curated_adoption_history.py",
+          "sha256": "098671c5edcef7f0f8e072f52b1dacaf1f3489cd098b87c9c80cad00f37c37ff"
+        },
+        {
+          "source": "mceg/reviews/curated_history.py",
+          "sha256": "3e0748a160b6e45324088a9be08262f82a2121019d727b841f6f7e1a88424baf"
+        },
+        {
+          "source": "mceg/reviews/curated_tio_history.py",
+          "sha256": "dba777198ec0777d647bbc340952abf3a1954672bef1a87d73adb0e5a8c65ef0"
+        },
+        {
+          "source": "mceg/reviews/gas_source_comparison.py",
+          "sha256": "65cf6f5caca9ddd3ad929bb42498412bf5ca15c40ec51e9f03b1ea61004c465c"
+        },
+        {
+          "source": "mceg/reviews/hno_source_review.py",
+          "sha256": "c6748fd1632e506414fb1270b78e817ae577ab3a9970cb938037f9d519fd5228"
+        },
+        {
+          "source": "src/exogibbs/data/FastChem4/logK/logK.dat",
+          "sha256": "eda9b9d7e62ccf7398036ee84349bd0a721b779acdc9d191cbf9fe1dd01f619c"
+        },
+        {
+          "source": "src/exogibbs/data/curated/c2h_v1.json",
+          "sha256": "b2df12855bc20a27e3bed06e8ad4d6a421e5f47a8a682d6e3fdd74e3f698de48"
+        },
+        {
+          "source": "src/exogibbs/data/curated/cn_v1.json",
+          "sha256": "28dc909f1d71e0618812be34c98246d14175156b161d7eb2b7e5dbafaa1baf47"
+        },
+        {
+          "source": "src/exogibbs/data/curated/co2_v1.json",
+          "sha256": "dfac2e1ac79ff0c0dadb9010d9f187b7d4a84fd3158916e44cc60e72f94f87ba"
+        },
+        {
+          "source": "src/exogibbs/data/curated/cos_v1.json",
+          "sha256": "0e8c7801440f1951b7f6d7516fb9cfef42fe11b8b0f4de68a5039917daaa72a2"
+        },
+        {
+          "source": "src/exogibbs/data/curated/gas_v1.json",
+          "sha256": "7ff5818ed9fd5dd0ab7787a4137893ef2a72cacc7b249df5b640950e93b00a38"
+        },
+        {
+          "source": "src/exogibbs/data/curated/h2o_v1.json",
+          "sha256": "6f79a001d34b1b107a34db322d642f0210ae6218b4f659be1cd8b193cbb1d6d6"
+        },
+        {
+          "source": "src/exogibbs/data/curated/ho2_v1.json",
+          "sha256": "de1050836d2adfb0853594fb3c7f25253af758a9c35f40458baa32737bbf534b"
+        },
+        {
+          "source": "src/exogibbs/data/curated/kh_v1.json",
+          "sha256": "d808d0b1e5f65fabcb09759c0961b5974d2de99e7d208b914dc6a73169f52328"
+        },
+        {
+          "source": "src/exogibbs/data/curated/oh_v1.json",
+          "sha256": "f393ed490972af06f39d7804f53a68777967c7e91fda1e8da1ed713faaccd081"
+        },
+        {
+          "source": "src/exogibbs/data/curated/ps_v1.json",
+          "sha256": "d070f0fd64fe89039994ff37ec2d1f6586ed66190f97f48c38b6e13f196d90d6"
+        },
+        {
+          "source": "src/exogibbs/data/curated/tio2_v1.json",
+          "sha256": "7e07c9ed020ef1cd377f00e95eb5bbaee451788a3d75d377d1872fe66ee9aa43"
+        },
+        {
+          "source": "src/exogibbs/data/curated/tio_v1.json",
+          "sha256": "52311c1ad348dc0098a34c17cfced9a175ff0b551bcbfc3819292271762c27d1"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_c2h.py",
+          "sha256": "d1e846815bb8929f9c4de64f5c2132022cae79531fa4e8c7650b23979efe8282"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_cn.py",
+          "sha256": "8641c4f12c45018b79b0150731aebe521c783811f2b5d0117728c9a643faef68"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_co2.py",
+          "sha256": "0bcc187f18fa7f6fdb350d68a6dae6ed99dbb1c904376ae34f071685e7e23e6e"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_cos.py",
+          "sha256": "505a0f0e9b6aae68c52ef1488fdf73e65377f2b46d75dc93b39e88202cb4b01f"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_h2o.py",
+          "sha256": "83ede67521dbf1a0b8c8127316c5b619b65fd73a7ad553a78f6bf42309b09b6f"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_ho2.py",
+          "sha256": "74f95f4fb386a503359f054375651b41575c2ccc0ac9b405125b956d63870dca"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_kh.py",
+          "sha256": "cbddb94fe757cf2370854a1093cb4da339ca9c5c701049f66ab353eeb4d50f10"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_oh.py",
+          "sha256": "323f0753b3d4462ba87e626939dea9b21fc5030329881e24800c4e00f4cc7444"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_ps.py",
+          "sha256": "73e7c0f4c93386d8a7047ec0e4dd2ac983aee62ab6588790c268cd34bfe24b33"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_tio.py",
+          "sha256": "3aed1f224d37606a2afcf2cb54f4fbe63ac09d5e4f596f97b8b5ddc798bd6651"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_tio2.py",
+          "sha256": "876144aecb85f204cbf683415f4be3b2b92f266170e3ce312270a32d7cb5414f"
+        },
+        {
+          "source": "src/exogibbs/presets/curated_v1.py",
+          "sha256": "0d84d900747386e31a75e05574e5d64c5192a444a90fa01518477fd9183bf546"
+        },
+        {
+          "source": "tests/data/validation/curated_tio2_adoption/20261106/ions.npz",
+          "sha256": "9333c4893a4abac147f6f9c12cee11027a617d305cbf638363a6e1ad73e49bb3"
+        },
+        {
+          "source": "tests/data/validation/curated_tio2_adoption/20261106/receipt.json",
+          "sha256": "35078166bd7a19aa891ee2f6d9b872cb4cee454d2f429cbdedfde79a921c993a"
+        },
+        {
+          "source": "tests/data/validation/gas_source_comparison/baseline-001/inputs.json",
+          "sha256": "90380ae7d3f8b3c03be534f205139d9ddc050eae6d93cf44ae6fdfb4c4e33385"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/H-001.txt",
+          "sha256": "dceb73414db8ba3270e51c70b217570a6a96c8c24be61e4c0ba2ca96a4f084be"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/H-027.txt",
+          "sha256": "7aae4467b81ffee6255c738a62d16aa467e2d2fe30437de93546081e17f14e13"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/N-002.txt",
+          "sha256": "1619206bfaf1125f6531433856da5283c38385ed78d5c8f066721027db1012e5"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/O-001.txt",
+          "sha256": "cece32f5b417e5df12f22357934d4eeaa9cbacf751a8f76a17a62e41a57cca5e"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/README.rst",
+          "sha256": "4a89967b7168cffbd108736049809965bdb2f2d6e4da7be9ac2d0c99511f280e"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/inputs.json",
+          "sha256": "b205e789cb89ce9f53bc08d961ad92bd0de3fbc93a768099e765da4669616049"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/literature.json",
+          "sha256": "708dc725552768af8cfe986e9814e74e8bcd0eda50b876a95234da38ee275b26"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/nasa_records.json",
+          "sha256": "4cf9573110692b09dcafc8839ec35a3aca5927e186720b3594b64f0e80b25ec1"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/nasa_selected_records.txt",
+          "sha256": "0902806fdcee137c6c05387aa7f9fafc7110b2e43802c428363a50c168f69e41"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/sources.json",
+          "sha256": "da2353f732512226ad292379ba807eff81c1341a93ee5544975f4bd53aa6b92c"
+        },
+        {
+          "source": "tests/model_evidence/hno_source_review_test.py",
+          "sha256": "4c4bd74c67e743cc29f615ef565abe8fb6e8d9efd507e2649574862b9b99b455"
+        },
+        {
+          "source": "tests/data/validation/hno_source_review/20261106/comparison.json",
+          "sha256": "ee5c57fe5cd5b857234fce5b971c0c3d98d396fcdf2092a0e311d392816f0240"
+        },
+        {
+          "source": "tests/model_evidence/hno_source_review_test.py",
+          "sha256": "dfc0a75e0deabce54dfb6a1d4a1f2f3dbc1b76dc17db719c084a57d5b426e4e3"
+        }
+      ]
+    }
+  ],
+  "limitations": [],
+  "subjects": [
+    {
+      "id": "archived_hno_review",
+      "implementation": {
+        "repository": "https://github.com/HajimeKawahara/exogibbs",
+        "revision": "cc6b8e654a0246b1b41e125e60d29e1cae8c74ae",
+        "entry_points": [
+          "mceg/reviews/hno_source_review.py"
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "offline_archive",
+      "scope": "Explicit frozen file identities; no numerical solver is executed."
+    }
+  ],
+  "assessments": []
+}

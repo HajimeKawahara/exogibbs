@@ -4,8 +4,8 @@ Models and evidence
 Start with a calculation case to follow its model connections, or browse the
 catalog for assumptions, limitations and primary-source links.
 
-The :doc:`package_graph` provides an interactive view of the model records
-bundled with ExoGibbs, including their evidence and follow-ups.
+The :doc:`package_graph` preserves the interactive catalog shipped with
+ExoGibbs v0.8.0. See :doc:`optional_inspection` for the current records.
 
 The H2 example connects a pure-hydrogen EOS to a solubility law at 1700 K and
 7500 bar. Combined physical accuracy remains unknown. The diagram describes
@@ -21,10 +21,9 @@ HCN differences with optional MCEG tooling.
 .. toctree::
    :maxdepth: 1
 
-   _generated/cases
-   _generated/catalog
    package_graph
    optional_inspection
+   record_validation_design
    gas_curation_release_0_1
    vo2_source_review
    nh3_source_review
@@ -193,6 +192,7 @@ HCN differences with optional MCEG tooling.
    ch2_candidate
    curated_ch2_adoption
    curated_gas_v2_adoption
+   curated_gas_v3_adoption
    curated_fastchem4_comparison
 
    kh_source_review

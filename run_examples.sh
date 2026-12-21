@@ -22,7 +22,12 @@ export JAX_ENABLE_X64="${JAX_ENABLE_X64:-1}"
 
 while IFS= read -r -d '' example; do
     printf 'Running %s\n' "$example"
-    if [[ "$example" == examples/retrievals/* ]]; then
+    if [[ "$example" == examples/comparisons/build_curated_preset.py ]]; then
+        # Keep the verified package input intact for the comparison scripts.
+        python "$example" --output results/curated/gas_v1.json
+    elif [[ "$example" == examples/comparisons/compare_sun_yao_water.py ]]; then
+        python "$example" --output results/sun_yao_water
+    elif [[ "$example" == examples/retrievals/* ]]; then
         if [[ ! -d "$co_database" ]]; then
             printf 'Skipping %s: set EXOGIBBS_CO_DATABASE to run it.\n' "$example"
             continue

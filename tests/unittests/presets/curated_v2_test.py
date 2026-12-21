@@ -187,7 +187,7 @@ def test_modified_packaged_data_are_rejected(monkeypatch, tmp_path):
 
 
 def test_builder_reproduces_the_exact_pinned_payload_and_rejects_changed_input(monkeypatch, tmp_path):
-    spec = importlib.util.spec_from_file_location("build_gas_v2", ROOT / "mceg/reviews/build_gas_v2_adoption.py")
+    spec = importlib.util.spec_from_file_location("build_gas_v2", ROOT / "tools/curation/build_gas_v2_adoption.py")
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
     encoded = (json.dumps(builder.build_data(), indent=2, allow_nan=False) + "\n").encode()

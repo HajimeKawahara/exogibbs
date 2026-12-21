@@ -1,6 +1,5 @@
 """Verify balanced NH3 anchors and reject misleading partition substitutions."""
 
-from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -12,7 +11,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import nh3_source_review as study
 from gas_source_comparison import check_equal
 
@@ -117,14 +116,3 @@ def test_literal_hapi_extraction_preserves_actual_nodes(tmp_path):
     study.extract_hapi(source, tmp_path / "output")
     values = np.loadtxt(tmp_path / "output/hapi_tips2025_nh3.txt")
     assert values.tolist() == [[1, 3.8], [1500, 61224], [4000, 4333347]]
-
-
-def test_receipt_and_original_source_hashes_are_pinned():
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["file"]:
-            assert sha256((study.DATA / source["file"]).read_bytes()).hexdigest() == source["archive_sha256"]

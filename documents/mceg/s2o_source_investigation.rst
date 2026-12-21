@@ -181,8 +181,7 @@ replay without network access or an MCEG installation:
    python mceg/reviews/s2o_source_investigation.py --check
    python -m pytest -q tests/model_evidence/s2o_source_investigation_test.py
 
-The :download:`MCEG contract
-<../../mceg/contracts/s2o_source_investigation.yaml>` separates supported
+The `MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/s2o_source_investigation.yaml>`_ separates supported
 source diagnosis and numerical reproduction from unknown physical accuracy
 and unrun abundance effects. Optional validation uses:
 

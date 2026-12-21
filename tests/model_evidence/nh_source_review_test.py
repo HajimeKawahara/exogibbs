@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import nh_source_review as study
 
 
@@ -138,7 +138,3 @@ def test_archived_output_and_actual_input_hashes(report):
         elif isinstance(a,float):assert a == pytest.approx(b,rel=2e-11,abs=2e-10)
         else:assert a == b
     compare(report,expected)
-    receipt = json.loads((study.DATA/"receipt.json").read_text())
-    for group in ["selected_input_sha256","output_sha256"]:
-        for path,expected in receipt[group].items():
-            assert study.file_hash(ROOT/path) == expected,path

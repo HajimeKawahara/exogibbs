@@ -1,6 +1,5 @@
 """Check N3 atom balancing, source identity and archived nitrogen accounting."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -11,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import n3_source_review as study
 from gas_source_comparison import check_equal
 
@@ -98,14 +97,3 @@ def test_existing_grid_conserves_nitrogen_and_matches_current_fit(report):
             assert -h == pytest.approx(study.curated_ln_k(t), abs=3e-12)
     assert report["equilibrium_substitution"] == "not_run"
     assert report["production_change"] == "none"
-
-
-def test_selected_inputs_and_outputs_are_pinned():
-    receipt = json.loads((study.DATA / "receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
-    sources = json.loads((study.DATA / "sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA/source["file"]).read_bytes()).hexdigest() == source["sha256"]

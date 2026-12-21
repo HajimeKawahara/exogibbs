@@ -8,11 +8,10 @@ ExoGibbs
 
 Version |release|
 
-.. admonition:: MCEG Viewer
-
-   `Open the interactive package graph <_static/package-graph.html>`_
-   to explore the models and evidence bundled with ExoGibbs.
-   See the :doc:`viewer guide <mceg/package_graph>` for details.
+See the :doc:`release notes <release_notes>` for the new gas data, a guide
+to reproducing earlier calculations and profile timings. The
+:doc:`model inspection guide <mceg/optional_inspection>` explains where
+to find current evidence and :doc:`the v0.8.0 viewer <mceg/package_graph>`.
 
 |:frog:| `DeepWiki for ExoGibbs <https://deepwiki.com/HajimeKawahara/exogibbs>`_
 
@@ -36,6 +35,7 @@ Contents
 
    equilibrium_solvers.rst
    condensate_profile.rst
+   condensate_audit.rst
    multiphase.rst
    plagioclase_exsolution
    equilibrium_sensitivity

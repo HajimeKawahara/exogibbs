@@ -235,7 +235,7 @@ Artifacts and reproduction
   <../tests/data/validation/gas_thermochemistry_impact/fastchem_parity.csv>` and
   :download:`source and build provenance
   <../tests/data/validation/gas_thermochemistry_impact/fastchem_build.json>`.
-* :download:`MCEG contract <../mceg/contracts/gas_thermochemistry_impact.yaml>`
+* `MCEG contract <https://github.com/HajimeKawahara/exogibbs/blob/cc6b8e654a0246b1b41e125e60d29e1cae8c74ae/mceg/contracts/gas_thermochemistry_impact.yaml>`_
   and :download:`test receipt <../tests/data/validation/gas_thermochemistry_impact/tests.json>`.
 
 Run the offline study into a separate directory to preserve the recorded

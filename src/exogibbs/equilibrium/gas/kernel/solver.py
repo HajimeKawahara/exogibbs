@@ -1304,7 +1304,7 @@ def _minimize_gibbs_solve(
     max_iter: int,
     relative_charge: bool,
 ) -> Tuple[jnp.ndarray, jnp.ndarray, jnp.ndarray, jnp.ndarray]:
-    return minimize_gibbs_core(
+    ln_nk, ln_ntot, n_iter, residual = minimize_gibbs_core(
         state,
         ln_nk0,
         ln_ntot0,
@@ -1314,6 +1314,9 @@ def _minimize_gibbs_solve(
         max_iter,
         relative_charge=relative_charge,
     )
+    # Older JAX versions require matching primal and tangent dtypes in
+    # custom JVPs. Restore the integer diagnostic outside this boundary.
+    return ln_nk, ln_ntot, n_iter.astype(float), residual
 
 
 def _solve_implicit_gibbs_tangent(
@@ -1402,7 +1405,7 @@ def _minimize_gibbs_solve_jvp(
 ):
     state, ln_nk0, ln_ntot0, hvector = primals
     state_dot, _, _, hvector_dot = tangents
-    ln_nk, ln_ntot, n_iter, final_residual = minimize_gibbs_core(
+    ln_nk, ln_ntot, n_iter, final_residual = _minimize_gibbs_solve(
         state,
         ln_nk0,
         ln_ntot0,
@@ -1422,14 +1425,14 @@ def _minimize_gibbs_solve_jvp(
         hvector_dot,
     )
     # The total amount shares the implicit composition derivative. Iteration
-    # diagnostics are auxiliary outputs, with float0 tangents for integers.
+    # diagnostics are auxiliary outputs with zero tangents.
     ln_ntot_dot = jnp.sum(jnp.exp(ln_nk - ln_ntot) * ln_nk_dot)
     return (
         (ln_nk, ln_ntot, n_iter, final_residual),
         (
             ln_nk_dot,
             ln_ntot_dot,
-            jnp.zeros_like(n_iter, dtype=jax.dtypes.float0),
+            jnp.zeros_like(n_iter),
             jnp.zeros_like(final_residual),
         ),
     )
@@ -1514,6 +1517,7 @@ def minimize_gibbs_with_diagnostics(
         max_iter,
         relative_charge,
     )
+    n_iter = n_iter.astype(int)
     epsilon_crit_used = jnp.asarray(epsilon_crit, dtype=final_residual.dtype)
     max_iter_used = jnp.asarray(max_iter, dtype=n_iter.dtype)
     converged = final_residual <= epsilon_crit_used

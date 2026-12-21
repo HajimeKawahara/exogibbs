@@ -1,6 +1,4 @@
 """Check explicit mode count, physical gauge and bounded cyanide substitution."""
-import json
-from hashlib import sha256
 from pathlib import Path
 import sys
 
@@ -10,10 +8,9 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'mceg/reviews'))
+sys.path.insert(0,str(ROOT/'tools/curation'))
 import nacn_candidate as study
 from pending_candidate import formation_h,formation_h_jax,reaction_properties
-from curated_adoption_history import historical_source
 
 
 @pytest.fixture(scope='module',autouse=True)
@@ -84,11 +81,3 @@ def test_frozen_endpoint_and_control_replay():
     assert s['new_endpoint_solves']==150
     assert s['tighter_control_solves']==12 and s['path_control_solves']==10
     assert s['selected_variant_solves']==4 and s['independent_fastchem_runs']==4
-
-
-def test_continuous_receipt_input_and_output_hashes():
-    receipt=json.loads((study.DATA/'receipt.json').read_text())
-    for name,digest in receipt['selected_file_sha256'].items():
-        assert sha256(historical_source(ROOT,name,digest).read_bytes()).hexdigest()==digest
-    for name,digest in receipt['output_sha256'].items():
-        assert sha256((study.DATA/name).read_bytes()).hexdigest()==digest

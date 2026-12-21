@@ -1,19 +1,65 @@
 # Experimental MCEG contracts
 
+This directory contains records and documentation only. Scientific Python and
+its operational inputs live in [`tools/curation/`](../tools/curation/README.md);
+optional authored record tooling lives in `tools/mceg/`. Historical receipts
+retain their original paths and hashes; the curation guide explains their
+separate verification at the recorded Git revision.
+
+The [condensate equilibrium contract](contracts/condensate_equilibrium.yaml)
+uses schema 0.6. The [trial](trials/c3471bd92e4749f1b6aef5624de9d973/start.json)
+pins 31 inputs and records the command that generated the
+[receipt](../tests/data/validation/condensate_equilibrium/receipt.json) for 335 regressions,
+including 28 FastChem4 cold starts. The charge correction applies to
+monovalent ions with neutral condensates. Physical accuracy remains open.
+
+Use MCEG at `fdaba97a38b9acc2834b5ee67b8cb4a6ef622802` from the repository
+root to check the [product](products/condensate_equilibrium.json) and the
+equation bindings against the recorded implementation. Changes to the pinned
+inputs will appear as mismatches.
+
+```bash
+python -m mceg audit mceg/products/condensate_equilibrium.json --root .
+python -m mceg check mceg/contracts/condensate_equilibrium.yaml --assessment cold_starts --root .
+```
+
+The [Planetlib adoption](planetlib/README.md) provides pinned shared Sun-Yao,
+NASA9 and binary ideal-mixing definitions with local implementation mappings.
+Its generated native contract and optional checks preserve the provider histories
+below and do not change numerical runtime dependencies.
+
 [MCEG](https://github.com/HajimeKawahara/mceg) records model assumptions,
 applicability, claims and scoped evidence. This checkout pilots its frozen
 `schema_version: "0.1"` with the
 [H2 solubility law](contracts/h2_solubility.yaml). MCEG is not an ExoGibbs
 runtime or test dependency; numerical implementations remain owned by ExoGibbs.
 
-For installed-package and species lookup, see the
-[optional inspection guide](../documents/mceg/optional_inspection.rst).
-`python mceg/build_catalog.py` copies the historical curated records and current
-`curated-gas-v2` records and study artifacts into a committed wheel catalog. Both this builder and
-`exogibbs.provenance.describe(setup)` work without MCEG. The catalog is a dated
-evidence snapshot; matching declared metadata does not validate a user's run.
+Scientific records are maintained only in this repository's `mceg/` directory;
+they are not copied into the installed package. Read the contracts and Decisions
+directly with optional MCEG, following the
+[inspection guide](../documents/mceg/optional_inspection.rst). These historical
+records do not validate a user's calculation conditions.
 
-[Gas curation v0.1](../documents/mceg/gas_curation_release_0_1.rst), canonically
+Curated source choices are maintained as native schema `"0.4"` Decision records
+in `mceg/decisions`, using the support added in
+[MCEG #24](https://github.com/HajimeKawahara/mceg/pull/24). They retain the archived
+choices, reasons and limitations, with fingerprints of their recorded basis.
+The `decision`/`decisions` fields in pinned numerical JSON and the
+`species_provenance` setup metadata remain frozen compatibility snapshots;
+they are not the place to author subsequent decision revisions. Existing
+contracts remain unchanged. No numerical data, assessment outcomes or runtime
+dependencies change in this migration.
+
+[Gas curation 0.2.0](../documents/mceg/curated_gas_v3_adoption.rst) adopts five
+ATcT energy corrections and the provisional NASA/ATcT N2O3 function; C2N2 is
+retained after review. Its [manifest](releases/gas_curation/0.2.0.json) records
+the seven decisions as a delta on the immutable 0.1.0 inventory. The
+[contract](contracts/curated_gas_v3_adoption.yaml) binds the new combined
+execution; its source choices are transcribed in
+[Decision records](decisions/gas_v3.yaml). Physical accuracy remains unknown;
+no MCEG runtime dependency is added.
+
+The historical [Gas curation v0.1](../documents/mceg/gas_curation_release_0_1.rst), canonically
 `0.1.0`, records the scientific snapshot at
 `f580e66157edbe6f604e2748d8e1a25d46d08b86`. Its
 [manifest](releases/gas_curation/0.1.0.json) and
@@ -93,13 +139,13 @@ NASA thermal functions and balanced ATcT 1.172 atomization energy. Its
 [75-pair comparison](../tests/data/validation/c2h_equilibrium_impact/20261102/README.rst)
 changes C2H alone while re-equilibrating the same 537 species at each fixed
 budget. Source adoption is conditional; numerical verification does not
-establish whole-mixture physical accuracy. The packaged catalog binds this
-study to the new dataset and does not transfer the historical HCN study to it.
+establish whole-mixture physical accuracy. The contract scopes this study to
+the C2H dataset; the historical HCN study remains separate.
 
 The [preliminary FastChem comparison contract](contracts/new_fastchem_logk.yaml)
 adds a v0.2 record for [issue #297](https://github.com/HajimeKawahara/exogibbs/issues/297).
 It records the fixed-network column comparison and
-[five molecular attributions](../tests/data/validation/mceg/new_fastchem_logk_20261024/attribution.json),
+[five molecular attributions](../tests/data/validation/new_fastchem_logk_20261024/attribution.json),
 including the HCN energy difference and the coupled SiS response.
 [The guide](../documents/mceg/new_fastchem_logk.rst) separates supported numerical
 claims from unknown physical accuracy and unknown metallicity-retrieval effects.
@@ -239,7 +285,7 @@ for baseline counts, mutation checks and the limits of implicit-model detection.
 ## Models and evidence HTML
 
 Run `python -m mceg docs --config mceg/docs.yaml` to generate RST only, or
-`./update_doc.sh` from the repository root to regenerate and build HTML.
+`./update_doc.sh --with-mceg` from the repository root to regenerate and build HTML.
 See [the documentation build guide](../documents/mceg/build.rst) for installation,
 input selection and output locations. Generated files are ignored by Git.
 
@@ -251,6 +297,6 @@ That historical stage keeps the reviewed `curated-c2h-v1` data identity and pass
 75 per network. `default_adoption_review` supports that historical numerical claim;
 complete thermal support and whole-mixture physical accuracy remain unknown.
 Original study scripts are archived before their imports were made explicit;
-`reviews/curated_history.py` resolves their recorded paths. Original receipts,
+the pinned historical checkout resolves their recorded paths. Original receipts,
 data hashes and numerical outputs are unchanged, and old HCN results remain
 attached to the original model only.

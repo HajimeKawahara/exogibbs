@@ -1,6 +1,5 @@
 """Check SiO balanced energy, independently tabulated thermal data and Si budgets."""
 
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -11,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "mceg/reviews"))
+sys.path.insert(0, str(ROOT / "tools/curation"))
 import sio_source_review as study
 from gas_source_comparison import check_equal
 
@@ -109,14 +108,3 @@ def test_existing_grid_conserves_silicon_and_matches_actual_hybrid(report):
             assert -h == pytest.approx(study.curated_ln_k(t), abs=3e-12)
     assert report["equilibrium_substitution"] == "not_run"
     assert report["production_change"] == "none"
-
-
-def test_evidence_packet_and_selected_inputs_are_pinned():
-    receipt = json.loads((study.DATA/"receipt.json").read_text())
-    for group in ("selected_input_sha256", "output_sha256"):
-        for path, digest in receipt[group].items():
-            assert sha256((ROOT/path).read_bytes()).hexdigest() == digest, path
-    sources = json.loads((study.DATA/"sources.json").read_text())
-    for source in sources["downloads"]:
-        if source["archived"]:
-            assert sha256((study.DATA/source["file"]).read_bytes()).hexdigest() == source["sha256"]

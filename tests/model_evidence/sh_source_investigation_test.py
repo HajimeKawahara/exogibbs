@@ -14,7 +14,7 @@ DATA = ROOT / "tests/data/validation/sh_source_investigation/20261102"
 
 @pytest.fixture(scope="module")
 def review():
-    return runpy.run_path(str(ROOT / "mceg/reviews/sh_source_investigation.py"))
+    return runpy.run_path(str(ROOT / "tools/curation/sh_source_investigation.py"))
 
 
 def test_official_nodes_and_frozen_report_replay(review):

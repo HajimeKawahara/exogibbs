@@ -69,6 +69,11 @@ def test_diagnostics_preserve_jvp_vjp_and_independent_finite_differences():
             float(finite_difference), rel=1e-6, abs=1e-10
         )
 
+    iterations, iterations_dot = jax.jvp(
+        lambda p: run(p)[1]["n_iter"], (point,), (direction,)
+    )
+    assert iterations_dot.dtype == jax.dtypes.float0
+    assert iterations_dot.shape == iterations.shape
     diagnostic_derivative = jax.grad(lambda p: jnp.sum(run(p)[1]["final_residual"]))(
         point
     )

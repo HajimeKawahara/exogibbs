@@ -1,4 +1,4 @@
-"""Keep the standalone viewer snapshot aligned with the packaged catalog."""
+"""Preserve the last package catalog as an offline v0.8.0 snapshot."""
 
 import hashlib
 from html.parser import HTMLParser
@@ -14,7 +14,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 HTML = ROOT / "documents/_static/package-graph.html"
-CATALOG = ROOT / "src/exogibbs/data/mceg/index.json"
+# Both hashes come from the v0.8.0 tag, before records moved out of the wheel.
+VIEWER_SHA256 = "7ca90a2a823f48169c4f3f623969ad80716815dafa65d144c054264b2b5aa180"
+INDEX_SHA256 = "d1e033af9cf5498e5ad13c1282be8d1eaa79535bfd9000514c326414066c49a7"
 
 
 class _Page(HTMLParser):
@@ -27,7 +29,8 @@ class _Page(HTMLParser):
         self.elements.append((tag, dict(attrs)))
 
 
-def test_package_graph_matches_the_complete_bundled_catalog():
+def test_package_graph_preserves_the_v080_catalog():
+    assert hashlib.sha256(HTML.read_bytes()).hexdigest() == VIEWER_SHA256
     html = HTML.read_text()
     match = re.search(
         r'<script id="mceg-snapshot" type="application/json">(.*?)</script>',
@@ -40,25 +43,13 @@ def test_package_graph_matches_the_complete_bundled_catalog():
     assert snapshot["lang"] == "en"
     assert not snapshot["demo"]
 
-    catalog = json.loads(CATALOG.read_bytes())
     sources = {s["path"]: s for s in graph["sources"]}
-    release = re.search(r'^release = "([^"]+)"',
-                        (ROOT / "documents/conf.py").read_text(), re.MULTILINE)[1]
-    assert sources["index.json"]["sha256"] == hashlib.sha256(CATALOG.read_bytes()).hexdigest()
-    assert sources["index.json"]["distribution"] == {"name": "exogibbs", "version": release}
-    records = {
-        f"/models/{i}/records/{j}": record
-        for i, model in enumerate(catalog["models"])
-        for j, record in enumerate(model["records"])
-    }
-    assert set(sources) == {"index.json", *(r["path"] for r in records.values())}
-    assert {s["origin"]["pointer"] for s in graph["selections"]} == set(records)
-    for selection in graph["selections"]:
-        record = records[selection["origin"]["pointer"]]
-        assert selection["record"]["path"] == record["path"]
-        assert selection["record"]["sha256"] == record["sha256"]
+    assert sources["index.json"]["sha256"] == INDEX_SHA256
+    assert sources["index.json"]["distribution"] == {"name": "exogibbs", "version": "0.8.0"}
+    records = [item["record"] for item in graph["selections"]]
+    assert set(sources) == {"index.json", *(record["path"] for record in records)}
+    for record in records:
         assert sources[record["path"]]["sha256"] == record["sha256"]
-        assert hashlib.sha256((CATALOG.parent / record["path"]).read_bytes()).hexdigest() == record["sha256"]
 
     elements = _Page(html).elements
     assert any(tag == "script" and attrs.get("id") == "mceg-script" for tag, attrs in elements)
@@ -71,10 +62,10 @@ def test_sphinx_copies_the_viewer_and_resolves_the_embedded_page(tmp_path):
     pytest.importorskip("sphinx")
     source, output = tmp_path / "source", tmp_path / "html"
     (source / "_static").mkdir(parents=True)
-    (source / "mceg/_generated").mkdir(parents=True)
+    (source / "mceg").mkdir()
     (source / "conf.py").write_text('project = "Viewer test"\nhtml_static_path = ["_static"]\n')
     (source / "index.rst").write_text("Viewer test\n===========\n\n.. toctree::\n\n   mceg/package_graph\n")
-    (source / "mceg/_generated/catalog.rst").write_text(":orphan:\n\nCatalog\n=======\n")
+    (source / "mceg/optional_inspection.rst").write_text(":orphan:\n\nGuide\n=====\n")
     shutil.copyfile(ROOT / "documents/mceg/package_graph.rst", source / "mceg/package_graph.rst")
     for name in ("package-graph.html", "package-graph-LICENSE.txt"):
         shutil.copyfile(ROOT / "documents/_static" / name, source / "_static" / name)
