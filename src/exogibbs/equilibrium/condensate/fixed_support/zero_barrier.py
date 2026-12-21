@@ -208,9 +208,10 @@ def _select_support_with_zero_barrier_dual(
     if not enabled:
         base_report["skip_reason"] = "disabled_after_first_active_set_pass"
         return failed("disabled")
+    charge_row = _monovalent_charge_row(ag_full, ac_full, target_full)
     if (
         np.any(target_full < 0.0)
-        or np.any(ag_full < 0.0)
+        or (charge_row is None and np.any(ag_full < 0.0))
         or np.any(ac_full < 0.0)
     ):
         base_report["skip_reason"] = "nonnegative_structure_required"
@@ -226,6 +227,19 @@ def _select_support_with_zero_barrier_dual(
         if np.any(zero_rows)
         else np.zeros(ag_full.shape[1], dtype=bool)
     )
+    if charge_row is not None:
+        # A closed, small support can go straight to the signed solve.
+        # Preserve its current face, especially for trace inventories.
+        driving = hcond_full - ac_full.T @ lambda_initial_full
+        occupied = amounts_initial_full > 0
+        if (np.count_nonzero(occupied) <= np.count_nonzero(positive_rows)
+                and np.all(driving[valid_mask & ~occupied] >= -support_closure_tolerance)):
+            base_report["skip_reason"] = "signed_support_already_closed"
+            return failed("initializer_not_needed")
+        # Propose phases using only neutral species. The full signed
+        # system is always restored before solving and certifying the root.
+        suppressed_gases |= ag_full[charge_row] != 0
+        base_report["neutral_gas_initializer"] = True
     retained_gases = ~suppressed_gases
     selectable_condensates = valid_mask & (
         ~np.any(ac_full[zero_rows] > 0.0, axis=0)
@@ -292,7 +306,10 @@ def _select_support_with_zero_barrier_dual(
     # The same direction makes every condensate inequality feasible.
     gas_atoms, condensate_atoms = ag.sum(axis=0), ac.sum(axis=0)
     initial_shift = 0.0
-    if np.all(gas_atoms > 0.0) and np.all(condensate_atoms > 0.0):
+    # For a neutral projection, keep the gas potential near its pressure
+    # boundary. A uniform shift can suppress every gas by hundreds of decades.
+    if (charge_row is None and np.all(gas_atoms > 0.0)
+            and np.all(condensate_atoms > 0.0)):
         initial_shift = max(
             0.0,
             float(logsumexp(ag.T @ lambda_reference - gamma) / np.min(gas_atoms)),
@@ -543,6 +560,13 @@ def _select_support_with_zero_barrier_dual(
     )
     lambda_selected = lambda_initial_full.copy()
     lambda_selected[positive_rows] = potential
+    if charge_row is not None:
+        lambda_selected[charge_row] = 0.0
+        q_selected, lambda_selected = _balance_charge(
+            ag_full, ac_full, target_full,
+            total_gas_log_amount_init + ag_full.T @ lambda_selected - gamma_full,
+            lambda_selected,
+        )
     base_report["applied"] = True
     return {
         "applied": True,
