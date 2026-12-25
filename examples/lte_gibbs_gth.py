@@ -79,3 +79,5 @@ if __name__ == "__main__":
         print(label, "of A", total)
         print("  Gibbs", gibbs)
         print("  GTH  ", gth)
+        if not jnp.allclose(gibbs, gth, rtol=1e-11, atol=0):
+            raise RuntimeError(f"{label} disagrees between Gibbs and GTH")
