@@ -51,6 +51,12 @@ For packaged inputs, see :doc:`presets/curated`, :doc:`presets/ykb4`,
 :doc:`presets/fastchem` and :doc:`presets/fastchem4`. Standard-state conventions
 are described in :doc:`standard_thermodynamics`.
 
+To resolve an ideal-gas species into internal levels, see the
+:doc:`LTE example <examples/lte_gibbs_gth>`. It compares Gibbs minimization
+with stationary rate balance at the same total abundance.
+
+.. autofunction:: exogibbs.thermo.levels.lte_level_potentials
+
 Solubility and provider adapters
 --------------------------------
 
